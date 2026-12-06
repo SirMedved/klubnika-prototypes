@@ -6,18 +6,24 @@
   ],
   "photos": [
     {
+      "credit": "University of Maine Cooperative Extension",
+      "source_page": "https://extension.umaine.edu/publications/2184e/",
+      "what": "спелые ягоды в лотке с подписью сорта",
+      "file": "reviewed-1.jpg"
+    },
+    {
       "credit": "Salicyna / Wikimedia Commons (CC BY-SA 4.0)",
       "source_page": "https://commons.wikimedia.org/wiki/File:Fragaria_ananassa_Honeoye_2023-06-02_6831.jpg",
       "what": "недозрелые ягоды на кусте",
       "license": "CC BY-SA 4.0",
-      "file": "reviewed-1.jpg"
+      "file": "reviewed-2.jpg"
     },
     {
       "credit": "Salicyna / Wikimedia Commons (CC BY-SA 4.0)",
       "source_page": "https://commons.wikimedia.org/wiki/File:Fragaria_ananassa_Honeoye_2023-06-02_6832.jpg",
       "what": "недозрелая ягода крупным планом",
       "license": "CC BY-SA 4.0",
-      "file": "reviewed-2.jpg"
+      "file": "reviewed-3.jpg"
     }
   ]
 }

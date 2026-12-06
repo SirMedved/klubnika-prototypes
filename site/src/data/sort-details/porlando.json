@@ -4,5 +4,12 @@
   "facts_sources": [
     "https://www.fresh-forward.nl/en/breed/parlando"
   ],
-  "photos": []
+  "photos": [
+    {
+      "credit": "Fresh Forward",
+      "source_page": "https://www.fresh-forward.nl/en/download/104/parlando-en",
+      "what": "кисть со спелыми ягодами, фрагмент техлиста",
+      "file": "reviewed-1.jpg"
+    }
+  ]
 }

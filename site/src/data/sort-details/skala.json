@@ -4,5 +4,18 @@
   "facts_sources": [
     "https://en.cizetavivai.com/copia-di-malga"
   ],
-  "photos": []
+  "photos": [
+    {
+      "credit": "CiZeta Vivai",
+      "source_page": "https://en.cizetavivai.com/copia-di-malga",
+      "what": "спелые ягоды в лотках",
+      "file": "reviewed-1.jpg"
+    },
+    {
+      "credit": "CiZeta Vivai",
+      "source_page": "https://en.cizetavivai.com/copia-di-malga",
+      "what": "цветок и формирующиеся ягоды",
+      "file": "reviewed-2.jpg"
+    }
+  ]
 }

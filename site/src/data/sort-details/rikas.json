@@ -1,0 +1,21 @@
+{
+  "name_orig": "Rikas FNM",
+  "description_ru": "Рикас плодоносит волнами. Селекционер отмечает насыщенный вкус и аромат ягод, которые сохраняют хороший размер и летом.",
+  "facts_sources": [
+    "https://www.fresasnm.com/rikas/?lang=en"
+  ],
+  "photos": [
+    {
+      "credit": "Fresas Nuevos Materiales",
+      "source_page": "https://www.fresasnm.com/rikas/?lang=en",
+      "what": "ягоды разной степени зрелости на кусте",
+      "file": "reviewed-1.jpg"
+    },
+    {
+      "credit": "Fresas Nuevos Materiales",
+      "source_page": "https://www.fresasnm.com/rikas/?lang=en",
+      "what": "спелые и дозревающие ягоды на кусте",
+      "file": "reviewed-2.jpg"
+    }
+  ]
+}

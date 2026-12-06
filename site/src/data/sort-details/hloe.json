@@ -1,0 +1,21 @@
+{
+  "name_orig": "Chloé",
+  "description_ru": "Хлое рано даёт урожай. Куст сильный, ягоды ярко-красные, сладкие и ароматные. Размер ягод остаётся ровным в течение сбора.",
+  "facts_sources": [
+    "https://www.angier-international.com/en/chloe-bio/"
+  ],
+  "photos": [
+    {
+      "credit": "Angier International",
+      "source_page": "https://www.angier-international.com/en/chloe-bio/",
+      "what": "спелая ягода крупным планом",
+      "file": "reviewed-1.jpg"
+    },
+    {
+      "credit": "Angier International",
+      "source_page": "https://www.angier-international.com/en/chloe-bio/",
+      "what": "ряд кустов с ягодами",
+      "file": "reviewed-2.jpg"
+    }
+  ]
+}

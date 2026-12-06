@@ -4,5 +4,12 @@
   "facts_sources": [
     "https://www.fresh-forward.nl/en/breed/rumba"
   ],
-  "photos": []
+  "photos": [
+    {
+      "credit": "Kaack Pflanzenvermehrung",
+      "source_page": "https://www.kaack-pflanzenvermehrung.de/en/varieties/rumba.html",
+      "what": "спелые ягоды на грядке",
+      "file": "reviewed-1.jpg"
+    }
+  ]
 }

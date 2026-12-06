@@ -4,5 +4,12 @@
   "facts_sources": [
     "https://www.angier-international.com/en/charlotte/"
   ],
-  "photos": []
+  "photos": [
+    {
+      "credit": "Angier International / CIREF",
+      "source_page": "https://www.angier-international.com/en/charlotte/",
+      "what": "спелые ягоды на кусте",
+      "file": "reviewed-1.jpg"
+    }
+  ]
 }

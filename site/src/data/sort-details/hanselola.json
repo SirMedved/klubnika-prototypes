@@ -4,5 +4,18 @@
   "facts_sources": [
     "https://www.hansabred.org/cultivars/lola.html"
   ],
-  "photos": []
+  "photos": [
+    {
+      "credit": "Hansabred",
+      "source_page": "https://www.hansabred.org/cultivars/lola.html",
+      "what": "спелые ягоды в лотке",
+      "file": "reviewed-1.jpg"
+    },
+    {
+      "credit": "Hansabred",
+      "source_page": "https://www.hansabred.org/cultivars/lola.html",
+      "what": "ягоды на грядке",
+      "file": "reviewed-2.jpg"
+    }
+  ]
 }

@@ -4,5 +4,12 @@
   "facts_sources": [
     "https://www.bogl-bw.de/korona/"
   ],
-  "photos": []
+  "photos": [
+    {
+      "credit": "BOGL",
+      "source_page": "https://www.bogl-bw.de/korona/",
+      "what": "спелые ягоды в лотке",
+      "file": "reviewed-1.jpg"
+    }
+  ]
 }

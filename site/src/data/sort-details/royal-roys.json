@@ -4,5 +4,12 @@
   "facts_sources": [
     "https://patents.google.com/patent/USPP32952P3/en"
   ],
-  "photos": []
+  "photos": [
+    {
+      "credit": "University of California / USPP32952",
+      "source_page": "https://patents.google.com/patent/USPP32952P3/en",
+      "what": "ягоды и их разрез, снимок из патента",
+      "file": "reviewed-1.jpg"
+    }
+  ]
 }

@@ -1,0 +1,21 @@
+{
+  "name_orig": "Glorielle",
+  "description_ru": "Глориэль созревает очень рано. Ягоды обычно среднего размера, блестящие, от светло-красных до красных.",
+  "facts_sources": [
+    "https://www.hoffelner.info/en/strawberry-variety-glorielle/"
+  ],
+  "photos": [
+    {
+      "credit": "Hoffelner",
+      "source_page": "https://www.hoffelner.info/en/strawberry-variety-glorielle/",
+      "what": "спелая ягода целиком и в разрезе",
+      "file": "reviewed-1.jpg"
+    },
+    {
+      "credit": "Hoffelner",
+      "source_page": "https://www.hoffelner.info/en/strawberry-variety-glorielle/",
+      "what": "спелые ягоды на грядке",
+      "file": "reviewed-2.jpg"
+    }
+  ]
+}

@@ -4,5 +4,12 @@
   "facts_sources": [
     "https://www.fresh-forward.nl/en/breed/allegro"
   ],
-  "photos": []
+  "photos": [
+    {
+      "credit": "Fresh Forward",
+      "source_page": "https://www.fresh-forward.nl/en/download/3/allegro-uk",
+      "what": "кисть со спелыми ягодами",
+      "file": "reviewed-1.jpg"
+    }
+  ]
 }

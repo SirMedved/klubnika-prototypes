@@ -4,5 +4,12 @@
   "facts_sources": [
     "https://www.pob-obstbauberatung.de/pdf/strawberry_subs/federica_-_pdf_.pdf"
   ],
-  "photos": []
+  "photos": [
+    {
+      "credit": "POB Jäger",
+      "source_page": "https://www.pob-obstbauberatung.de/pdf/strawberry_subs/federica_-_pdf_.pdf",
+      "what": "спелые ягоды на кусте",
+      "file": "reviewed-1.jpg"
+    }
+  ]
 }

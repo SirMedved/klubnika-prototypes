@@ -4,5 +4,18 @@
   "facts_sources": [
     "https://www.angier-international.com/en/manon-des-fraises/"
   ],
-  "photos": []
+  "photos": [
+    {
+      "credit": "Angier International",
+      "source_page": "https://www.angier-international.com/en/manon-des-fraises/",
+      "what": "спелые ягоды крупным планом",
+      "file": "reviewed-1.jpg"
+    },
+    {
+      "credit": "Angier International",
+      "source_page": "https://www.angier-international.com/en/manon-des-fraises/",
+      "what": "ряд кустов со спелыми ягодами",
+      "file": "reviewed-2.jpg"
+    }
+  ]
 }

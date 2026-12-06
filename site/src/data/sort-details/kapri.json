@@ -4,5 +4,12 @@
   "facts_sources": [
     "https://www.salvivivai.it/wp-content/uploads/2019/05/SALVIVIVAI_FRAGOLA_capri_ita.pdf"
   ],
-  "photos": []
+  "photos": [
+    {
+      "credit": "Salvi Vivai",
+      "source_page": "https://www.salvivivai.it/wp-content/uploads/2019/05/SALVIVIVAI_FRAGOLA_capri_ita.pdf",
+      "what": "спелые и недозрелые ягоды на кусте",
+      "file": "reviewed-1.jpg"
+    }
+  ]
 }

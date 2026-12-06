@@ -4,5 +4,12 @@
   "facts_sources": [
     "https://patents.google.com/patent/USPP30385P3/en"
   ],
-  "photos": []
+  "photos": [
+    {
+      "credit": "Vance M. Whitaker / UF/IFAS",
+      "source_page": "https://edis.ifas.ufl.edu/publication/HS1307",
+      "what": "кусты со спелыми ягодами, фрагмент публикации",
+      "file": "reviewed-1.jpg"
+    }
+  ]
 }

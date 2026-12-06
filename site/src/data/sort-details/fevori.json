@@ -4,5 +4,12 @@
   "facts_sources": [
     "https://www.angier-international.com/en/favori/"
   ],
-  "photos": []
+  "photos": [
+    {
+      "credit": "Angier International",
+      "source_page": "https://www.angier-international.com/en/favori/",
+      "what": "спелые ягоды на кусте",
+      "file": "reviewed-1.jpg"
+    }
+  ]
 }

@@ -4,5 +4,12 @@
   "facts_sources": [
     "https://www.fresh-forward.nl/en/download/27/vivaldi-du"
   ],
-  "photos": []
+  "photos": [
+    {
+      "credit": "Fresh Forward",
+      "source_page": "https://www.fresh-forward.nl/en/download/27/vivaldi-du",
+      "what": "спелые ягоды, фрагмент техлиста",
+      "file": "reviewed-1.jpg"
+    }
+  ]
 }

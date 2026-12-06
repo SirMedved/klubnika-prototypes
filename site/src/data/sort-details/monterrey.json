@@ -4,5 +4,18 @@
   "facts_sources": [
     "https://patents.google.com/patent/USPP19767P2/en"
   ],
-  "photos": []
+  "photos": [
+    {
+      "credit": "Vissers Aardbeiplanten",
+      "source_page": "https://netetrade.com/app/media/vissers-aardbeiplanten/files/V65V03_GB.pdf#page=66",
+      "what": "спелые ягоды в лотке",
+      "file": "reviewed-1.jpg"
+    },
+    {
+      "credit": "University of California / USPP19767",
+      "source_page": "https://patents.google.com/patent/USPP19767P2/en",
+      "what": "спелые ягоды, снимок из патента",
+      "file": "reviewed-2.jpg"
+    }
+  ]
 }

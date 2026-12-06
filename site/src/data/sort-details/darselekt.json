@@ -4,5 +4,18 @@
   "facts_sources": [
     "https://patents.google.com/patent/USPP10402P/en"
   ],
-  "photos": []
+  "photos": [
+    {
+      "credit": "Planasa",
+      "source_page": "https://planasa.com/variety/strawberry-darselect/",
+      "what": "спелая ягода крупным планом",
+      "file": "reviewed-1.jpg"
+    },
+    {
+      "credit": "University of Maine Cooperative Extension",
+      "source_page": "https://extension.umaine.edu/publications/2184e/",
+      "what": "спелые ягоды в лотке с подписью сорта",
+      "file": "reviewed-2.jpg"
+    }
+  ]
 }

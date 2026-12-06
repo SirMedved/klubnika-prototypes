@@ -4,5 +4,12 @@
   "facts_sources": [
     "https://www.pref.chiba.lg.jp/ryuhan/ichigo/chi-babery6.html"
   ],
-  "photos": []
+  "photos": [
+    {
+      "credit": "Chiba Prefectural Government",
+      "source_page": "https://www.pref.chiba.lg.jp/ryuhan/ichigo/chi-babery6.html",
+      "what": "спелые ягоды на кусте",
+      "file": "reviewed-1.jpg"
+    }
+  ]
 }

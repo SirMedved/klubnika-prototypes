@@ -4,5 +4,18 @@
   "facts_sources": [
     "https://rwwalpole.co.uk/plants/sweetheart-strawberry/"
   ],
-  "photos": []
+  "photos": [
+    {
+      "credit": "RW Walpole",
+      "source_page": "https://rwwalpole.co.uk/plants/sweetheart-strawberry/",
+      "what": "спелые ягоды",
+      "file": "reviewed-1.jpg"
+    },
+    {
+      "credit": "RW Walpole",
+      "source_page": "https://rwwalpole.co.uk/plants/sweetheart-strawberry/",
+      "what": "кисть со спелыми ягодами",
+      "file": "reviewed-2.jpg"
+    }
+  ]
 }

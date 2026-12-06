@@ -4,5 +4,12 @@
   "facts_sources": [
     "https://www.salvivivai.it/wp-content/uploads/2019/05/SALVIVIVAI_FRAGOLA_joly_ita.pdf"
   ],
-  "photos": []
+  "photos": [
+    {
+      "credit": "Salvi Vivai",
+      "source_page": "https://www.salvivivai.it/wp-content/uploads/2019/05/SALVIVIVAI_FRAGOLA_joly_ita.pdf",
+      "what": "спелые ягоды крупным планом",
+      "file": "reviewed-1.jpg"
+    }
+  ]
 }

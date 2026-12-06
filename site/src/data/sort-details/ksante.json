@@ -4,5 +4,18 @@
   "facts_sources": [
     "https://www.salvivivai.it/wp-content/uploads/2019/05/SALVIVIVAI_FRAGOLA_XANTE_eng.pdf"
   ],
-  "photos": []
+  "photos": [
+    {
+      "credit": "Salvi Vivai",
+      "source_page": "https://www.salvivivai.it/wp-content/uploads/2019/05/SALVIVIVAI_FRAGOLA_XANTE_eng.pdf",
+      "what": "кисть со спелыми ягодами",
+      "file": "reviewed-1.jpg"
+    },
+    {
+      "credit": "Salvi Vivai",
+      "source_page": "https://www.salvivivai.it/wp-content/uploads/2019/05/SALVIVIVAI_FRAGOLA_XANTE_eng.pdf",
+      "what": "спелые ягоды на кусте",
+      "file": "reviewed-2.jpg"
+    }
+  ]
 }

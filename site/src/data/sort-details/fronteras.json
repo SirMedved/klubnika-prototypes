@@ -4,5 +4,12 @@
   "facts_sources": [
     "https://patents.google.com/patent/USPP26709P3/en"
   ],
-  "photos": []
+  "photos": [
+    {
+      "credit": "University of California / USPP26709",
+      "source_page": "https://patents.google.com/patent/USPP26709P3/en",
+      "what": "форма и разрез ягод, снимок из патента",
+      "file": "reviewed-1.jpg"
+    }
+  ]
 }
