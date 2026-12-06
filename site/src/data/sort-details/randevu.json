@@ -1,0 +1,33 @@
+{
+  "name_orig": "Rendezvous (HansRend)",
+  "description_ru": "Рандеву созревает рано. Ягоды ярко-красные, блестящие, с плотной мякотью. Первые ягоды обычно крупнее следующих.",
+  "facts_sources": [
+    "https://www.hansabred.org/sorten/rendezvous.html"
+  ],
+  "photos": [
+    {
+      "credit": "Hansabred",
+      "source_page": "https://www.hansabred.org/sorten/rendezvous.html",
+      "what": "спелые ягоды в лотке",
+      "file": "reviewed-1.jpg"
+    },
+    {
+      "credit": "Hansabred",
+      "source_page": "https://www.hansabred.org/sorten/rendezvous.html",
+      "what": "одна спелая ягода крупным планом",
+      "file": "reviewed-2.jpg"
+    },
+    {
+      "credit": "Hansabred",
+      "source_page": "https://www.hansabred.org/sorten/rendezvous.html",
+      "what": "куст на грядке",
+      "file": "reviewed-3.jpg"
+    },
+    {
+      "credit": "Hansabred",
+      "source_page": "https://www.hansabred.org/sorten/rendezvous.html",
+      "what": "куст с ягодами",
+      "file": "reviewed-4.jpg"
+    }
+  ]
+}

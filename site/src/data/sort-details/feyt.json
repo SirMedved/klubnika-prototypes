@@ -1,0 +1,21 @@
+{
+  "name_orig": "Faith",
+  "description_ru": "У Фейта блестящие красные ягоды среднего и крупного размера. Цветоносы заметны над листьями, поэтому ягоды удобно собирать.",
+  "facts_sources": [
+    "https://www.angier-international.com/en/faith/"
+  ],
+  "photos": [
+    {
+      "credit": "Canadian Food Inspection Agency",
+      "source_page": "https://active.inspection.gc.ca/english/plaveg/pbrpov/cropreport/str/app00012524e.shtml",
+      "what": "две спелые ягоды",
+      "file": "reviewed-1.jpg"
+    },
+    {
+      "credit": "Canadian Food Inspection Agency",
+      "source_page": "https://active.inspection.gc.ca/english/plaveg/pbrpov/cropreport/str/app00012524e.shtml",
+      "what": "спелые ягоды в разрезе",
+      "file": "reviewed-2.jpg"
+    }
+  ]
+}

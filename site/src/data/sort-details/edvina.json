@@ -1,0 +1,27 @@
+{
+  "name_orig": "Edwina (CIVRH295)",
+  "description_ru": "У Эдвины крупные ярко-красные ягоды правильной формы. Вкус сладкий, с лёгкой кислинкой.",
+  "facts_sources": [
+    "https://www.salvivivai.it/wp-content/uploads/2024/06/C025_FRAGOLA_EDWINA_ita.pdf"
+  ],
+  "photos": [
+    {
+      "credit": "CIV",
+      "source_page": "https://civ.it/wp-content/uploads/2025/02/edwina_CIVRH295-ITA.pdf",
+      "what": "ягоды на кусте",
+      "file": "reviewed-1.jpg"
+    },
+    {
+      "credit": "CIV",
+      "source_page": "https://civ.it/wp-content/uploads/2025/02/edwina_CIVRH295-ITA.pdf",
+      "what": "кисть клубники",
+      "file": "reviewed-2.jpg"
+    },
+    {
+      "credit": "CIV",
+      "source_page": "https://civ.it/wp-content/uploads/2025/02/edwina_CIVRH295-ITA.pdf",
+      "what": "растения с ягодами",
+      "file": "reviewed-3.jpg"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "name_orig": "Klodia (CIVH725)",
+  "description_ru": "У Клодии ровные конические ягоды. Куст растёт полупрямо, а ягоды хорошо видны при сборе.",
+  "facts_sources": [
+    "https://www.salvivivai.it/wp-content/uploads/2023/01/C025_FRAGOLA_CIVH725_en.pdf"
+  ],
+  "photos": [
+    {
+      "credit": "FreshPlaza",
+      "source_page": "https://www.freshplaza.com/remote/https/agfstorage.blob.core.windows.net/misc/FP_it/2024/12/18/klodia2.JPG?preset=ContentFullSmall",
+      "what": "спелые ягоды на кусте",
+      "file": "reviewed-1.jpg"
+    },
+    {
+      "credit": "FreshPlaza",
+      "source_page": "https://www.freshplaza.com/remote/https/agfstorage.blob.core.windows.net/misc/FP_it/2024/12/18/klodia3.JPG?preset=ContentFullSmall",
+      "what": "кисть со спелыми ягодами",
+      "file": "reviewed-2.jpg"
+    },
+    {
+      "credit": "FreshPlaza",
+      "source_page": "https://www.freshplaza.com/remote/https/agfstorage.blob.core.windows.net/misc/FP_it/2024/12/18/klodia4.JPG?preset=ContentFullSmall",
+      "what": "ряды растений в укрытии",
+      "file": "reviewed-3.jpg"
+    }
+  ]
+}

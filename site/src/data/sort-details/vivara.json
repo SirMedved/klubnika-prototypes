@@ -1,0 +1,33 @@
+{
+  "name_orig": "Vivara",
+  "description_ru": "Вивара плодоносит волнами. Ягоды ярко-красные, сердцевидные, ровные по размеру.",
+  "facts_sources": [
+    "https://www.salvivivai.it/wp-content/uploads/2019/05/SALVIVIVAI_FRAGOLA_vivara_ita.pdf"
+  ],
+  "photos": [
+    {
+      "credit": "CIV",
+      "source_page": "https://civ.it/wp-content/uploads/2025/02/Vivara_ITA.pdf",
+      "what": "спелые ягоды среди листьев",
+      "file": "reviewed-1.jpg"
+    },
+    {
+      "credit": "CIV",
+      "source_page": "https://civ.it/fragola/vivara/",
+      "what": "одна спелая ягода",
+      "file": "reviewed-2.jpg"
+    },
+    {
+      "credit": "CIV",
+      "source_page": "https://civ.it/wp-content/uploads/2025/02/Vivara_ITA.pdf",
+      "what": "кисть с ягодами",
+      "file": "reviewed-3.jpg"
+    },
+    {
+      "credit": "CIV",
+      "source_page": "https://civ.it/wp-content/uploads/2025/02/Vivara_ITA.pdf",
+      "what": "растение с ягодами",
+      "file": "reviewed-4.jpg"
+    }
+  ]
+}

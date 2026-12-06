@@ -1,0 +1,27 @@
+{
+  "name_orig": "Hademar",
+  "description_ru": "Хадемар плодоносит волнами. Ягоды блестящие, от красных до тёмно-красных, с плотной мякотью.",
+  "facts_sources": [
+    "https://www.hoffelner.info/en/strawberry-variety-hademar/"
+  ],
+  "photos": [
+    {
+      "credit": "Canadian Food Inspection Agency",
+      "source_page": "https://active.inspection.gc.ca/english/plaveg/pbrpov/cropreport/str/app00013633e.shtml",
+      "what": "спелые ягоды",
+      "file": "reviewed-1.jpg"
+    },
+    {
+      "credit": "Canadian Food Inspection Agency",
+      "source_page": "https://active.inspection.gc.ca/english/plaveg/pbrpov/cropreport/str/app00013633e.shtml",
+      "what": "две спелые ягоды крупным планом",
+      "file": "reviewed-2.jpg"
+    },
+    {
+      "credit": "Canadian Food Inspection Agency",
+      "source_page": "https://active.inspection.gc.ca/english/plaveg/pbrpov/cropreport/str/app00013633e.shtml",
+      "what": "ягоды сбоку и со стороны чашечки",
+      "file": "reviewed-3.jpg"
+    }
+  ]
+}
