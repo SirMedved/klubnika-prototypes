@@ -7,7 +7,15 @@
   "berry": "Средней величины (pomologie.com).",
   "yield": "Высокая урожайность, сорт создан для интенсивного выращивания (pomologie.com).",
   "description_ru": "Ирма выведена в Италии для севера страны и отличается высокой урожайностью. Это ремонтантный сорт: ягоды созревают не один раз, а в течение лета и до осени. Ягоды средней величины, куст рассчитан на интенсивное выращивание.",
-  "photos": [],
+  "photos": [
+    {
+      "file": "catalog-1.jpg",
+      "credit": "DREVO",
+      "source_page": "https://drevo.in.ua/ua/p1362098579-klubnika-irma.html",
+      "what": "ягоды",
+      "license": "unverified"
+    }
+  ],
   "facts_sources": [
     "https://pomologie.com/fraise/fraise1/irma/irma.html",
     "https://www.freshplaza.com/north-america/article/2122081/the-third-season-of-fragola-gets-under-way/"

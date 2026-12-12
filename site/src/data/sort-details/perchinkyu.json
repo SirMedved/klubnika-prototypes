@@ -1,0 +1,17 @@
+{
+  "name_orig": "Pircinque",
+  "description_ru": "Ягоды Перчинкью заметно длиннее, чем шире. У них ровная коническая форма и блестящая красная кожица. Мякоть плотная, светло-красная до самой середины.",
+  "facts_sources": [
+    "https://new.scielo.br/j/hb/a/YL3ZLnWchnWn3mmB4gySnKr/?lang=en",
+    "https://klubnichniyhutorok.by/pircinque/"
+  ],
+  "photos": [
+    {
+      "file": "catalog-1.jpg",
+      "credit": "A. F. Fagherazzi et al., Horticultura Brasileira, рис. 1",
+      "source_page": "https://new.scielo.br/j/hb/a/YL3ZLnWchnWn3mmB4gySnKr/?lang=en",
+      "what": "ягоды",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ]
+}

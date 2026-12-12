@@ -1,0 +1,16 @@
+{
+  "name_orig": "Victory",
+  "description_ru": "У Виктори сильнорослый куст и ягоды среднего размера, по форме напоминающие сердце. Ягоды хорошо сохраняют внешний вид после сбора и переносят перевозку.",
+  "facts_sources": [
+    "https://strawberryvictory.com/"
+  ],
+  "photos": [
+    {
+      "file": "catalog-1.jpg",
+      "credit": "Victory Strawberry",
+      "source_page": "https://strawberryvictory.com/",
+      "what": "ягоды",
+      "license": "unverified"
+    }
+  ]
+}

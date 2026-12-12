@@ -1,0 +1,17 @@
+{
+  "name_orig": "Musica",
+  "description_ru": "Поздний сорт с широкими коническими ягодами и слегка притуплённым кончиком. Первые ягоды особенно крупные, на них иногда заметны бороздки.",
+  "facts_sources": [
+    "https://agronom.cc/en/sorta/fragaria-x/musica",
+    "https://superklubnika.by/klubnika-ksd-pd/"
+  ],
+  "photos": [
+    {
+      "file": "catalog-1.jpg",
+      "credit": "Суперклубника",
+      "source_page": "https://superklubnika.by/klubnika-ksd-pd/",
+      "what": "ягоды",
+      "license": "unverified"
+    }
+  ]
+}

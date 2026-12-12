@@ -1,0 +1,17 @@
+{
+  "name_orig": "Limvalnera",
+  "description_ru": "У Лимвалнеры крупные ягоды в форме вытянутого конуса. Они равномерно окрашиваются в ярко-красный цвет. Кожица блестящая, семена расположены у самой поверхности.",
+  "facts_sources": [
+    "https://patents.google.com/patent/USPP31774P2/en",
+    "https://www.freshplaza.com/north-america/article/9229593/new-strawberry-variety-developed-by-italy-and-the-netherlands/"
+  ],
+  "photos": [
+    {
+      "file": "catalog-1.jpg",
+      "credit": "FreshPlaza, Coviro",
+      "source_page": "https://www.freshplaza.com/north-america/article/9229593/new-strawberry-variety-developed-by-italy-and-the-netherlands/",
+      "what": "ягоды",
+      "license": "unverified"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name_orig": "Brina",
+  "description_ru": "У Брины удлинённые красные ягоды с сочной мякотью. В испытаниях Agrion отметили выраженный аромат и кислинку во вкусе. У ягод нежная поверхность, поэтому собирать их стоит бережно.",
+  "facts_sources": [
+    "https://www.agrion.it/2021/wp-content/uploads/2022/11/FragolaRifDiv22.pdf#page=2"
+  ],
+  "photos": [
+    {
+      "file": "catalog-1.jpg",
+      "credit": "Agrion",
+      "source_page": "https://www.agrion.it/2021/wp-content/uploads/2022/11/FragolaRifDiv22.pdf#page=2",
+      "what": "ягоды",
+      "license": "unverified"
+    }
+  ]
+}

@@ -4,5 +4,13 @@
   "facts_sources": [
     "https://www.angier-international.com/wp-content/uploads/2020/01/ANGIER-cata-2020bdf-1.pdf"
   ],
-  "photos": []
+  "photos": [
+    {
+      "file": "catalog-1.jpg",
+      "credit": "Angier International",
+      "source_page": "https://www.angier-international.com/wp-content/uploads/2020/01/ANGIER-cata-2020bdf-1.pdf#page=6",
+      "what": "ягоды",
+      "license": "unverified"
+    }
+  ]
 }

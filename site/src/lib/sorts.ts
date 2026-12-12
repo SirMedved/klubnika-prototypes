@@ -113,6 +113,7 @@ export interface SortPhoto {
   alt: string;
   credit?: string;
   sourcePage?: string;
+  license?: string;
 }
 
 export interface SortDetails {
@@ -140,7 +141,7 @@ interface DetailsJson {
   yield?: string;
   plant?: string;
   description_ru: string;
-  photos?: { file: string; credit?: string; source_page?: string; what?: string }[];
+  photos?: { file: string; credit?: string; source_page?: string; license?: string; what?: string }[];
 }
 
 const detailFiles = import.meta.glob<DetailsJson>('../data/sort-details/*.json', { eager: true, import: 'default' });
@@ -153,7 +154,7 @@ export const detailsFor = (s: Sort): SortDetails | undefined => {
   for (const p of d.photos ?? []) {
     const src = photoFiles[`../assets/sorts/${s.slug}/${p.file}`];
     if (!src) throw new Error(`sort-details/${s.slug}.json: missing photo ${p.file}`);
-    photos.push({ src, alt: `Клубника ${s.name}${p.what ? `: ${p.what}` : ''}`, credit: p.credit, sourcePage: p.source_page });
+    photos.push({ src, alt: `Клубника ${s.name}${p.what ? `: ${p.what}` : ''}`, credit: p.credit, sourcePage: p.source_page, license: p.license });
   }
   return {
     nameOrig: d.name_orig, breeder: d.breeder?.replace(/\s*\([^)]*\)/g, ''), origin: d.origin_country, year: d.year,

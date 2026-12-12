@@ -1,0 +1,16 @@
+{
+  "name_orig": "Petra",
+  "description_ru": "У Петры длинные плодовые кисти. Ягоды вытянутые, плотные, красно-оранжевые, с блеском. Отличительная черта сорта: крупная зелёная чашечка.",
+  "facts_sources": [
+    "https://www.agrion.it/2021/wp-content/uploads/2022/11/FragolaRifDiv22.pdf#page=3"
+  ],
+  "photos": [
+    {
+      "file": "catalog-1.jpg",
+      "credit": "Agrion",
+      "source_page": "https://www.agrion.it/2021/wp-content/uploads/2022/11/FragolaRifDiv22.pdf#page=3",
+      "what": "ягоды",
+      "license": "unverified"
+    }
+  ]
+}

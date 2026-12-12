@@ -4,5 +4,13 @@
   "facts_sources": [
     "https://www.meiosis.co.uk/fruit_types/olympia/"
   ],
-  "photos": []
+  "photos": [
+    {
+      "file": "catalog-1.jpg",
+      "credit": "Кліома Сервіс",
+      "source_page": "https://klioma.com.ua/ua/yagodni/sagentsi-klubmiki/klubnika-olimpia-klas-a/",
+      "what": "ягоды",
+      "license": "unverified"
+    }
+  ]
 }

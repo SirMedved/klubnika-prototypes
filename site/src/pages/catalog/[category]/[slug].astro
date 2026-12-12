@@ -78,7 +78,9 @@ const jsonLd = {
         </div>
       )}
       {photos.length > 0 && (
-        <p class="credit">Фото: {credits.map((p, i) => <>{i > 0 && ', '}{p.sourcePage ? <a href={p.sourcePage} rel="nofollow noopener" target="_blank">{p.credit ?? 'источник'}</a> : p.credit}</>)}</p>
+        <p class="credit">Фото: {credits.map((p, i) => <>{i > 0 && ', '}{p.sourcePage ? <a href={p.sourcePage} rel="nofollow noopener" target="_blank">{p.credit ?? 'источник'}</a> : p.credit}
+          {p.license === 'https://creativecommons.org/licenses/by/4.0/' && <> · <a href={p.license}>CC BY 4.0</a></>}
+        </>)}</p>
       )}
       {photos.length === 0 && <p class="credit">Фото сорта с нашей плантации добавим в сезон.</p>}
     </div>
