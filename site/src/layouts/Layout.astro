@@ -2,6 +2,7 @@
 // Единый каркас всех страниц: шапка, лента меню, левая колонка, контент, футер.
 // Страница отдаёт только содержимое <main>; разъехаться шапкам и футерам негде.
 import '../styles/global.css';
+import PalettePreview from '../components/PalettePreview.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CategoryColumn from '../components/CategoryColumn.astro';
@@ -34,6 +35,7 @@ const fullTitle = title.includes('Клубника-Минск') ? title : `${tit
   <slot name="head" />
 </head>
 <body>
+  <PalettePreview />
   <Header active={active} />
   <div class="page">
     <main id="content">

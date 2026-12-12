@@ -1,0 +1,74 @@
+---
+import { url } from '../lib/site';
+const palettes = [
+  ['Сейчас', '#E8F04D', '#4385BE', 'Привычный лимонный фон и голубое меню. Сравните, легко ли читать белые буквы в меню и цены под фотографиями.'],
+  ['Солнечный', '#F4EC81', '#265887', 'Оставили лимонный фон, но сделали его светлее, а меню темнее. Белые буквы лучше видны, и сайт по-прежнему легко узнать.'],
+  ['Ваниль и джинс', '#F6ECD0', '#3A5676', 'Светлый кремовый фон и спокойный синий. Сравните фото ягод: на таком фоне красный цвет заметнее, а рамки меньше отвлекают.'],
+  ['Поле и небо', '#F8E292', '#1D5A69', 'Тёплый жёлтый напоминает солнце, а синий с зелёным оттенком сочетается с листьями на фото. Посмотрите, хорошо ли выделяются красные кнопки.'],
+  ['Ярмарка', '#F9E15C', '#253F91', 'Яркий жёлтый и густой синий сильнее всего отличаются друг от друга. Попробуйте быстро найти меню, а затем почитать длинное описание.'],
+  ['Песок и черника', '#F1DFC0', '#343D73', 'Песочный фон и черничное меню. Жёлтого здесь меньше всего. Сравните с первым вариантом: какой фон приятнее, когда листаете много сортов?'],
+];
+---
+<details class="preview">
+  <summary>Сравнить цвета · <span id="palette-name">0. Сейчас</span></summary>
+  <div class="choices">
+    {palettes.map(([name, sun, nav, reason], i) => (
+      <button type="button" data-tone={i} data-reason={reason} aria-pressed={i === 0}>
+        <i style={`background:linear-gradient(90deg,${sun} 50%,${nav} 50%)`}></i>{i}. {name}
+      </button>
+    ))}
+  </div>
+  <p id="palette-note" aria-live="polite">{palettes[0][3]}</p>
+  <p>Сравниваем одни и те же фотографии и текст. В новых вариантах белые буквы меню заметнее на тёмном фоне. Ориентир для обычного текста: <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">контраст от 4,5:1</a>.</p>
+  <a href={url('cart/')}>Сравнить ввод количества в корзине</a>
+</details>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-tone]');
+  const key = 'klubnika.preview.palette';
+  function select(tone: string) {
+    document.documentElement.dataset.preview = tone;
+    for (const button of buttons) {
+      const active = button.dataset.tone === tone;
+      button.setAttribute('aria-pressed', String(active));
+      if (active) {
+        document.getElementById('palette-name')!.textContent = button.textContent;
+        document.getElementById('palette-note')!.textContent = button.dataset.reason!;
+      }
+    }
+  }
+  for (const button of buttons) button.onclick = () => {
+    const tone = button.dataset.tone!;
+    select(tone);
+    try { localStorage.setItem(key, tone); } catch { /* Page-only preview */ }
+  };
+  window.addEventListener('pageshow', () => {
+    try { select(localStorage.getItem(key) ?? '0'); } catch { select('0'); }
+  });
+</script>
+<style is:global>
+  :root[data-preview="1"] {
+    --yellow:#F4EC81; --blue:#265887; --navy:#173754; --blue-d:#164C7C; --red:#A52D2B; --price:#942527; --gold:#EED16A; --card:#EEF1CA; --olive:#3A4B18; --paper:#FFFCE9;
+  }
+  :root[data-preview="2"] {
+    --yellow:#F6ECD0; --blue:#3A5676; --navy:#243A57; --blue-d:#244D78; --red:#A02F3E; --price:#8D2638; --gold:#EAD597; --card:#EFECDC; --olive:#425434; --paper:#FFFCF5;
+  }
+  :root[data-preview="3"] {
+    --yellow:#F8E292; --blue:#1D5A69; --navy:#154652; --blue-d:#174B61; --red:#9D3037; --price:#8B2930; --gold:#EFD379; --card:#E3ECD1; --olive:#315A37; --paper:#FFFBEB;
+  }
+  :root[data-preview="4"] {
+    --yellow:#F9E15C; --blue:#253F91; --navy:#1D3067; --blue-d:#243F88; --red:#A32D32; --price:#92242A; --gold:#F2CA56; --card:#F4EDC6; --olive:#4A4D21; --paper:#FFFAE3;
+  }
+  :root[data-preview="5"] {
+    --yellow:#F1DFC0; --blue:#343D73; --navy:#292C56; --blue-d:#343D73; --red:#9A3549; --price:#802B3D; --gold:#E8CB93; --card:#F0EEE0; --olive:#435239; --paper:#FFF9ED;
+  }
+  :root[data-preview]:not([data-preview="0"]) :is(.pr,.price) {color:var(--price)}
+  .preview {position:relative;z-index:1;background:#fffdf6;color:#172e43;text-align:center;font-size:16px}
+  .preview summary {cursor:pointer;font-weight:700;padding:11px}
+  .preview[open] {padding-bottom:12px}
+  .preview p {max-width:70ch;margin:8px auto;padding:0 12px}
+  .choices {display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:4px}
+  .choices button,.qty-picks button {background:white;color:#163b66;cursor:pointer;border:1px solid #718398;border-radius:9px;min-height:44px;font:inherit;font-weight:600;padding:6px 12px}
+  .choices button[aria-pressed=true] {background:#163b66;color:white}
+  .choices i {display:inline-block;width:28px;height:18px;border:1px solid #aebaca;border-radius:6px;vertical-align:middle;margin-right:6px}
+  @media(max-width:600px){.preview .choices button{width:47%;padding:5px;font-size:15px}}
+</style>

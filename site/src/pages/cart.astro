@@ -14,6 +14,11 @@ import { CONTACTS, DELIVERY, MIN_ORDER_BYN, url } from '../lib/site';
   </section>
 
   <section data-cart-full hidden>
+    <div class="choices" id="quantity-preview" role="group" aria-label="Как менять количество">
+      <button type="button" aria-pressed="true">А. Поле и −/+</button>
+      <button type="button" aria-pressed="false">Б. Ещё кнопки 5, 10, 15</button>
+    </div>
+    <p class="note" id="quantity-tip" aria-live="polite"></p>
     <div class="cart-head"><span>Сорт</span><span>Цена</span><span>Количество</span><span>Сумма</span><span></span></div>
     <div id="cartRows"></div>
     <div class="cart-total"><small id="cartCount"></small><span>Итого: <span id="cartTotal">0,00</span> руб</span></div>
@@ -62,6 +67,13 @@ import { CONTACTS, DELIVERY, MIN_ORDER_BYN, url } from '../lib/site';
     </section>
   </section>
 </Layout>
+<style is:global>
+  #quantity-tip{text-align:center;margin:6px 0 16px}
+  .qty-picks{display:none}
+  .fast .qty-picks{display:flex;gap:3px;margin-top:6px}
+  .qty-picks button{font-size:14px;padding:0;width:44px}
+  .qty button:disabled{opacity:.45;cursor:default}
+</style>
 
 <script>
   import { clear, count, fmt, getCart, onCartChange, setQty, total, type CartItem } from '../scripts/cart';
@@ -70,6 +82,22 @@ import { CONTACTS, DELIVERY, MIN_ORDER_BYN, url } from '../lib/site';
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
   const rows = $('cartRows');
   const MIN = 75;
+  const modes = document.querySelectorAll<HTMLButtonElement>('#quantity-preview button');
+  const modeKey = 'klubnika.preview.quantity';
+  function chooseMode(fast: boolean) {
+    rows?.classList.toggle('fast', fast);
+    modes.forEach((b, i) => b.setAttribute('aria-pressed', String(i === Number(fast))));
+    $('quantity-tip')!.textContent = fast
+      ? 'Кнопка ставит ровно столько штук, а не прибавляет их. Другое число можно ввести в поле.'
+      : 'Нажмите на число и введите нужное количество или используйте минус и плюс.';
+  }
+  modes.forEach((b, i) => b.onclick = () => {
+    chooseMode(i === 1);
+    try { localStorage.setItem(modeKey, String(i)); } catch { /* Page-only preview */ }
+  });
+  window.addEventListener('pageshow', () => {
+    try { chooseMode(localStorage.getItem(modeKey) === '1'); } catch { chooseMode(false); }
+  });
 
   const delivery = (): Delivery => {
     const v = document.querySelector<HTMLInputElement>('input[name="delivery"]:checked')?.value;
@@ -82,7 +110,9 @@ import { CONTACTS, DELIVERY, MIN_ORDER_BYN, url } from '../lib/site';
     el.innerHTML = `
       <div class="nm"><a></a><span class="tp"></span></div>
       <div class="pr"></div>
-      <div class="qt"><span class="qty"><button type="button" data-d="-1" aria-label="Меньше">−</button><input type="number" min="1" inputmode="numeric" aria-label="Количество"><button type="button" data-d="1" aria-label="Больше">+</button></span></div>
+      <div class="qt"><span class="qty"><button type="button" data-d="-1" aria-label="Меньше">−</button><input type="number" min="1" inputmode="numeric" aria-label="Количество"><button type="button" data-d="1" aria-label="Больше">+</button></span>
+        <div class="qty-picks">${[5, 10, 15].map(n => `<button type="button" data-qty="${n}">${n} шт</button>`).join('')}</div>
+      </div>
       <div class="sum"></div>
       <button type="button" class="del" aria-label="Убрать из корзины">×</button>`;
     const a = el.querySelector('a');
@@ -93,8 +123,19 @@ import { CONTACTS, DELIVERY, MIN_ORDER_BYN, url } from '../lib/site';
     const input = el.querySelector('input');
     if (input) {
       input.value = String(i.qty);
-      input.addEventListener('change', () => setQty(i.slug, Math.max(0, Math.floor(Number(input.value) || 0))));
+      input.addEventListener('change', () => {
+        const n = input.valueAsNumber;
+        if (!Number.isSafeInteger(n) || n < 1) input.value = String(i.qty);
+        else if (n !== i.qty) setQty(i.slug, n);
+      });
+      input.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); input.blur(); }
+      });
     }
+    el.querySelectorAll<HTMLButtonElement>('[data-qty]').forEach(b => {
+      b.onclick = () => setQty(i.slug, Number(b.dataset.qty));
+    });
+    el.querySelector<HTMLButtonElement>('[data-d="-1"]')!.disabled = i.qty === 1;
     el.querySelectorAll<HTMLElement>('[data-d]').forEach((b) => b.addEventListener('click', () => setQty(i.slug, i.qty + Number(b.dataset.d))));
     el.querySelector('.del')?.addEventListener('click', () => setQty(i.slug, 0));
     return el;
