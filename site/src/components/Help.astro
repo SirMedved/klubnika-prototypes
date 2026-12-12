@@ -1,0 +1,25 @@
+---
+import { CONTACTS } from '../lib/site';
+---
+<button type="button" class="help-open" popovertarget="phone-help">Нужна помощь?</button>
+<section popover="auto" id="phone-help" aria-label="Позвонить в питомник">
+  <button type="button" popovertarget="phone-help" popovertargetaction="hide" aria-label="Закрыть помощь">×</button>
+  <h2>Позвонить в питомник</h2>
+  {[CONTACTS.consult, CONTACTS.orders].map(c => (
+    <p>{c.who}, {c.role}<br/><a href={`tel:${c.tel}`}>{c.phone}</a></p>
+  ))}
+</section>
+<style>
+  .help-open,#phone-help{position:fixed;inset:auto 12px max(12px,env(safe-area-inset-bottom)) auto;box-shadow:0 3px 14px #0003;border-radius:16px}
+  .help-open{z-index:10;background:var(--blue-d);color:white;border:2px solid white;padding:10px 16px;font-weight:600;cursor:pointer;font-size:16px}
+  #phone-help{background:var(--paper);color:var(--tx);border:1px solid var(--navy);padding:16px;width:min(355px,100% - 24px);max-height:85dvh}
+  #phone-help h2{font-size:19px;color:var(--navy)}
+  #phone-help p{margin-top:16px}
+  #phone-help a{display:inline-block;font-size:21px;font-weight:700;padding:6px 0}
+  #phone-help button{float:right;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:white;font-size:24px;cursor:pointer}
+  :global(.site-footer){padding-bottom:80px}
+  @media(max-width:700px){
+    .help-open{transition:visibility 0s .4s}
+    :global(body:has(input:focus,textarea:focus)) .help-open{visibility:hidden;transition:none}
+  }
+</style>

@@ -1,0 +1,115 @@
+---
+import { url } from '../lib/site';
+// Colour, position on the tree, size, landing position.
+const fruit = [
+  ['blue',169,50,16,146,135], ['red',198,23,21,188,140],
+  ['blue',228,19,15,222,145], ['red',250,30,22,266,138],
+  ['blue',215,56,17,206,128], ['red',189,66,21,180,123],
+  ['red',164,72,19,163,138], ['blue',231,83,16,238,131],
+  ['red',252,66,21,249,142], ['blue',273,54,15,286,132],
+] as const;
+---
+<button type="button" class="bh-logo" aria-label="Остановить анимацию медведя" title="Остановить анимацию медведя">
+<svg class="scene" viewBox="58 0 254 166" aria-hidden="true">
+  <defs>
+    <radialGradient id="bbG" cx="0.38" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#8ea3d6"/>
+      <stop offset="0.45" stop-color="#4a5e9c"/>
+      <stop offset="1" stop-color="#1a2450"/>
+    </radialGradient>
+    <radialGradient id="bloom" cx="0.35" cy="0.28" r="0.55">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="crown">
+      <circle r="6.8" fill="#18214a" opacity="0.65"/>
+      <path d="M0 -6 L1.53 -2.1 L5.71 -1.85 L2.47 0.8 L3.53 4.85 L0 2.6 L-3.53 4.85 L-2.47 0.8 L-5.71 -1.85 L-1.53 -2.1Z" fill="#2a376b" stroke="#8296c8" stroke-width="0.8" stroke-linejoin="round"/>
+    </g>
+    <g id="bb">
+      <circle r="20" fill="url(#bbG)"/>
+      <circle r="20" fill="url(#bloom)"/>
+      <g transform="translate(-1 -4) scale(1.25)"><use href="#crown"/></g>
+      <path d="M-15 -9 A17 17 0 0 1 -5 -16" stroke="#b8c7ee" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </g>
+
+    <symbol id="blueberry" viewBox="-20 -20 40 40"><use href="#bb"/></symbol></defs>
+  <path d="M65 143 Q106 135 147 142 T274 141 L299 146 Q277 155 104 154 Q78 151 65 143" fill="#d5d98a"/>
+  <path d="M191 145h71m-148 6h28" stroke="#a0ae63" stroke-width="2" stroke-linecap="round"/>
+  <g class="tree">
+    <path d="M215 142c3-19 2-38-2-58l13-1c1 24 6 42 13 59z" fill="#925435" stroke="#603d2c" stroke-width="3"/>
+    <path d="M223 116 Q193 127 158 104" stroke="#603d2c" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <path d="M223 116 Q193 127 158 104" stroke="#814326" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M175 113q6-5 5-15m14 21q9 0 15-8" stroke="#603d2c" fill="none" stroke-width="4" stroke-linecap="round"/>
+    <path d="M180 104Q165 103 166 93Q178 92 180 104M180 103Q182 90 195 92Q193 102 180 103M190 119Q205 120 207 131Q194 132 190 119" fill="#66a84e" stroke="#255640" stroke-width="1.8"/>
+    <path d="M223 115c-5-17-20-26-31-32m32 27c4-17 16-23 23-32" fill="none" stroke="#603d2c" stroke-width="7" stroke-linecap="round"/>
+    <path d="M166 68c-10-17 4-36 25-35 5-23 35-30 52-14 22-4 40 14 35 33 23 10 18 42-2 49-7 12-36 19-51 8-20 8-44 1-47-11-18 1-29-20-12-30z" fill="#387249" stroke="#255640" stroke-width="4"/>
+    <path d="M180 64c1-14 10-19 21-19 4-16 20-21 36-16 9 2 17 10 15 21-14-4-20 12-41 11-13-5-18 2-31 3z" fill="#70a75d"/>
+    <path d="M236 93c18 6 33-4 40-17m-96-1c10-4 18-3 27 4" fill="none" stroke="#507f44" stroke-width="4" stroke-linecap="round"/>
+    {fruit.map(([kind,x,y,size,left,ground]) => (
+      <g class="fall" style={`--dx:${left-x}px;--dy:${ground-y}px`}>
+        {kind === 'red'
+          ? <image href={url('berry.svg')} x={x} y={y} width={size} height={size}/>
+          : <use href="#blueberry" x={x} y={y} width={size} height={size}/>}
+      </g>
+    ))}
+  </g>
+  <g transform="translate(1 1)"><g class="bear">
+    <g class="feet back-foot"><path d="M91 125c-5 3-7 11-2 16l16 1c5-2 7-7 4-13" fill="#6b4638" stroke="#4c342b" stroke-width="3"/></g>
+    <g class="feet"><path d="M117 129c-4 5-6 10-2 14l18 1c6-3 7-7 3-14" fill="#8f5a43" stroke="#4c342b" stroke-width="3"/></g>
+    <circle cx="91" cy="112" r="8" fill="#925b40" stroke="#4c342b" stroke-width="3"/>
+    <path d="M104 137c-14-5-18-22-11-37 5-11 20-18 33-12 14 7 19 20 17 33-2 12-10 18-24 18z" fill="#9c6548" stroke="#4c342b" stroke-width="3"/>
+    <path d="M118 128c-10-2-14-12-10-21 3-8 12-11 18-5 6 7 7 18 1 24z" fill="#d5a77a"/>
+    <circle cx="116" cy="58" r="10" fill="#925c42" stroke="#4c342b" stroke-width="3"/>
+    <circle cx="146" cy="55" r="9" fill="#925c42" stroke="#4c342b" stroke-width="3"/>
+    <circle cx="116" cy="58" r="4" fill="#e0aa88"/><circle cx="146" cy="55" r="4" fill="#e0aa88"/>
+    <path d="M105 78c0-15 12-22 27-22s27 7 27 19c0 12-9 23-25 23-16 0-28-7-29-20z" fill="#aa704e" stroke="#4c342b" stroke-width="3"/>
+    <ellipse cx="148" cy="83" rx="13" ry="10" fill="#e3ae83"/>
+    <path d="M148 80q8-5 12 0-2 6-7 6z" fill="#42322d"/><circle cx="143" cy="70" r="2.6" fill="#35252a"/>
+    <path d="M149 88q5 3 8-1" fill="none" stroke="#5d392e" stroke-width="1.7" stroke-linecap="round"/>
+    <g class="paw">
+      <path d="M121 105C132 104 136 110 146 104Q155 96 161 103C169 113 149 124 132 122Q120 121 118 114" fill="#b27c5a" stroke="#4c342b" stroke-width="3" stroke-linecap="round"/>
+      <path d="M155 105l4 4m-7 0 4 4" stroke="#75432e" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </g></g>
+</svg>
+</button>
+<style>
+  .scene {display:block;width:100%}
+  /* One 30 s clock. The branch settles at 1.5 s, then all fruit detach. */
+  .tree,.paw,.fall {animation:shake 30s ease-in-out infinite;transform-origin:221px 133px}
+  .paw {animation-name:pull;transform-origin:122px 110px}
+  .fall {animation-name:fall;transform-origin:0 0}
+  .paused :is(.tree,.paw,.fall) {animation:none}
+  @keyframes shake {
+    0%,5%,100% {transform:rotate(0)}
+    1%,2.6%,4.2% {transform:rotate(6deg)}
+    1.8%,3.4% {transform:rotate(-5deg)}
+  }
+  @keyframes pull {
+    0%,5%,100% {transform:rotate(0)}
+    1%,2.6%,4.2% {transform:rotate(-9deg)}
+    1.8%,3.4% {transform:rotate(7deg)}
+  }
+  @keyframes fall {
+    0%,5% {transform:none;opacity:1;animation-timing-function:ease-in}
+    7.6%,8.6%,13% {transform:translate(var(--dx),var(--dy));opacity:1}
+    8% {transform:translate(var(--dx),calc(var(--dy) - 4px))}
+    15% {transform:translate(var(--dx),var(--dy));opacity:0}
+    15.1% {transform:none;opacity:0}
+    18%,100% {transform:none;opacity:1}
+  }
+</style>
+<script>
+  const logo = document.querySelector<HTMLButtonElement>('.bh-logo')!;
+  function pause(paused: boolean) {
+    logo.classList.toggle('paused', paused);
+    logo.title = paused ? 'Включить анимацию медведя' : 'Остановить анимацию медведя';
+    logo.setAttribute('aria-label', logo.title);
+  }
+  logo.onclick = () => {
+    const paused = !logo.classList.contains('paused');
+    pause(paused);
+    try { sessionStorage.setItem('bear.paused', String(paused)); } catch { /* page only */ }
+  };
+  try { pause(sessionStorage.getItem('bear.paused') === 'true'); } catch { /* page only */ }
+</script>

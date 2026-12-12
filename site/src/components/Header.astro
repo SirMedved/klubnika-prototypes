@@ -4,7 +4,7 @@ import Social from './Social.astro';
 import Icon from './Icon.astro';
 import { CONTACTS, NAV, url, type NavId } from '../lib/site';
 import headPhoto from '../assets/brand/head-berries.jpg';
-import logo from '../assets/brand/logo-berries-v2.svg';
+import Bear from './Bear.astro';
 
 interface Props { active?: NavId }
 const { active } = Astro.props;
@@ -36,7 +36,7 @@ const { active } = Astro.props;
         <div class="bh-domain">klubnika-minsk.by</div>
         <div class="bh-sub">РАССАДА КЛУБНИКИ В МИНСКЕ</div>
       </div>
-      <img class="bh-logo" src={logo.src} width="110" height="90" alt="" />
+      <Bear />
       <div class="bh-contacts">
         <div><a href={`tel:${CONTACTS.orders.tel}`}>{CONTACTS.orders.phone}</a><span class="lbl">{CONTACTS.orders.who}, {CONTACTS.orders.role}</span></div>
         <div><a href={`tel:${CONTACTS.consult.tel}`}>{CONTACTS.consult.phone}</a><span class="lbl">{CONTACTS.consult.who}, {CONTACTS.consult.role}</span></div>

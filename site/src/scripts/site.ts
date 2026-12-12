@@ -27,13 +27,27 @@ renderCartMarks();
 
 // ---------- всплывашка «добавлено» ----------
 let toastTimer = 0;
+let pointed = false;
+function pointToCart(link: HTMLAnchorElement) {
+  if (pointed) return;
+  pointed = true;
+  try {
+    if (sessionStorage.getItem('cart.pointed')) return;
+    sessionStorage.setItem('cart.pointed', '1');
+  } catch { /* page only */ }
+  const navCart = document.querySelector<HTMLAnchorElement>('nav.main a[href$="cart/"]');
+  const box = navCart?.getBoundingClientRect();
+  const target = navCart && box && box.width && box.top >= 0 && box.bottom < innerHeight - 55 ? navCart : link;
+  target.classList.add('cart-point');
+  setTimeout(() => target.classList.remove('cart-point'), 3500);
+}
 function toast(text: string): void {
   let el = document.getElementById('toast');
   if (!el) {
     el = document.createElement('div');
     el.id = 'toast';
     el.setAttribute('role', 'status');
-    el.style.cssText = 'position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;background:#1C1B1A;color:#fff;padding:12px 18px;border-radius:10px;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:calc(100% - 24px)';
+    el.style.cssText = 'position:fixed;left:50%;bottom:76px;width:max-content;transform:translateX(-50%);z-index:20;background:#1C1B1A;color:#fff;padding:12px 18px;border-radius:10px;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:calc(100% - 24px)';
     document.body.append(el);
   }
   const cartHref = document.querySelector<HTMLAnchorElement>('nav.main a[href$="cart/"]')?.href ?? '#';
@@ -45,6 +59,7 @@ function toast(text: string): void {
   a.style.cssText = 'color:#E8F04D;font-weight:600';
   el.append(a);
   el.hidden = false;
+  pointToCart(a);
   window.clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => { if (el) el.hidden = true; }, 3500);
 }
@@ -79,7 +94,7 @@ function berryField(): void {
   interface Berry { x: number; y: number; s: number; v: number; r: number; vr: number; sway: number }
   const make = (init: boolean): Berry => ({
     x: Math.random() * W, y: init ? Math.random() * H : -40,
-    s: mobile ? 14 + Math.random() * 14 : 26 + Math.random() * 30,
+    s: mobile ? 11 + Math.random() * 9 : 16 + Math.random() * 20,
     v: 12 + Math.random() * 22, r: Math.random() * Math.PI * 2,
     vr: (Math.random() - 0.5) * 0.8, sway: Math.random() * Math.PI * 2,
   });

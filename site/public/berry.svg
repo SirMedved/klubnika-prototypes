@@ -1,27 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- листья -->
-  <g>
-    <path d="M50 22 L38 8 L46 20 L34 14 L44 25 L30 24 L43 30 Z" fill="#2d7a1e"/>
-    <path d="M50 22 L62 8 L54 20 L66 14 L56 25 L70 24 L57 30 Z" fill="#359426"/>
-    <path d="M50 24 C44 20 40 20 36 24 C42 26 46 27 50 27 C54 27 58 26 64 24 C60 20 56 20 50 24 Z" fill="#3fa82d"/>
-  </g>
-  <!-- ягода: сердце -->
-  <path d="M50 92 C30 78 18 60 18 44 C18 32 27 26 38 26 C44 26 48 29 50 33 C52 29 56 26 62 26 C73 26 82 32 82 44 C82 60 70 78 50 92 Z" fill="#d92b1f"/>
-  <!-- блик -->
-  <path d="M30 40 C28 48 30 58 36 68 C34 56 33 47 34 41 Z" fill="#ffffff" opacity=".25"/>
-  <!-- семечки -->
-  <g fill="#ffe9b0">
-    <ellipse cx="34" cy="44" rx="2.2" ry="3.2"/>
-    <ellipse cx="44" cy="38" rx="2.2" ry="3.2"/>
-    <ellipse cx="56" cy="38" rx="2.2" ry="3.2"/>
-    <ellipse cx="66" cy="44" rx="2.2" ry="3.2"/>
-    <ellipse cx="28" cy="56" rx="2.2" ry="3.2"/>
-    <ellipse cx="40" cy="54" rx="2.2" ry="3.2"/>
-    <ellipse cx="52" cy="52" rx="2.2" ry="3.2"/>
-    <ellipse cx="64" cy="56" rx="2.2" ry="3.2"/>
-    <ellipse cx="34" cy="68" rx="2.2" ry="3.2"/>
-    <ellipse cx="46" cy="68" rx="2.2" ry="3.2"/>
-    <ellipse cx="58" cy="70" rx="2.2" ry="3.2"/>
-    <ellipse cx="50" cy="82" rx="2.2" ry="3.2"/>
-  </g>
+<defs>
+<radialGradient id="red" cx=".28" cy=".24" r=".83"><stop stop-color="#ff8061"/><stop offset=".54" stop-color="#ff392a"/><stop offset="1" stop-color="#b82116"/></radialGradient>
+<linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#abdb46"/><stop offset="1" stop-color="#21773e"/></linearGradient>
+</defs>
+<path d="M50 92C37 88 5 60 6 36C7 16 32 12 50 26C68 12 93 16 94 36C95 60 63 88 50 92Z" fill="url(#red)" stroke="#b82116" stroke-width="2"/>
+<path d="M15 43C11 32 20 24 31 26Q19 30 15 43" fill="white" opacity=".8"/>
+<g fill="#980e1b" opacity=".55" transform="translate(1 1.8)"><ellipse cx="30" cy="44" rx="2.1" ry="3.3" transform="rotate(-10 30 44)"/><ellipse cx="50" cy="44" rx="2.1" ry="3.3" transform="rotate(0 50 44)"/><ellipse cx="70" cy="44" rx="2.1" ry="3.3" transform="rotate(10 70 44)"/><ellipse cx="39" cy="59" rx="2.1" ry="3.3" transform="rotate(-5 39 59)"/><ellipse cx="61" cy="59" rx="2.1" ry="3.3" transform="rotate(5 61 59)"/><ellipse cx="50" cy="74" rx="2.1" ry="3.3" transform="rotate(0 50 74)"/></g>
+<g fill="#ffeb9a"><ellipse cx="30" cy="44" rx="2.1" ry="3.3" transform="rotate(-10 30 44)"/><ellipse cx="50" cy="44" rx="2.1" ry="3.3" transform="rotate(0 50 44)"/><ellipse cx="70" cy="44" rx="2.1" ry="3.3" transform="rotate(10 70 44)"/><ellipse cx="39" cy="59" rx="2.1" ry="3.3" transform="rotate(-5 39 59)"/><ellipse cx="61" cy="59" rx="2.1" ry="3.3" transform="rotate(5 61 59)"/><ellipse cx="50" cy="74" rx="2.1" ry="3.3" transform="rotate(0 50 74)"/></g>
+<path d="M50 23Q48 12 57 4" stroke="#226539" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M50 21Q39 5 18 11Q26 23 43 23Q29 23 27 36Q41 35 49 27Q56 38 68 36L59 24Q78 25 84 11Q64 6 50 21" fill="url(#leaf)" stroke="#225c31" stroke-width="2" stroke-linejoin="round"/>
 </svg>
