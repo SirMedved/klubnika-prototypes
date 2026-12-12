@@ -14,8 +14,8 @@ const pages = htmlFiles(DIST);
 test.describe('собранный сайт', () => {
   test.beforeEach(({}, info) => { test.skip(info.project.name !== 'desktop', 'один прогон достаточно'); });
 
-  test('страниц: главная, каталог, 5 разделов, 100 сортов, 4 служебные', () => {
-    expect(pages.length).toBe(111);
+  test('страниц: главная, каталог, 5 разделов клубники, голубика, 100 сортов, 4 служебные', () => {
+    expect(pages.length).toBe(112);
   });
 
   test('на каждой странице ровно одна шапка, меню, колонка, main и футер', () => {

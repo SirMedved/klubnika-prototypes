@@ -1,0 +1,152 @@
+[
+  {
+    "name": "Дюк",
+    "original": "Duke",
+    "method": "cutting",
+    "slug": "duke",
+    "description": "Ранний сорт с прямыми крепкими побегами. Цветёт сравнительно поздно, а урожай созревает дружно. Удобен, если хочется собрать основную часть ягод за короткий срок.",
+    "source": "https://extension.psu.edu/blueberry-variety-selection-in-the-home-fruit-planting",
+    "photoPage": "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777",
+    "credit": "Haley Sater, University of Maryland"
+  },
+  {
+    "name": "Река",
+    "original": "Reka",
+    "method": "vitro",
+    "slug": "reka",
+    "description": "Ранний сорт из Новой Зеландии. Куст сильнорослый, с прямыми побегами. Ягод много, они некрупные, с пряной ноткой во вкусе.",
+    "source": "https://extension.psu.edu/blueberry-variety-selection-in-the-home-fruit-planting",
+    "photoPage": "https://www.matysiak.com.pl/p782,borowka-amerykanska-reka-sadzonka-1-roczna.html",
+    "credit": "Szkółka Matysiak"
+  },
+  {
+    "name": "Патриот",
+    "original": "Patriot",
+    "method": "vitro",
+    "slug": "patriot",
+    "description": "Ранний сорт с крупными плотными ягодами для свежего стола. Цветёт рано. Лучше многих других сортов переносит более тяжёлые почвы.",
+    "source": "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777",
+    "photoPage": "https://www.matysiak.com.pl/k98,rosliny-owocowe-borowka-amerykanska-patriot.html",
+    "credit": "Szkółka Matysiak"
+  },
+  {
+    "name": "Ханна Чойс",
+    "original": "Hannah’s Choice",
+    "method": "cutting",
+    "slug": "hannahs-choice",
+    "description": "Ранняя голубика с очень сладкими, ароматными ягодами. Урожайность умеренная. Хороший выбор для домашнего сада, если важнее всего вкус свежих ягод.",
+    "source": "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777",
+    "photoPage": "https://www.matysiak.com.pl/p93,borowka-amerykanska-hannah-s-choice.html",
+    "credit": "Szkółka Matysiak"
+  },
+  {
+    "name": "Блюкроп",
+    "original": "Bluecrop",
+    "method": "cutting",
+    "slug": "bluecrop",
+    "description": "Среднеспелый сорт с прямыми побегами. Ягоды плотные, характерный вкус голубики особенно хорошо раскрывается при полном созревании. Сбор растянут.",
+    "source": "https://extension.psu.edu/blueberry-variety-selection-in-the-home-fruit-planting",
+    "photoPage": "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777",
+    "credit": "Haley Sater, University of Maryland"
+  },
+  {
+    "name": "Блюголд",
+    "original": "Bluegold",
+    "method": "vitro",
+    "slug": "bluegold",
+    "description": "Среднеспелый зимостойкий сорт. Куст сравнительно невысокий, осенью листья желтеют. При сборе на ягодах иногда остаются плодоножки.",
+    "source": "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777",
+    "photoPage": "https://www.matysiak.com.pl/k96,rosliny-owocowe-borowka-amerykanska-bluegold.html",
+    "credit": "Szkółka Matysiak"
+  },
+  {
+    "name": "Дениз Блю",
+    "original": "Denise Blue",
+    "method": "cutting",
+    "slug": "denise-blue",
+    "description": "Крупные ягоды с плотной мякотью. В календаре польского питомника Superborówka этот сорт созревает позже Блюкропа, но раньше Элизабет.",
+    "source": "https://superborowka.pl/pobierz/superborowka-catalogue-en.pdf#page=4",
+    "photoPage": "https://wildobstschnecke.de/de/Vaccinium-corymbosum--Denise-Blue----Kulturheidelbeere.html",
+    "credit": "Wildobstschnecke"
+  },
+  {
+    "name": "Нортланд",
+    "original": "Northland",
+    "method": "vitro",
+    "slug": "northland",
+    "description": "Невысокий куст с гибкими ветвями, которые хорошо выдерживают снег. Некрупные тёмно-синие ягоды по вкусу напоминают лесную чернику.",
+    "source": "https://hammarlundnursery.com/products/blueberry-northland-blueberry",
+    "photoPage": "https://hammarlundnursery.com/products/blueberry-northland-blueberry",
+    "credit": "Hammarlund Nursery"
+  },
+  {
+    "name": "Блюджей",
+    "original": "Bluejay",
+    "method": "vitro",
+    "slug": "bluejay",
+    "description": "Светло-синие плотные ягоды на длинных плодоножках собраны в рыхлые кисти. Первые спелые ягоды могут оставаться на кусте, пока дозревают остальные.",
+    "source": "https://extension.psu.edu/blueberry-variety-selection-in-the-home-fruit-planting",
+    "photoPage": "https://www.matysiak.com.pl/k102,rosliny-owocowe-borowka-amerykanska-bluejay.html",
+    "credit": "Szkółka Matysiak"
+  },
+  {
+    "name": "Норт Блю",
+    "original": "Northblue",
+    "method": "vitro",
+    "slug": "northblue",
+    "description": "Полувысокорослая голубика, полученная от скрещивания высокорослой и низкорослой. Селекционеры отбирали растения по зимостойкости. Ягоды с насыщенным вкусом.",
+    "source": "https://extension.psu.edu/blueberry-variety-selection-in-the-home-fruit-planting",
+    "photoPage": "https://rosliny.cieplucha.com.pl/borowka-polwysoka-i-niska/158-202-borowka-polwysoka-northblue.html",
+    "credit": "Ciepłucha"
+  },
+  {
+    "name": "Элизабет",
+    "original": "Elizabeth",
+    "method": "vitro",
+    "slug": "elizabeth",
+    "description": "Поздний сорт с широко раскинутыми ветвями. Крупные ароматные ягоды с лёгкой кислинкой особенно хороши свежими. При посадке стоит оставить место для широкой кроны.",
+    "source": "https://extension.rutgers.edu/fs419",
+    "photoPage": "https://rosliny.cieplucha.com.pl/borowka-amerykanska/167-borowka-amerykanska-elizabeth.html",
+    "credit": "Ciepłucha"
+  },
+  {
+    "name": "Нельсон",
+    "original": "Nelson",
+    "method": "vitro",
+    "slug": "nelson",
+    "description": "Поздний зимостойкий сорт. Куст растёт вверх, ягоды плотные, с выраженным вкусом. Подходит для сбора в конце сезона.",
+    "source": "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777",
+    "photoPage": "https://www.polskaborowka.eu/en/pb-varieties-en/",
+    "credit": "Polska Borówka"
+  },
+  {
+    "name": "Джерси",
+    "original": "Jersey",
+    "method": "vitro",
+    "slug": "jersey",
+    "description": "Сильнорослый куст с прямыми ветвями. Кисти открытые, ягоды среднего размера, очень сладкие. При слабом опылении часть ягод может остаться мелкой.",
+    "source": "https://extension.psu.edu/blueberry-variety-selection-in-the-home-fruit-planting",
+    "photoPage": "https://shop.baileynurseries.com/Product/Detail/1465",
+    "credit": "Bailey Nurseries"
+  },
+  {
+    "name": "Цукер Траубе",
+    "original": "Zückertraube",
+    "method": "cutting",
+    "slug": "zuckertraube",
+    "description": "Густоветвистый куст со слегка раскидистой кроной. У сладких сочных ягод лёгкий виноградный оттенок вкуса. Осенью листья окрашиваются в красные и бордовые тона.",
+    "source": "https://www.zahradnictvi-spomysl.cz/kanadska-boruvka-zuckertraube/",
+    "photoPage": "https://www.zahradnictvi-spomysl.cz/kanadska-boruvka-zuckertraube/",
+    "credit": "Zahradnictví Spomyšl"
+  },
+  {
+    "name": "Легаси",
+    "original": "Legacy",
+    "method": "vitro",
+    "slug": "legacy",
+    "description": "Урожай созревает постепенно, собирать ягоды можно долго. Сорт ценят за вкус. Листья иногда остаются на зиму, а побеги чувствительнее к морозам, чем у многих северных сортов.",
+    "source": "https://extension.psu.edu/blueberry-variety-selection-in-the-home-fruit-planting",
+    "photoPage": "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777",
+    "credit": "Haley Sater, University of Maryland"
+  }
+]
