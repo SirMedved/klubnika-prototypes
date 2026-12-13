@@ -17,7 +17,7 @@ const count = (id: CategoryId) => SORTS.filter((s) => s.category === id && s.sta
       <span class="count">{count(c.id)} сортов</span>
     </a>
   ))}
-  <a class="cat b" href={url('catalog/golubika/')} aria-current={Astro.url.pathname === url('catalog/golubika/') ? 'page' : undefined}>
+  <a class="cat b" href={url('catalog/golubika/')} aria-current={Astro.url.pathname.startsWith(url('catalog/golubika/')) ? 'page' : undefined}>
     <span class="n1">Голубика</span>
     <span class="n2">In vitro и черенковые</span>
     <span class="count">{blueberries.length} сортов</span>

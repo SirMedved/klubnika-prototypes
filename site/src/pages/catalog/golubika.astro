@@ -1,66 +1,75 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import berries from '../../data/blueberries.json';
-import { CONTACTS, url } from '../../lib/site';
-const labels = {vitro:'In vitro', cutting:'Черенковые'} as const;
-const phone = CONTACTS.orders;
+import CatalogControls from '../../components/CatalogControls.astro';
+import BlueberryCard from '../../components/BlueberryCard.astro';
+import { blueberries, methods } from '../../lib/blueberries';
+import { url } from '../../lib/site';
 ---
 <Layout title="Саженцы голубики" description="Каталог голубики: фотографии, особенности сортов и способы размножения саженцев." active="catalog">
   <nav class="crumbs" aria-label="Хлебные крошки"><a href={url()}>Главная</a> / Голубика</nav>
   <h1 class="ptitle">Саженцы голубики</h1>
-  <div class="panel">
-    <p>Цену и наличие саженцев уточняйте по телефону: <a href={`tel:${phone.tel}`}>{phone.phone}</a> ({phone.who}).</p>
-    <details>
+
+  <details class="panel">
       <summary>Чем отличаются саженцы in vitro и черенковые?</summary>
       <p><b>In vitro.</b> В лаборатории из небольшого фрагмента растения выращивают побеги на питательной среде. Затем их укореняют и постепенно приучают к обычным условиям.</p>
       <p><b>Черенковые.</b> С маточного куста срезают часть побега и укореняют её. Из черенка вырастает самостоятельный куст.</p>
       <p>Оба способа позволяют сохранить сорт. Подпись на карточке относится к нашим саженцам. Она не говорит о том, какая ягода будет слаще или какой куст раньше даст урожай.</p>
-      <small>Подробнее у специалистов Университета штата Северная Каролина: <a href="https://blueberry.cals.ncsu.edu/blueberry-tissue-culture/">in vitro</a>, <a href="https://blueberry.cals.ncsu.edu/softwood-cuttings/">черенкование</a>.</small>
-    </details>
-  </div>
-  <div class="methods" role="group" aria-label="Способ размножения" hidden>
-    <button class="btn" aria-pressed="true" data-method="all">Все ({berries.length})</button>
-    {Object.entries(labels).map(([key,title]) => <button class="btn" aria-pressed="false" data-method={key}>{title} ({berries.filter(b=>b.method===key).length})</button>)}
-  </div>
-  <div class="blue-grid">
-    {berries.map((b,i) => (
-      <article id={b.slug} data-grown={b.method}>
-        <a href={url(`blueberry/${b.slug}.webp`)} aria-label={`Увеличить фото: ${b.name}`}>
-          <img width="480" height="320" src={url(`blueberry/${b.slug}.webp`)} alt={`Голубика ${b.name}`} loading={i<2?'eager':'lazy'}/>
-        </a>
-        <div class="copy">
-          <small>Фото: <a href={b.photoPage}>{b.credit}</a></small>
-          <h2>{b.name}</h2>
-          <p class="variety">{b.original} · {b.method === 'vitro' ? labels.vitro : labels.cutting}</p>
-          <p>{b.description}</p>
-          <small><a href={b.source}>Источник описания</a></small>
-        </div>
-      </article>
-    ))}
-  </div>
+  </details>
+  <CatalogControls>
+    <div slot="filters" class="catbar" role="group" aria-label="Способ размножения">
+      <button class="chip" aria-pressed="true" data-method="all">Все ({blueberries.length})</button>
+      {Object.entries(methods).map(([key,title]) => (
+        <button class="chip" aria-pressed="false" data-method={key}>{title} ({blueberries.filter(b=>b.method===key).length})</button>
+      ))}
+    </div>
+    <select slot="sort" class="search" data-sort aria-label="Сортировка">
+      <option value="default">Как в каталоге</option>
+      <option value="asc">Название: А → Я</option>
+      <option value="desc">Название: Я → А</option>
+      <option value="season">Сначала ранние</option>
+    </select>
+    <div class="tablewrap" data-pane="table">
+      <table class="ptable">
+        <thead><tr><th>Сорт</th><th class="hide-m">Созревание</th><th class="hide-m">Саженец</th><th>Цена</th><th class="hide-m"></th></tr></thead>
+        <tbody>
+          {blueberries.map((b,index) => (
+            <tr data-item data-index={index} data-grown={b.method} data-name={b.search} data-season={b.seasonOrder}>
+              <td class="nm">
+                <a class="product" href={b.href}>
+                  <img src={b.photo} alt="" width="64" height="64" loading={index < 4 ? 'eager' : 'lazy'} />
+                  <span>{b.name}<small>{b.original}</small><small class="mobile">{b.season} · {b.methodLabel}</small></span>
+                </a>
+              </td>
+              <td class="hide-m">{b.season}</td>
+              <td class="hide-m">{b.methodLabel}</td>
+              <td class="pr">{b.price}</td>
+              <td class="act hide-m"><a class="btn btn-olive btn-sm" href={b.href}>О сорте</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="grid" data-pane="tiles" hidden>
+      {blueberries.map((b,index) => <BlueberryCard berry={b} index={index} />)}
+    </div>
+  </CatalogControls>
 </Layout>
-<script>
-  const methods = document.querySelector<HTMLElement>('.methods')!;
-  const buttons = methods.querySelectorAll<HTMLButtonElement>('[data-method]');
-  for (const button of buttons) button.onclick = () => {
-    for (const other of buttons) other.setAttribute('aria-pressed',String(other === button));
-    for (const card of document.querySelectorAll<HTMLElement>('[data-grown]')) {
-      card.hidden = button.dataset.method !== 'all' && card.dataset.grown !== button.dataset.method;
-    }
-  };
-  methods.hidden = false;
-</script>
 <style>
-  summary{cursor:pointer;color:var(--blue-d);font-weight:700;padding-top:12px}
-  details p,small{display:block;margin-top:10px}
-  .methods{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-  button{background:var(--paper);color:var(--navy);min-height:44px}
-  button[aria-pressed=true]{background:var(--navy);color:white}
-  .blue-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px;margin-top:16px}
-  article{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-  img{width:100%;aspect-ratio:3/2;object-fit:cover}
-  .copy{padding:0 18px 18px}
-  small{font-size:14px;color:var(--tx2);overflow-wrap:anywhere}
-  h2{color:var(--navy);font-size:25px;margin-top:8px}
-  .variety{font-size:16px;font-weight:600;color:var(--olive);margin-bottom:8px}
+  details{margin-bottom:16px;padding:12px 16px}
+  summary{cursor:pointer;color:var(--blue-d);font-weight:700}
+  details p{margin:10px 0}
+  select{min-width:0;cursor:pointer}
+  .product{display:flex;align-items:center;gap:12px}
+  .product img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
+  .product small{display:block;color:var(--tx2);font-weight:400;font-size:14px}
+  .product .mobile{display:none}
+  @media(max-width:1100px){
+    .ptable td,.ptable th{padding:8px}
+  }
+  @media(max-width:700px){
+    .product{gap:7px;overflow-wrap:anywhere}
+    .product img{width:48px;height:48px}
+    .product .mobile{display:block}
+    .ptable .pr{white-space:normal;width:27%;font-size:14px}
+  }
 </style>

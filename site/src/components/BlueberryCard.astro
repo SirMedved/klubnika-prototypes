@@ -1,0 +1,26 @@
+---
+import type { Blueberry } from '../lib/blueberries';
+interface Props { berry: Blueberry; index: number }
+const {berry: b, index} = Astro.props;
+---
+<article data-item data-index={index} data-grown={b.method} data-season={b.seasonOrder} data-name={b.search}>
+  <a class="pcard" href={b.href}>
+    <span class="ph">
+      <img src={b.photo} alt="" width="360" height="360" loading="lazy" />
+    </span>
+    <span class="body">
+      <span class="name">{b.name}</span>
+      <span class="meta">{b.original}</span>
+      <span class="meta">{b.season} · {b.methodLabel}</span>
+      <span class="price">{b.price}</span>
+      <span class="btns"><span class="btn btn-olive">О сорте</span></span>
+    </span>
+  </a>
+</article>
+<style>
+  article{min-width:0}
+  .pcard{height:100%;text-decoration:none;color:inherit;overflow-wrap:anywhere}
+  .ph img{position:absolute;inset:0}
+  .pcard:hover .name{text-decoration:underline}
+  .pcard .price{font-size:17px}
+</style>

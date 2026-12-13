@@ -1,0 +1,85 @@
+<slot name="filters" />
+<div class="catbar">
+  <slot name="availability" />
+  <label class="vh" for="sortSearch">Поиск сорта</label>
+  <input id="sortSearch" class="search" type="search" placeholder="Найти сорт: от 2 букв" autocomplete="off" />
+  <slot name="sort" />
+  <span class="viewswitch" role="group" aria-label="Вид каталога">
+    <button type="button" data-view="table" aria-pressed="true">Прайс-таблица</button>
+    <button type="button" data-view="tiles" aria-pressed="false">Плитки</button>
+  </span>
+</div>
+<slot />
+<p class="empty" data-empty hidden>Ничего не нашлось. Попробуйте другое название или позвоните нам: подскажем.</p>
+<p class="note" data-count style="margin-top:12px"></p>
+
+<script>
+  const items = [...document.querySelectorAll<HTMLElement>('[data-pane] [data-item]')];
+  const search = document.getElementById('sortSearch');
+  const availBtn = document.querySelector<HTMLButtonElement>('[data-avail-toggle]');
+  const viewBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-view]')];
+  const panes = [...document.querySelectorAll<HTMLElement>('[data-pane]')];
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  const countEl = document.querySelector<HTMLElement>('[data-count]');
+  const params = new URLSearchParams(location.search);
+  const methods = [...document.querySelectorAll<HTMLButtonElement>('[data-method]')];
+  const order = document.querySelector<HTMLSelectElement>('[data-sort]');
+  let method = methods.find(b => b.dataset.method === params.get('method'))?.dataset.method ?? 'all';
+  const normalize = (s: string) => s.toLowerCase().replace(/ё/g, 'е').replace(/['’\s-]/g, '');
+  if (order) {
+    order.value = params.get('sort') ?? 'default';
+    if (!order.value) order.value = 'default';
+    if (search instanceof HTMLInputElement) search.value = params.get('q') ?? '';
+  }
+  let availOnly = !!availBtn && params.get('avail') === '1';
+  let view = params.get('view') === 'tiles' ? 'tiles' : 'table';
+
+  function apply(): void {
+    const q = search instanceof HTMLInputElement ? normalize(search.value) : '';
+    let shown = 0;
+    for (const el of items) {
+      const ok = (method === 'all' || el.dataset.grown === method) && (!availOnly || el.dataset.avail === 'yes') && (q.length < 2 || normalize(el.dataset.name ?? '').includes(q));
+      el.hidden = !ok;
+      if (ok && el.closest<HTMLElement>('[data-pane]')?.dataset.pane === view) shown++;
+    }
+    document.querySelectorAll<HTMLElement>('tbody[data-group]').forEach((g) => {
+      g.hidden = !g.querySelector('tr[data-item]:not([hidden])');
+    });
+    panes.forEach((p) => { p.hidden = p.dataset.pane !== view || shown === 0; });
+    viewBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+    availBtn?.setAttribute('aria-pressed', String(availOnly));
+    if (empty) empty.hidden = shown > 0;
+    if (countEl) countEl.textContent = `Показано сортов: ${shown}`;
+    methods.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.method === method)));
+    if (order) {
+      for (const [key, value] of [['method', method === 'all' ? '' : method], ['sort', order.value === 'default' ? '' : order.value],
+        ['q', search instanceof HTMLInputElement ? search.value : '']] as const) {
+        if (value) params.set(key, value); else params.delete(key);
+      }
+    }
+    params.set('view', view);
+    if (availOnly) params.set('avail', '1'); else params.delete('avail');
+    history.replaceState(null, '', `${location.pathname}?${params.toString()}`);
+  }
+  function sortItems() {
+    if (!order) return;
+    const key = order.value;
+    for (const pane of panes) {
+      const rows = items.filter(item => pane.contains(item));
+      rows.sort((a,b) => {
+        if (key === 'default') return Number(a.dataset.index) - Number(b.dataset.index);
+        if (key === 'season' && a.dataset.season !== b.dataset.season)
+          return Number(a.dataset.season) - Number(b.dataset.season);
+        return (key === 'desc' ? -1 : 1) * (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '', 'ru');
+      });
+      for (const row of rows) row.parentElement?.append(row);
+    }
+  }
+  sortItems();
+  order?.addEventListener('change', () => { sortItems(); apply(); });
+  methods.forEach(b => b.addEventListener('click', () => { method = b.dataset.method ?? 'all'; apply(); }));
+  search?.addEventListener('input', apply);
+  availBtn?.addEventListener('click', () => { availOnly = !availOnly; apply(); });
+  viewBtns.forEach((b) => b.addEventListener('click', () => { view = b.dataset.view === 'tiles' ? 'tiles' : 'table'; apply(); }));
+  apply();
+</script>

@@ -1,0 +1,68 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import BlueberryCard from '../../../components/BlueberryCard.astro';
+import { blueberries, type Blueberry } from '../../../lib/blueberries';
+import { CONTACTS, url } from '../../../lib/site';
+
+export function getStaticPaths() {
+  return blueberries.map((berry,index) => ({params:{slug:berry.slug},props:{berry,index}}));
+}
+
+interface Props { berry: Blueberry; index: number }
+const {berry:b,index} = Astro.props;
+const prev = blueberries.at(index-1)!;
+const next = blueberries[(index+1) % blueberries.length]!;
+const more = blueberries.filter(x => x.slug !== b.slug && x.method === b.method).slice(0,3);
+const traits = [
+  ['🗓','Созревание',b.season],
+  ['🫐','Ягода',b.berry],
+  ['😋','Вкус и аромат',b.taste],
+  ['🌿','Куст',b.plant],
+  ['🧺','Сбор урожая',b.harvest],
+  ['🪴','Размножение',b.method === 'vitro' ? 'In vitro' : 'Черенкование'],
+];
+const catalog = url('catalog/golubika/');
+const product = {
+  '@context':'https://schema.org', '@type':'Product', name:`Голубика ${b.name}`,
+  description:b.description, image:new URL(b.photo, Astro.site).href, category:'Саженцы голубики',
+};
+---
+<Layout title={`Голубика ${b.name} (${b.original})`} description={b.description} active="catalog">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(product)} />
+  <nav class="crumbs" aria-label="Хлебные крошки"><a href={url()}>Главная</a> / <a href={catalog}>Голубика</a> / {b.name}</nav>
+  <div class="sortcard">
+    <div class="gallery">
+      <div class="main-ph">
+        <a href={b.photo} aria-label={`Увеличить фото: ${b.name}`}><img src={b.photo} alt={`Голубика ${b.name}`} data-photo="0" /></a>
+      </div>
+      <p class="credit">Фото: <a href={b.photoPage} rel="nofollow noopener" target="_blank">{b.credit}</a></p>
+    </div>
+    <div>
+      <h1>{b.name}</h1>
+      <div class="orig">{b.original}</div>
+      <div class="badges">
+        <span class="st st-type">{b.season} созревание</span>
+        <span class="st st-type">{b.methodLabel}</span>
+      </div>
+      <div class="buy"><div><div class="rub">Цена за саженец</div><span class="price">{b.price}</span></div></div>
+      <div class="buy"><a class="btn btn-red btn-lg" href={`tel:${CONTACTS.orders.tel}`}>Узнать цену</a></div>
+      <p class="desc">{b.description}</p>
+    </div>
+  </div>
+  <h2 class="sec">Характеристики</h2>
+  <div class="traits">
+    {traits.map(([icon,label,value]) => value && (
+      <div class="trait"><span class="ic" aria-hidden="true">{icon}</span><div><b>{label}</b><p>{value}</p></div></div>
+    ))}
+  </div>
+  <div class="neighbors">
+    <a class="btn btn-ghost" href={prev.href}>← {prev.name}</a>
+    <a class="btn btn-ghost" href={catalog}>Все сорта голубики</a>
+    <a class="btn btn-ghost" href={next.href}>{next.name} →</a>
+  </div>
+  <h2 class="sec">Ещё сорта голубики</h2>
+  <div class="grid">{more.map((berry,i) => <BlueberryCard berry={berry} index={i} />)}</div>
+</Layout>
+<style>
+  .main-ph a{display:block;height:100%}
+</style>
