@@ -40,7 +40,7 @@ test('каталог: поиск, фильтр наличия, переключ�
   expect(avail).toBeGreaterThan(50);
   await page.getByLabel('Поиск сорта').fill('альб');
   await expect(rows).toHaveCount(2); // Альба, Альбион
-  await page.getByRole('button', { name: 'Плитки' }).click();
+  await page.getByRole('button', { name: 'Фото' }).click();
   await expect(page.locator('[data-pane="tiles"] .pcard:visible')).toHaveCount(2);
   await page.getByLabel('Поиск сорта').fill('несуществующий');
   await expect(page.locator('[data-empty]')).toBeVisible();
@@ -48,8 +48,10 @@ test('каталог: поиск, фильтр наличия, переключ�
 
 test('заказ: от каталога до текста заявки', async ({ page }) => {
   await page.goto('catalog/remontantnye/albion/');
-  await page.getByLabel('Количество').fill('20');
+  await page.locator('#qty').fill('20');
   await page.getByRole('button', { name: 'Добавить в корзину' }).click();
+  await page.locator('#deliveryPicker [value=minsk]').check();
+  await page.getByText('Подтвердить добавление').click();
   await expect(page.locator('#toast')).toContainText('Альбион, 20 шт');
   await page.goto('catalog/ultrarannie/');
   await page.locator('tr', { hasText: 'Альба' }).getByRole('button', { name: 'В корзину' }).click();
@@ -70,16 +72,22 @@ test('заказ: от каталога до текста заявки', async (
   await page.getByRole('button', { name: 'Сформировать текст заявки' }).click();
   await expect(page.locator('#fName')).toBeFocused();
   await page.getByLabel('Имя').fill('Ольга');
-  await page.getByLabel('Телефон').fill('+375 29 111-45-67');
-  await page.locator('#orderForm').getByText('Почта по Беларуси').click();
+  await page.getByLabel('Телефон', {exact:true}).fill('+375 29 111-45-67');
+  await page.locator('#orderForm').getByText('Белпочта').click();
   await page.getByLabel('Город, посёлок').fill('Борисов');
   await page.getByRole('button', { name: 'Сформировать текст заявки' }).click();
 
-  await expect(page.locator('#orderNum')).toHaveText('Ваш номер заказа: №4567');
+  await expect(page.locator('#postalWarn')).toContainText('Индекс, Улица, дом, квартира, ФИО получателя');
+  await expect(page.locator('#orderResult')).toBeHidden();
+  await page.locator('#fIndex').fill('222000');
+  await page.locator('#fAddress').fill('Тест 7');
+  await page.locator('#fReceiver').fill('Тест Тест Тест');
+  await page.getByRole('button', { name: 'Сформировать текст заявки' }).click();
+  await expect(page.locator('#orderNum')).toContainText('Заявка не отправлена');
   const text = await page.locator('#orderText').inputValue();
-  expect(text).toContain('Заказ №4567');
-  expect(text).toContain('Получение: почта по Беларуси');
-  expect(text).toContain('Адрес: Борисов');
+  expect(text).toContain('Хочу заказать рассаду.');
+  expect(text).toContain('Получение: Белпочта');
+  expect(text).toContain('Адрес: 222000, Борисов, Тест 7, Тест Тест Тест');
   expect(text).toContain('Альбион: 20 шт × 3,00 = 60,00 руб');
   expect(text).toContain('Альба: 6 шт × 2,50 = 15,00 руб');
   expect(text).toContain('Всего: 26 шт на 75,00 руб');
@@ -91,8 +99,8 @@ test('заказ: от каталога до текста заявки', async (
 
 test('не продающийся сорт нельзя положить в корзину', async ({ page }) => {
   await page.goto('catalog/remontantnye/');
-  const row = page.locator('tr[data-item]', { hasText: 'Ания' });
-  await expect(row.getByRole('button', { name: 'Нет в продаже' })).toBeDisabled();
+  const row = page.locator('tr[data-item]', { has: page.getByRole('link', {name:'Ания', exact:true}) });
+  await expect(row.getByRole('button', { name: 'Отказались от выращивания' })).toBeDisabled();
 });
 
 test('пустая корзина подсказывает путь в каталог', async ({ page }) => {

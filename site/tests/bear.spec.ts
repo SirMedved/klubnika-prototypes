@@ -20,8 +20,8 @@ test('all berries follow the crown, fall together, then return for the next shak
   expect(falling.every((f,i) => f.y > initial[i].y + 3)).toBe(true);
   const landed = await frame(2600);
   expect(landed.every((f,i) => f.y > falling[i].y)).toBe(true);
-  expect(await frame(30000)).toEqual(initial);
-  expect(await frame(30300)).toEqual(moving);
+  expect(await frame(10000)).toEqual(initial);
+  expect(await frame(10300)).toEqual(moving);
 });
 
 test('phone help is opt-in and only the first addition points to the cart', async ({page}) => {
@@ -35,6 +35,8 @@ test('phone help is opt-in and only the first addition points to the cart', asyn
   await expect(help).toBeHidden();
   const add = page.locator('tr',{hasText:'Альба'}).getByRole('button',{name:'В корзину'});
   await add.click();
+  await page.locator('#deliveryPicker [value=pickup]').check();
+  await page.getByText('Подтвердить добавление').click();
   await expect(page.locator('.cart-point')).toBeInViewport();
   await page.reload();
   await add.click();

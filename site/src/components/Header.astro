@@ -13,8 +13,8 @@ const { active } = Astro.props;
   <!-- мобильная шапка по схеме SK: крупные слова, фото, номера -->
   <div class="mhead">
     <a href={url()} style="text-decoration:none;color:inherit">
+      <div class="mh-small">ПИТОМНИК</div>
       <div class="mh-word">КЛУБНИКА</div>
-      <div class="mh-small">частная коллекция</div>
       <div class="mh-word">МИНСК</div>
     </a>
     <div class="mh-site">klubnika-minsk.by</div>
@@ -32,6 +32,7 @@ const { active } = Astro.props;
     <div class="bh-row">
       <Image class="bh-photo" src={headPhoto} alt="Ягоды клубники на нашей плантации" widths={[300, 600]} sizes="300px" loading="eager" />
       <div class="bh-titles">
+        <div class="bh-domain">ПИТОМНИК</div>
         <a class="bh-name" href={url()}>КЛУБНИКА-МИНСК</a>
         <div class="bh-domain">klubnika-minsk.by</div>
         <div class="bh-sub">РАССАДА КЛУБНИКИ В МИНСКЕ</div>

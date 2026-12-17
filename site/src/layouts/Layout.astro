@@ -2,13 +2,13 @@
 // Единый каркас всех страниц: шапка, лента меню, левая колонка, контент, футер.
 // Страница отдаёт только содержимое <main>; разъехаться шапкам и футерам негде.
 import '../styles/global.css';
-import PalettePreview from '../components/PalettePreview.astro';
+import DeliveryOptions from '../components/DeliveryOptions.astro';
 import Help from '../components/Help.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CategoryColumn from '../components/CategoryColumn.astro';
 import { url, type NavId } from '../lib/site';
-import type { CategoryId } from '../lib/sorts';
+import { SORTS, isOrderable, statusLabel, type CategoryId } from '../lib/sorts';
 
 interface Props {
   title: string;
@@ -35,8 +35,18 @@ const fullTitle = title.includes('Клубника-Минск') ? title : `${tit
   <meta property="og:locale" content="ru_BY" />
   <slot name="head" />
 </head>
-<body>
-  <PalettePreview />
+<body data-unavailable={JSON.stringify(Object.fromEntries(SORTS.filter(s => !isOrderable(s)).map(s => [s.slug, statusLabel(s)])))}>
+  {active !== "cart" && <dialog id="deliveryPicker" aria-labelledby="pickerTitle">
+    <form method="dialog">
+      <h2 id="pickerTitle">Как получить заказ?</h2>
+      <p id="pendingItem"></p>
+      <DeliveryOptions />
+      <div class="actions">
+        <button class="btn btn-green" value="add">Подтвердить добавление</button>
+        <button class="btn btn-ghost" value="cancel" formnovalidate>Отмена</button>
+      </div>
+    </form>
+  </dialog>}
   <Header active={active} />
   <div class="page">
     <main id="content">

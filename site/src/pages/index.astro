@@ -2,20 +2,18 @@
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import SortCard from '../components/SortCard.astro';
-import { FEATURED_SLUGS, SORTS, sortBySlug } from '../lib/sorts';
-import { CONTACTS, DELIVERY, MIN_ORDER_BYN, url } from '../lib/site';
+import { FEATURED_SLUGS, sortBySlug } from '../lib/sorts';
+import { CONTACTS, url } from '../lib/site';
 import plant from '../assets/photos/plant.jpg';
 import box from '../assets/photos/main-box.jpg';
-import market from '../assets/photos/market.jpg';
 import boxes from '../assets/photos/boxes.jpg';
 
 const slides = [
   { src: plant, cap: 'Наша плантация под Минском', alt: 'Ряды рассады клубники в стаканчиках на нашей плантации' },
   { src: box, cap: 'Рассада ЗКС в стаканчиках 0,4 л', alt: 'Ящик с рассадой клубники в стаканчиках' },
-  { src: market, cap: 'Каждые выходные на рынке в Дзержинске', alt: 'Наш прилавок с рассадой на рынке' },
+  { src: boxes, cap: 'Коробки с рассадой перед отправкой', alt: 'Рассада в коробках с ячейками' },
 ];
 const featured = FEATURED_SLUGS.map(sortBySlug);
-const available = SORTS.filter((s) => s.status === 'available').length;
 ---
 <Layout title="Клубника-Минск: рассада клубники ЗКС в Минске и по Беларуси" description="Семейный питомник клубники под Минском: рассада с закрытой корневой системой в стаканчиках 0,4 л, сорта всех сроков созревания, выдача в Минске и почта по Беларуси." active="home" hideHelp>
 
@@ -32,52 +30,20 @@ const available = SORTS.filter((s) => s.status === 'available').length;
   </div>
 
   <section class="panel" style="margin-top:22px">
-    <h1 class="ptitle">Здравствуйте, дорогие любители ягод!</h1>
-    <p>Мы семейный питомник под Минском. Выращиваем рассаду клубники с закрытой корневой системой
-    в стаканчиках 0,4 литра: каждый куст посажен и выращен нашими руками на собственной плантации.</p>
-    <p>В коллекции {available} сортов в продаже: от ультраранних до поздних, плюс ремонтантные,
-    которые плодоносят до осени. Сорта подобраны так, чтобы ягода была и для себя, и на продажу.</p>
-    <p>Заказы принимаем круглый год. Соберите список в корзине, отправьте нам в Telegram или Viber,
-    и мы договоримся о получении.</p>
+    <h1 class="ptitle">Как мы выращиваем рассаду клубники</h1>
+    <p>В нашем семейном питомнике под Минском клубника растёт в коробах. Каждый год мы заменяем в них торф.</p>
+    <p>Рассаду выращиваем в стаканчиках по 0,4 л. Для отправки мы разработали коробку с ячейками. В каждой закрепляем один стаканчик.</p>
     <div class="actions" style="margin-top:16px">
       <a class="btn btn-red btn-lg" href={url('catalog/')}>Смотреть сорта</a>
       <a class="btn btn-ghost btn-lg" href={url('order/')}>Как заказать</a>
     </div>
   </section>
 
-  <h2 class="sec">Почему нашу рассаду берут снова</h2>
-  <div class="trust">
-    <div class="t"><div class="big">{available}</div><b>сортов в продаже</b><span>всех сроков созревания и ремонтантные</span></div>
-    <div class="t"><div class="big">0,4 л</div><b>стаканчик ЗКС</b><span>корни в своём коме земли, приживается почти вся</span></div>
-    <div class="t"><div class="big">100%</div><b>своя плантация</b><span>знаем каждую партию: как росла и чем кормилась</span></div>
-    <div class="t"><div class="big">3</div><b>способа получить</b><span>Минск, рынок в Дзержинске, почта по Беларуси</span></div>
-  </div>
-
   <h2 class="sec">Рекомендуемые сорта</h2>
   <div class="grid">
     {featured.map((s) => <SortCard sort={s} />)}
   </div>
-  <p style="margin-top:14px"><a class="btn btn-blue" href={url('catalog/')}>Весь каталог: {SORTS.length} сортов</a></p>
-
-  <h2 class="sec">Как заказать</h2>
-  <div class="steps row">
-    <div class="s"><span class="num">1</span><div><b>Выберите сорта</b><p>В каталоге видны цена и наличие.</p></div></div>
-    <div class="s"><span class="num">2</span><div><b>Соберите корзину</b><p>Укажите количество и способ получения.</p></div></div>
-    <div class="s"><span class="num">3</span><div><b>Отправьте заявку</b><p>Сайт соберёт готовый текст для Telegram или Viber.</p></div></div>
-    <div class="s"><span class="num">4</span><div><b>Получите рассаду</b><p>В Минске, на рынке или почтой.</p></div></div>
-  </div>
-
-  <div class="split" style="margin-top:22px">
-    <div class="photo"><Image src={boxes} alt="Коробки с рассадой, собранные к отправке" widths={[400, 800]} sizes="(max-width:800px) 100vw, 440px" /></div>
-    <div class="panel">
-      <h3 style="font-size:21px;margin-bottom:8px">Выдача и доставка</h3>
-      <p><b>{DELIVERY.minsk.title}:</b> {DELIVERY.minsk.when}.</p>
-      <p><b>{DELIVERY.market.title}:</b> {DELIVERY.market.when}, консультация на месте.</p>
-      <p><b>{DELIVERY.post.title}:</b> в фирменной коробке с ячейками.</p>
-      <p class="note">Заказ от {MIN_ORDER_BYN} руб для Минска и почты.</p>
-      <p style="margin-top:12px"><a href={url('order/')}>Подробнее о доставке</a></p>
-    </div>
-  </div>
+  <p style="margin-top:14px"><a class="btn btn-blue" href={url('catalog/')}>Весь каталог</a></p>
 
   <div class="cta">
     <div><b>Не знаете, с какого сорта начать?</b><p>Позвоните или напишите: подберём сорта под ваш участок.</p></div>

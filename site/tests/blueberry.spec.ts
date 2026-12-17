@@ -7,16 +7,16 @@ test('blueberry search, propagation filters and order survive switching views', 
   await expect(rows).toHaveCount(15);
   await page.locator('main summary').click();
   await expect(page.getByText(/С маточного куста/)).toBeVisible();
-  await page.getByRole('button',{name:'Черенковые (5)'}).click();
+  await page.getByRole('button',{name:'Черенковые'}).click();
   await expect(rows).toHaveCount(5);
   await page.selectOption('[data-sort]','asc');
   await expect(rows.first()).toContainText('Блюкроп');
-  await page.getByRole('button',{name:'Плитки'}).click();
+  await page.getByRole('button',{name:'Фото'}).click();
   const cards = page.locator('article:visible');
   await expect(cards.locator('.name')).toHaveText(['Блюкроп','Дениз Блю','Дюк','Ханна Чойс','Цукер Траубе']);
   await page.selectOption('[data-sort]','season');
   await expect(cards.first()).toContainText('Дюк');
-  await page.getByRole('button',{name:'In vitro (10)'}).click();
+  await page.getByRole('button',{name:'In vitro'}).click();
   await expect(cards).toHaveCount(10);
   await page.selectOption('[data-sort]','desc');
   await expect(cards.first()).toContainText('Элизабет');
@@ -50,4 +50,19 @@ test('photo, tile body and table lead to blueberry details with photo credit onl
     await page.getByText('Все сорта голубики').click();
     await expect(page.locator('main h1')).toHaveText('Саженцы голубики');
   }
+});
+
+test('на карточках обеих культур видны характеристики и открывается исходное фото', async ({page}) => {
+  for (const [path, name] of [['golubika/duke', 'Дюк'], ['ultrarannie/alba', 'Альба']] as const) {
+    await page.goto('catalog/' + path + '/');
+    await expect(page.locator('.traits')).toBeVisible();
+    await page.getByText('Полное описание').click();
+    await expect(page.locator('details p')).toBeVisible();
+    await page.getByRole('link', {name:'Увеличить фото: ' + name}).click();
+    await expect(page.locator('body > img')).toBeVisible();
+    expect(await page.locator('body > img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(400);
+  }
+  await page.goto('catalog/ultrarannie/fler-ultra/');
+  await expect(page.locator('.traits')).toContainText('Созревание');
+  await expect(page.getByText('Полное описание')).toHaveCount(0);
 });

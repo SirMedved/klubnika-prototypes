@@ -48,8 +48,8 @@ const fruit = [
     {fruit.map(([kind,x,y,size,left,ground]) => (
       <g class="fall" style={`--dx:${left-x}px;--dy:${ground-y}px`}>
         {kind === 'red'
-          ? <image href={url('berry.svg')} x={x} y={y} width={size} height={size}/>
-          : <use href="#blueberry" x={x} y={y} width={size} height={size}/>}
+          ? <image href={url('berry.svg')} x={x} y={y} width={size * 1.15} height={size * 1.15}/>
+          : <use href="#blueberry" x={x} y={y} width={size * 1.15} height={size * 1.15}/>}
       </g>
     ))}
   </g>
@@ -75,28 +75,28 @@ const fruit = [
 </button>
 <style>
   .scene {display:block;width:100%}
-  /* One 30 s clock. The branch settles at 1.5 s, then all fruit detach. */
-  .tree,.paw,.fall {animation:shake 30s ease-in-out infinite;transform-origin:221px 133px}
+  /* One 10 s clock. The branch settles at 1.5 s, then all fruit detach. */
+  .tree,.paw,.fall {animation:shake 10s ease-in-out infinite;transform-origin:221px 133px}
   .paw {animation-name:pull;transform-origin:122px 110px}
   .fall {animation-name:fall;transform-origin:0 0}
   .paused :is(.tree,.paw,.fall) {animation:none}
   @keyframes shake {
-    0%,5%,100% {transform:rotate(0)}
-    1%,2.6%,4.2% {transform:rotate(6deg)}
-    1.8%,3.4% {transform:rotate(-5deg)}
+    0%,15%,100% {transform:rotate(0)}
+    3%,7.8%,12.6% {transform:rotate(6deg)}
+    5.4%,10.2% {transform:rotate(-5deg)}
   }
   @keyframes pull {
-    0%,5%,100% {transform:rotate(0)}
-    1%,2.6%,4.2% {transform:rotate(-9deg)}
-    1.8%,3.4% {transform:rotate(7deg)}
+    0%,15%,100% {transform:rotate(0)}
+    3%,7.8%,12.6% {transform:rotate(-9deg)}
+    5.4%,10.2% {transform:rotate(7deg)}
   }
   @keyframes fall {
-    0%,5% {transform:none;opacity:1;animation-timing-function:ease-in}
-    7.6%,8.6%,13% {transform:translate(var(--dx),var(--dy));opacity:1}
-    8% {transform:translate(var(--dx),calc(var(--dy) - 4px))}
-    15% {transform:translate(var(--dx),var(--dy));opacity:0}
-    15.1% {transform:none;opacity:0}
-    18%,100% {transform:none;opacity:1}
+    0%,15% {transform:none;opacity:1;animation-timing-function:ease-in}
+    22.8%,25.8%,39% {transform:translate(var(--dx),var(--dy));opacity:1}
+    24% {transform:translate(var(--dx),calc(var(--dy) - 4px))}
+    45% {transform:translate(var(--dx),var(--dy));opacity:0}
+    45.3% {transform:none;opacity:0}
+    54%,100% {transform:none;opacity:1}
   }
 </style>
 <script>

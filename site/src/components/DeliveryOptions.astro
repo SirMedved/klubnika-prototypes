@@ -1,0 +1,14 @@
+---
+import { DELIVERY } from '../lib/delivery';
+---
+<div class="deliv">
+  {Object.entries(DELIVERY).map(([key, option]) => (
+    <label>
+      <input type="radio" name="delivery" value={key} required />
+      <span><b>{option.title}</b>{option.when}
+        {option.min && <span> · от {option.min} руб (предварительно)</span>}
+        <strong data-short={key}></strong>
+      </span>
+    </label>
+  ))}
+</div>

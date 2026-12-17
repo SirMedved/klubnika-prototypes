@@ -1,12 +1,10 @@
 ---
 // Левая колонка «Наши сорта»: одна на всех страницах.
-import { CATEGORIES, SORTS, type CategoryId } from '../lib/sorts';
-import blueberries from '../data/blueberries.json';
+import { CATEGORIES, type CategoryId } from '../lib/sorts';
 import { CONTACTS, url } from '../lib/site';
 
 interface Props { activeCategory?: CategoryId; hideHelp?: boolean }
 const { activeCategory, hideHelp = false } = Astro.props;
-const count = (id: CategoryId) => SORTS.filter((s) => s.category === id && s.status !== 'retired').length;
 ---
 <aside class="cats" aria-label="Разделы каталога">
   <span class="cap">Наши сорта</span>
@@ -14,13 +12,11 @@ const count = (id: CategoryId) => SORTS.filter((s) => s.category === id && s.sta
     <a class={`cat ${i % 2 ? 'b' : 'y'}`} href={url(`catalog/${c.path}/`)} aria-current={c.id === activeCategory ? 'page' : undefined}>
       <span class="n1">Клубника</span>
       <span class="n2">{c.long}</span>
-      <span class="count">{count(c.id)} сортов</span>
     </a>
   ))}
-  <a class="cat b" href={url('catalog/golubika/')} aria-current={Astro.url.pathname.startsWith(url('catalog/golubika/')) ? 'page' : undefined}>
+  <a class="cat b blueberry" href={url('catalog/golubika/')} aria-current={Astro.url.pathname.startsWith(url('catalog/golubika/')) ? 'page' : undefined}>
     <span class="n1">Голубика</span>
     <span class="n2">In vitro и черенковые</span>
-    <span class="count">{blueberries.length} сортов</span>
   </a>
   {!hideHelp && <div class="help">
     <b>Не знаете, что выбрать?</b>

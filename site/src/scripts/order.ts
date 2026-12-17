@@ -1,7 +1,5 @@
-// Текст заявки: чистая функция, без DOM. Номер заказа: последние 4 цифры телефона (решение родителей).
+import { DELIVERY, type Delivery } from '../lib/delivery';
 import { fmt, total, type CartItem } from './cart';
-
-export type Delivery = 'minsk' | 'market' | 'post';
 
 export interface OrderInput {
   items: readonly CartItem[];
@@ -14,19 +12,12 @@ export interface OrderInput {
   consult: boolean;
 }
 
-const DELIVERY_LABEL: Record<Delivery, string> = {
-  minsk: 'Минск, метро Каменная Горка',
-  market: 'рынок в Дзержинске',
-  post: 'почта по Беларуси',
-};
-
-export function buildOrder(o: OrderInput): { number: string; text: string } {
-  const number = o.phone.replace(/\D/g, '').slice(-4);
+export function buildOrder(o: OrderInput): string {
   const lines = [
-    `Заказ №${number}`,
+    'Хочу заказать рассаду.',
     `Имя: ${o.name}`,
     `Телефон: ${o.phone}`,
-    `Получение: ${DELIVERY_LABEL[o.delivery]}${o.day ? `, ${o.day}` : ''}`,
+    `Получение: ${DELIVERY[o.delivery].title}${o.day ? `, ${o.day}` : ''}`,
   ];
   if (o.address) lines.push(`Адрес: ${o.address}`);
   lines.push('', 'Сорта:');
@@ -34,5 +25,5 @@ export function buildOrder(o: OrderInput): { number: string; text: string } {
   lines.push('', `Всего: ${o.items.reduce((s, i) => s + i.qty, 0)} шт на ${fmt(total([...o.items]))} руб`);
   if (o.comment) lines.push(`Комментарий: ${o.comment}`);
   if (o.consult) lines.push('Нужна консультация');
-  return { number, text: lines.join('\n') };
+  return lines.join('\n');
 }

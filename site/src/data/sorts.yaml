@@ -34,8 +34,8 @@
   type: КСД
   price_byn: 2.5
   price_rub: 125
-  status: available
-  novelty: true
+  status: retired
+  novelty: false
 - name: Ариана
   slug: ariana
   category: ultra

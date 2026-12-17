@@ -17,9 +17,9 @@ import { url } from '../../lib/site';
   </details>
   <CatalogControls>
     <div slot="filters" class="catbar" role="group" aria-label="Способ размножения">
-      <button class="chip" aria-pressed="true" data-method="all">Все ({blueberries.length})</button>
+      <button class="chip" aria-pressed="true" data-method="all">Все</button>
       {Object.entries(methods).map(([key,title]) => (
-        <button class="chip" aria-pressed="false" data-method={key}>{title} ({blueberries.filter(b=>b.method===key).length})</button>
+        <button class="chip" aria-pressed="false" data-method={key}>{title}</button>
       ))}
     </div>
     <select slot="sort" class="search" data-sort aria-label="Сортировка">
@@ -60,7 +60,7 @@ import { url } from '../../lib/site';
   details p{margin:10px 0}
   select{min-width:0;cursor:pointer}
   .product{display:flex;align-items:center;gap:12px}
-  .product img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
+  .product img{width:80px;height:80px;object-fit:cover;border-radius:8px;flex:none}
   .product small{display:block;color:var(--tx2);font-weight:400;font-size:14px}
   .product .mobile{display:none}
   @media(max-width:1100px){
@@ -68,7 +68,7 @@ import { url } from '../../lib/site';
   }
   @media(max-width:700px){
     .product{gap:7px;overflow-wrap:anywhere}
-    .product img{width:48px;height:48px}
+    .product img{width:62px;height:62px}
     .product .mobile{display:block}
     .ptable .pr{white-space:normal;width:27%;font-size:14px}
   }

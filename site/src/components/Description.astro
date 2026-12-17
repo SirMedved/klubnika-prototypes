@@ -1,0 +1,11 @@
+---
+interface Props { text: string }
+const { text } = Astro.props;
+const [intro, ...rest] = text.trim().split(/(?<=[.!?])\s+(?=[А-ЯЁ])/);
+const extra = [...new Set(rest)].filter(sentence => sentence !== intro).join(' ');
+---
+<p class="desc">{intro}</p>
+{extra && <details>
+  <summary>Полное описание</summary>
+  <p>{extra}</p>
+</details>}

@@ -60,14 +60,12 @@ test.describe('собранный сайт', () => {
     expect(broken).toEqual([]);
   });
 
-  test('в разделе «Ремонтантные» только НСД, в остальных только КСД', () => {
-    for (const [dir, type] of [['remontantnye', 'НСД'], ['rannie', 'КСД'], ['srednie', 'КСД'], ['pozdnie', 'КСД'], ['ultrarannie', 'КСД']] as const) {
-      const html = fs.readFileSync(path.join(DIST, 'catalog', dir, 'index.html'), 'utf8');
-      const tbody = html.slice(html.indexOf('<tbody'), html.indexOf('</table>'));
-      const types = [...tbody.matchAll(/<span class="note"[^>]*>(КСД|НСД)<\/span>/g)].map((m) => m[1]);
-      expect(types.length, dir).toBeGreaterThan(0);
-      expect(new Set(types), dir).toEqual(new Set([type]));
-    }
+  test('обзор показывает цены без технических меток и рекламы рынка', () => {
+    const html = fs.readFileSync(path.join(DIST, 'catalog/index.html'), 'utf8');
+    expect(html).toContain('Альба');
+    expect(html).toContain('2,50 руб');
+    expect(html.replace(/<[^>]*>/g, ' ')).not.toMatch(/КСД|НСД|новинка|Показано сортов/);
+    for (const f of pages) expect(fs.readFileSync(f, 'utf8'), f).not.toMatch(/рынке в Дзержинске|рынок в Дзержинске/i);
   });
 
   test('страница сорта несёт Product JSON-LD с ценой в BYN', () => {

@@ -1,3 +1,4 @@
+import { deficit, isDelivery, type Delivery } from '../lib/delivery';
 // Корзина: хранится в localStorage браузера покупателя, сервер не нужен.
 // Данные из localStorage считаются внешними и проверяются при чтении.
 
@@ -11,6 +12,7 @@ export interface CartItem {
   qty: number;
 }
 
+const METHOD_KEY = 'km-delivery';
 const KEY = 'km-cart-v2';
 const listeners = new Set<() => void>();
 
@@ -19,7 +21,7 @@ function isCartItem(x: unknown): x is CartItem {
   const o = x as Record<string, unknown>;
   return typeof o.slug === 'string' && typeof o.name === 'string' && typeof o.href === 'string' && typeof o.type === 'string'
     && typeof o.price === 'number' && Number.isFinite(o.price)
-    && typeof o.qty === 'number' && Number.isInteger(o.qty) && o.qty > 0;
+    && typeof o.qty === 'number' && Number.isSafeInteger(o.qty) && o.qty > 0;
 }
 
 export function getCart(): CartItem[] {
@@ -31,29 +33,32 @@ export function getCart(): CartItem[] {
   }
 }
 
-function save(items: CartItem[]): void {
-  try { localStorage.setItem(KEY, JSON.stringify(items)); } catch { /* приватный режим: корзина живёт до перезагрузки */ }
+function save(items: CartItem[]): boolean {
+  try { localStorage.setItem(KEY, JSON.stringify(items)); } catch { return false; }
   listeners.forEach((fn) => fn());
+  return true;
 }
 
 export const onCartChange = (fn: () => void): void => { listeners.add(fn); };
 
-export function add(item: Omit<CartItem, 'qty'>, qty = 1): void {
+export function add(item: Omit<CartItem, 'qty'>, qty = 1): 'added' | 'invalid' | 'storage' {
   const items = getCart();
   const found = items.find((i) => i.slug === item.slug);
+  if (!Number.isSafeInteger(qty) || qty < 1 || !Number.isSafeInteger((found?.qty ?? 0) + qty)) return 'invalid';
   if (found) found.qty += qty;
   else items.push({ ...item, qty });
-  save(items);
+  return save(items) ? 'added' : 'storage';
 }
 
-export function setQty(slug: string, qty: number): void {
+export function setQty(slug: string, qty: number): boolean {
+  if (!Number.isSafeInteger(qty) || qty < 0) return false;
   const items = getCart();
   const next = qty < 1 ? items.filter((i) => i.slug !== slug) : items.map((i) => (i.slug === slug ? { ...i, qty } : i));
-  save(next);
+  return save(next);
 }
 
-export const remove = (slug: string): void => setQty(slug, 0);
-export const clear = (): void => save([]);
+export const remove = (slug: string): boolean => setQty(slug, 0);
+export const clear = (): boolean => save([]);
 
 export const count = (items = getCart()): number => items.reduce((s, i) => s + i.qty, 0);
 export const total = (items = getCart()): number => items.reduce((s, i) => s + i.qty * i.price, 0);
@@ -62,4 +67,30 @@ export const qtyOf = (slug: string, items = getCart()): number => items.find((i)
 export const fmt = (n: number): string => n.toFixed(2).replace('.', ',');
 
 // синхронизация между вкладками
-window.addEventListener('storage', (e) => { if (e.key === KEY) listeners.forEach((fn) => fn()); });
+window.addEventListener('storage', (e) => { if (e.key === KEY || e.key === METHOD_KEY || e.key === null) listeners.forEach((fn) => fn()); });
+
+export function getDelivery(): Delivery | null {
+  try {
+    const value = localStorage.getItem(METHOD_KEY);
+    return isDelivery(value) ? value : null;
+  } catch { return null; }
+}
+
+export function rememberDelivery(method: Delivery) {
+  try { localStorage.setItem(METHOD_KEY, method); return true; } catch { return false; }
+}
+
+export const unavailable = new Map(Object.entries<string>(JSON.parse(document.body.dataset.unavailable!)));
+
+export function availableItems(items = getCart()) {
+  return items.filter(item => !unavailable.has(item.slug));
+}
+
+export function showDeficits(root: HTMLElement, amount: number) {
+  root.querySelectorAll<HTMLElement>('[data-short]').forEach(el => {
+    const method = el.dataset.short;
+    if (!isDelivery(method)) return;
+    const short = deficit(method, amount);
+    el.textContent = short ? `Не хватает ${fmt(short)} руб.` : '';
+  });
+}

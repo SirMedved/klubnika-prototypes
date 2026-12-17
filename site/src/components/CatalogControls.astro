@@ -4,14 +4,15 @@
   <label class="vh" for="sortSearch">Поиск сорта</label>
   <input id="sortSearch" class="search" type="search" placeholder="Найти сорт: от 2 букв" autocomplete="off" />
   <slot name="sort" />
+</div>
+<div class="viewbar">
   <span class="viewswitch" role="group" aria-label="Вид каталога">
     <button type="button" data-view="table" aria-pressed="true">Прайс-таблица</button>
-    <button type="button" data-view="tiles" aria-pressed="false">Плитки</button>
+    <button type="button" data-view="tiles" aria-pressed="false">Фото</button>
   </span>
 </div>
 <slot />
 <p class="empty" data-empty hidden>Ничего не нашлось. Попробуйте другое название или позвоните нам: подскажем.</p>
-<p class="note" data-count style="margin-top:12px"></p>
 
 <script>
   const items = [...document.querySelectorAll<HTMLElement>('[data-pane] [data-item]')];
@@ -20,7 +21,6 @@
   const viewBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-view]')];
   const panes = [...document.querySelectorAll<HTMLElement>('[data-pane]')];
   const empty = document.querySelector<HTMLElement>('[data-empty]');
-  const countEl = document.querySelector<HTMLElement>('[data-count]');
   const params = new URLSearchParams(location.search);
   const methods = [...document.querySelectorAll<HTMLButtonElement>('[data-method]')];
   const order = document.querySelector<HTMLSelectElement>('[data-sort]');
@@ -29,8 +29,8 @@
   if (order) {
     order.value = params.get('sort') ?? 'default';
     if (!order.value) order.value = 'default';
-    if (search instanceof HTMLInputElement) search.value = params.get('q') ?? '';
   }
+  if (search instanceof HTMLInputElement) search.value = params.get('q') ?? '';
   let availOnly = !!availBtn && params.get('avail') === '1';
   let view = params.get('view') === 'tiles' ? 'tiles' : 'table';
 
@@ -49,14 +49,13 @@
     viewBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
     availBtn?.setAttribute('aria-pressed', String(availOnly));
     if (empty) empty.hidden = shown > 0;
-    if (countEl) countEl.textContent = `Показано сортов: ${shown}`;
     methods.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.method === method)));
     if (order) {
-      for (const [key, value] of [['method', method === 'all' ? '' : method], ['sort', order.value === 'default' ? '' : order.value],
-        ['q', search instanceof HTMLInputElement ? search.value : '']] as const) {
+      for (const [key, value] of [['method', method === 'all' ? '' : method], ['sort', order.value === 'default' ? '' : order.value]] as const) {
         if (value) params.set(key, value); else params.delete(key);
       }
     }
+    if (q && search instanceof HTMLInputElement) params.set('q', search.value); else params.delete('q');
     params.set('view', view);
     if (availOnly) params.set('avail', '1'); else params.delete('avail');
     history.replaceState(null, '', `${location.pathname}?${params.toString()}`);

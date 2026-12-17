@@ -14,13 +14,7 @@ export const CONTACTS = {
   viber: 'viber://chat?number=%2B375291803282',
 } as const;
 
-export const DELIVERY = {
-  minsk: { title: 'Минск, метро Каменная Горка', when: 'понедельник и четверг, 18:00-19:00', min: 75 },
-  market: { title: 'Рынок в Дзержинске', when: 'пятница, суббота, воскресенье' },
-  post: { title: 'Почта по Беларуси', when: 'отправляем по всей Беларуси', min: 75 },
-} as const;
-
-export const MIN_ORDER_BYN = 75;
+export { DELIVERY, MIN_ORDER_BYN } from './delivery';
 
 export type NavId = 'home' | 'catalog' | 'order' | 'faq' | 'about' | 'cart';
 

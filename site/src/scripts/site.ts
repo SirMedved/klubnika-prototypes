@@ -1,5 +1,6 @@
 // Общее поведение всех страниц: меню, бейдж корзины, кнопки «В корзину», матрица ягод.
-import { add, count, getCart, onCartChange, qtyOf } from './cart';
+import { isDelivery, type Delivery } from '../lib/delivery';
+import { availableItems, showDeficits, getDelivery, rememberDelivery, total, fmt, add, count, onCartChange, qtyOf } from './cart';
 
 // ---------- бургер ----------
 const burger = document.querySelector<HTMLButtonElement>('.burger');
@@ -11,7 +12,7 @@ burger?.addEventListener('click', () => {
 
 // ---------- бейдж корзины и «в корзине: N шт» ----------
 function renderCartMarks(): void {
-  const items = getCart();
+  const items = availableItems();
   const n = count(items);
   document.querySelectorAll<HTMLElement>('[data-cart-count]').forEach((el) => {
     el.textContent = String(n);
@@ -23,6 +24,7 @@ function renderCartMarks(): void {
   });
 }
 onCartChange(renderCartMarks);
+window.addEventListener("pageshow", renderCartMarks);
 renderCartMarks();
 
 // ---------- всплывашка «добавлено» ----------
@@ -41,7 +43,7 @@ function pointToCart(link: HTMLAnchorElement) {
   target.classList.add('cart-point');
   setTimeout(() => target.classList.remove('cart-point'), 3500);
 }
-function toast(text: string): void {
+function toast(text: string, added = false): void {
   let el = document.getElementById('toast');
   if (!el) {
     el = document.createElement('div');
@@ -50,31 +52,62 @@ function toast(text: string): void {
     el.style.cssText = 'position:fixed;left:50%;bottom:76px;width:max-content;transform:translateX(-50%);z-index:20;background:#1C1B1A;color:#fff;padding:12px 18px;border-radius:10px;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.3);max-width:calc(100% - 24px)';
     document.body.append(el);
   }
-  const cartHref = document.querySelector<HTMLAnchorElement>('nav.main a[href$="cart/"]')?.href ?? '#';
   el.innerHTML = '';
   el.append(document.createTextNode(text + ' '));
-  const a = document.createElement('a');
-  a.href = cartHref;
-  a.textContent = 'Перейти в корзину';
-  a.style.cssText = 'color:#E8F04D;font-weight:600';
-  el.append(a);
   el.hidden = false;
-  pointToCart(a);
+  if (added) {
+    const a = document.createElement('a');
+    a.href = document.querySelector<HTMLAnchorElement>('nav.main a[href$="cart/"]')?.href ?? '#';
+    a.textContent = 'Перейти в корзину';
+    a.style.cssText = 'color:#E8F04D;font-weight:600';
+    el.append(a);
+    pointToCart(a);
+  }
   window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => { if (el) el.hidden = true; }, 3500);
+  toastTimer = window.setTimeout(() => { if (el) el.hidden = true; }, 6500);
 }
 
 // ---------- кнопки «В корзину» ----------
+const picker = document.querySelector<HTMLDialogElement>('#deliveryPicker')!;
 document.addEventListener('click', (e) => {
-  const btn = e.target instanceof Element ? e.target.closest<HTMLElement>('[data-add]') : null;
-  if (!btn) return;
-  e.preventDefault();
+  if (!(e.target instanceof Element)) return;
+  const step = e.target.closest<HTMLButtonElement>('[data-step]');
+  if (step) {
+    const input = step.parentElement!.querySelector('input')!;
+    if (step.dataset.step === '1') input.stepUp();
+    else input.stepDown();
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    return;
+  }
+  const btn = e.target.closest<HTMLElement>('[data-add]');
+  if (!btn || picker.open) return;
   const { slug, name, type, price, href, qtyFrom } = btn.dataset;
-  if (!slug || !name || !type || !price || !href) return;
-  const qtyInput = qtyFrom ? document.getElementById(qtyFrom) : null;
-  const qty = qtyInput instanceof HTMLInputElement ? Math.max(1, Math.floor(Number(qtyInput.value) || 1)) : 1;
-  add({ slug, name, type, href, price: Number(price) }, qty);
-  toast(`Добавлено: ${name}, ${qty} шт.`);
+  if (!slug || !name || !type || !price || !href || !qtyFrom) return;
+  const input = document.getElementById(qtyFrom);
+  if (!(input instanceof HTMLInputElement) || !input.reportValidity()) return;
+  const qty = input.valueAsNumber;
+  const commit = (method?: Delivery) => {
+    const result = add({ slug, name, type, href, price: Number(price) }, qty);
+    if (result === 'invalid') return toast('Слишком большое количество.');
+    if (result === 'storage') return toast('Не удалось сохранить корзину. Проверьте настройки браузера и свободное место.');
+    const warning = method && !rememberDelivery(method) ? ' Выберите способ получения в корзине.' : '';
+    toast(`Добавлено: ${name}, ${qty} шт.${warning}`, true);
+  };
+  if (getDelivery()) return commit();
+
+  const amount = total(availableItems()) + qty * Number(price);
+  const form = picker.querySelector('form')!;
+  form.reset();
+  picker.returnValue = '';
+  picker.querySelector('#pendingItem')!.textContent = `${name}, ${qty} шт. В корзине будет на ${fmt(amount)} руб.`;
+  showDeficits(picker, amount);
+  picker.addEventListener('close', () => {
+    const method = new FormData(form).get('delivery');
+    if (picker.returnValue !== 'add' || !isDelivery(method)) return;
+    commit(method);
+  }, { once: true });
+  picker.showModal();
 });
 
 // ---------- матрица падающих ягод ----------

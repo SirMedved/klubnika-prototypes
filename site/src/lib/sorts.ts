@@ -97,7 +97,7 @@ export const statusLabel = (s: Sort): string => {
     case 'available': return 'в наличии';
     case 'trial': return 'на испытании';
     case 'season': return `появится: ${s.season}`;
-    case 'retired': return 'не выращиваем';
+    case 'retired': return 'Отказались от выращивания';
   }
 };
 

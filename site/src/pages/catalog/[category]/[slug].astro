@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import { Image, getImage } from 'astro:assets';
 import Layout from '../../../layouts/Layout.astro';
+import Description from '../../../components/Description.astro';
 import AddButton from '../../../components/AddButton.astro';
 import SortCard from '../../../components/SortCard.astro';
 import { SORTS, categoryById, detailsFor, fmtPrice, isOrderable, statusLabel, typeLabel, type Sort } from '../../../lib/sorts';
@@ -65,7 +66,7 @@ const jsonLd = {
     <div class="gallery">
       <div class="main-ph">
         {photos.length
-          ? photos.map((p, i) => <Image src={p.src} alt={p.alt} widths={[480, 800, 1200]} sizes="(max-width:800px) 100vw, 460px" loading={i === 0 ? 'eager' : 'lazy'} data-photo={i} hidden={i !== 0} />)
+          ? photos.map((p, i) => <a href={p.src.src} aria-label={"Увеличить фото: "+s.name} data-photo={i} hidden={i !== 0}><Image src={p.src} alt={p.alt} widths={[480, 800, 1200]} sizes="(max-width:800px) 100vw, 460px" loading={i === 0 ? 'eager' : 'lazy'} /></a>)
           : <span class="letter">{s.name[0]}</span>}
       </div>
       {photos.length > 1 && (
@@ -92,7 +93,6 @@ const jsonLd = {
         <span class="st st-type">{cat.short.toLowerCase()}</span>
         <span class="st st-type">{s.type}</span>
         <span class={`st st-${s.status}`}>{statusLabel(s)}</span>
-        {s.novelty && <span class="st st-new">новинка</span>}
       </div>
       <div class="buy">
         <div><span class="price">{fmtPrice(s.priceByn)} руб</span> <span class="rub">/ {s.priceRub} рос. руб за стаканчик</span></div>
@@ -100,11 +100,6 @@ const jsonLd = {
       {isOrderable(s)
         ? (
           <div class="buy">
-            <span class="qty">
-              <button type="button" data-step="-1" aria-label="Меньше">−</button>
-              <input id="qty" type="number" min="1" value="1" inputmode="numeric" aria-label="Количество" />
-              <button type="button" data-step="1" aria-label="Больше">+</button>
-            </span>
             <AddButton sort={s} large qtyFrom="qty" label="Добавить в корзину" />
             <span class="incart" data-incart-for={s.slug}></span>
           </div>
@@ -112,7 +107,7 @@ const jsonLd = {
         : <p class="warn">Сейчас этот сорт не продаётся. Позвоните, подскажем похожий: <a href={`tel:${CONTACTS.consult.tel}`}>{CONTACTS.consult.phone}</a></p>}
 
       {d
-        ? <p class="desc">{d.description}</p>
+        ? <Description text={d.description} />
         : <p class="desc">{s.type === 'НСД' ? `${s.name}: ремонтантный сорт, плодоносит волнами с июня до осени.` : `${s.name}: сорт однократного плодоношения, срок созревания: ${s.term}.`} Подробное описание с фото готовим. Расскажем о сорте по телефону: <a href={`tel:${CONTACTS.consult.tel}`}>{CONTACTS.consult.phone}</a>.</p>}
     </div>
   </div>
@@ -121,6 +116,7 @@ const jsonLd = {
   <div class="traits">
     {traits.map((t) => <div class="trait"><span class="ic" aria-hidden="true">{t.icon}</span><div><b>{t.label}</b><p>{t.text}</p></div></div>)}
   </div>
+
 
   <div class="neighbors">
     <a class="btn btn-ghost" href={url(`catalog/${cat.path}/${prev?.slug}/`)}>← {prev?.name}</a>
@@ -143,9 +139,5 @@ const jsonLd = {
     const i = t.dataset.thumb;
     main.forEach((m) => { m.hidden = m.dataset.photo !== i; });
     thumbs.forEach((x) => x.setAttribute('aria-current', String(x === t)));
-  }));
-  const qty = document.getElementById('qty');
-  document.querySelectorAll<HTMLElement>('[data-step]').forEach((b) => b.addEventListener('click', () => {
-    if (qty instanceof HTMLInputElement) qty.value = String(Math.max(1, (Number(qty.value) || 1) + Number(b.dataset.step)));
   }));
 </script>

@@ -1,0 +1,9 @@
+---
+interface Props { id?: string }
+const { id } = Astro.props;
+---
+<span class="qty">
+  <button type="button" data-step="-1" aria-label="Меньше">−</button>
+  <input id={id} type="number" min="1" max={Number.MAX_SAFE_INTEGER} step="1" required value="1" inputmode="numeric" aria-label="Количество" />
+  <button type="button" data-step="1" aria-label="Больше">+</button>
+</span>

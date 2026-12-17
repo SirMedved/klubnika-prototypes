@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { categoryById, detailsFor, fmtPrice, isOrderable, statusLabel, type Sort } from '../lib/sorts';
+import { categoryById, detailsFor, fmtPrice, isOrderable, type Sort } from '../lib/sorts';
 import { url } from '../lib/site';
 import AddButton from './AddButton.astro';
 
@@ -15,12 +15,10 @@ const cover = detailsFor(s)?.photos[0];
     {cover
       ? <Image src={cover.src} alt={cover.alt} widths={[240, 480]} sizes="(max-width:700px) 50vw, 240px" loading={eager ? 'eager' : 'lazy'} />
       : <span class="letter">{s.name[0]}</span>}
-    {s.novelty && <span class="st st-new flag">новинка</span>}
   </a>
   <div class="body">
     <a class="name" href={href}>{s.name}</a>
-    <div class="meta">{s.term} · {s.type}</div>
-    {s.status !== 'available' && <div><span class={`st st-${s.status}`}>{statusLabel(s)}</span></div>}
+    <div class="meta">{s.term}</div>
     <div class="price">{fmtPrice(s.priceByn)} руб</div>
     <div class="incart" data-incart-for={s.slug}></div>
     <div class="btns">

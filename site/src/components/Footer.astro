@@ -21,8 +21,8 @@ import { CONTACTS, DELIVERY, NAV, url } from '../lib/site';
       <h2>Выдача заказов</h2>
       <ul>
         <li><b>{DELIVERY.minsk.title}</b><span class="lbl">{DELIVERY.minsk.when}</span></li>
-        <li><b>{DELIVERY.market.title}</b><span class="lbl">{DELIVERY.market.when}</span></li>
-        <li><b>{DELIVERY.post.title}</b><span class="lbl">от {DELIVERY.post.min} руб</span></li>
+        <li><b>{DELIVERY.pickup.title}</b><span class="lbl">{DELIVERY.pickup.when}</span></li>
+        <li><b>{DELIVERY.post.title}</b><span class="lbl">{DELIVERY.post.when}</span></li>
       </ul>
     </div>
     <div>
@@ -35,7 +35,7 @@ import { CONTACTS, DELIVERY, NAV, url } from '../lib/site';
     </div>
   </div>
   <div class="foot-bottom">
-    <span>© Питомник «Клубника-Минск». Сайт не интернет-магазин: заказ бронируется, детали согласуем в переписке.</span>
+    <span>© Питомник «Клубника-Минск». Согласуем заказ по телефону или в переписке.</span>
     <span>{NAV.filter((n) => n.id !== 'home').map((n, i) => <>{i > 0 && ' · '}<a href={url(n.path)} style="color:#fff">{n.label}</a></>)}</span>
   </div>
 </footer>

@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { CONTACTS, DELIVERY, MIN_ORDER_BYN, url } from '../lib/site';
+import DeliveryOptions from '../components/DeliveryOptions.astro';
+import Quantity from '../components/Quantity.astro';
+import { CONTACTS, url } from '../lib/site';
 ---
 <Layout title="Корзина и оформление заказа" description="Соберите заказ рассады клубники и получите готовый текст заявки для Telegram или Viber." active="cart">
   <nav class="crumbs" aria-label="Хлебные крошки"><a href={url()}>Главная</a> / Корзина</nav>
@@ -14,11 +16,7 @@ import { CONTACTS, DELIVERY, MIN_ORDER_BYN, url } from '../lib/site';
   </section>
 
   <section data-cart-full hidden>
-    <div class="choices" id="quantity-preview" role="group" aria-label="Как менять количество">
-      <button type="button" aria-pressed="true">А. Поле и −/+</button>
-      <button type="button" aria-pressed="false">Б. Ещё кнопки 5, 10, 15</button>
-    </div>
-    <p class="note" id="quantity-tip" aria-live="polite"></p>
+    <template id="quantity"><Quantity /></template>
     <div class="cart-head"><span>Сорт</span><span>Цена</span><span>Количество</span><span>Сумма</span><span></span></div>
     <div id="cartRows"></div>
     <div class="cart-total"><small id="cartCount"></small><span>Итого: <span id="cartTotal">0,00</span> руб</span></div>
@@ -27,11 +25,7 @@ import { CONTACTS, DELIVERY, MIN_ORDER_BYN, url } from '../lib/site';
     <form id="orderForm" class="panel" style="margin-top:22px" novalidate>
       <fieldset>
         <legend>Как получить</legend>
-        <div class="deliv">
-          <label><input type="radio" name="delivery" value="minsk" checked /><span><b>{DELIVERY.minsk.title}</b><span>{DELIVERY.minsk.when}, заказ от {MIN_ORDER_BYN} руб</span></span></label>
-          <label><input type="radio" name="delivery" value="market" /><span><b>{DELIVERY.market.title}</b><span>{DELIVERY.market.when}, любое количество, консультация на месте</span></span></label>
-          <label><input type="radio" name="delivery" value="post" /><span><b>{DELIVERY.post.title}</b><span>фирменная коробка с ячейками, заказ от {MIN_ORDER_BYN} руб</span></span></label>
-        </div>
+        <DeliveryOptions />
         <p class="warn" id="minWarn" hidden style="margin-top:10px"></p>
       </fieldset>
 
@@ -39,9 +33,8 @@ import { CONTACTS, DELIVERY, MIN_ORDER_BYN, url } from '../lib/site';
         <legend>Ваши данные</legend>
         <div class="form-grid">
           <div class="field"><label for="fName">Имя</label><input id="fName" autocomplete="name" placeholder="Как к вам обращаться" required /><div class="err" hidden>Напишите, как к вам обращаться</div></div>
-          <div class="field"><label for="fPhone">Телефон</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="+375 29 123-45-67" required /><div class="err" hidden>Нужен телефон: из него получится номер заказа</div></div>
+          <div class="field"><label for="fPhone">Телефон</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="+375 29 123-45-67" required /><div class="err" hidden>Укажите телефон для связи</div></div>
           <div class="field" data-for="minsk"><label for="fDayMinsk">Удобный день выдачи</label><select id="fDayMinsk"><option>понедельник</option><option>четверг</option></select></div>
-          <div class="field" data-for="market" hidden><label for="fDayMarket">Удобный день на рынке</label><select id="fDayMarket"><option>пятница</option><option>суббота</option><option>воскресенье</option></select></div>
           <div class="field" data-for="post" hidden><label for="fIndex">Индекс</label><input id="fIndex" inputmode="numeric" placeholder="220000" /></div>
           <div class="field" data-for="post" hidden><label for="fCity">Город, посёлок</label><input id="fCity" placeholder="Минск" /></div>
           <div class="field" data-for="post" hidden><label for="fAddress">Улица, дом, квартира</label><input id="fAddress" placeholder="ул. Ленина 1, кв. 2" /></div>
@@ -50,94 +43,84 @@ import { CONTACTS, DELIVERY, MIN_ORDER_BYN, url } from '../lib/site';
         <div class="field" style="margin-top:6px"><label for="fComment">Комментарий (необязательно)</label><textarea id="fComment" rows="2" placeholder="Например: можно заменить сорт на похожий, если закончится"></textarea></div>
         <label class="check" style="margin-top:10px"><input type="checkbox" id="fConsult" /><span>Нужна консультация по выбору сортов или посадке</span></label>
       </fieldset>
+      <p class="warn" id="postalWarn" role="alert" hidden></p>
 
       <div style="margin-top:18px"><button class="btn btn-red btn-lg" type="submit">Сформировать текст заявки</button></div>
     </form>
 
     <section id="orderResult" class="result" hidden style="margin-top:22px" tabindex="-1">
-      <div class="order-num" id="orderNum"></div>
-      <p>Скопируйте текст и отправьте нам одним сообщением в Telegram или Viber. Мы ответим и согласуем получение.</p>
+      <h2 class="order-num" id="orderNum">Черновик заявки. Заявка не отправлена</h2>
+      <p>Проверьте данные, скопируйте текст и откройте Telegram или Viber. Вставьте сообщение в чат и отправьте его нам.</p>
       <textarea class="order-text" id="orderText" readonly aria-label="Текст заявки"></textarea>
       <div class="actions">
         <button type="button" class="btn btn-ghost" id="copyBtn">Скопировать текст</button>
         <a class="btn msg tg" href={CONTACTS.telegram} target="_blank" rel="noopener">Открыть Telegram</a>
         <a class="btn msg vb" href={CONTACTS.viber}>Открыть Viber</a>
       </div>
-      <p class="note" style="margin-top:10px">Нет мессенджеров? Позвоните: <a href={`tel:${CONTACTS.orders.tel}`}>{CONTACTS.orders.phone}</a> ({CONTACTS.orders.who}), продиктуйте номер заказа.</p>
+      <p>Можно оформить заказ по телефону</p>
+      <a class="btn btn-blue btn-lg" href={`tel:${CONTACTS.orders.tel}`}>{CONTACTS.orders.phone} · {CONTACTS.orders.who}</a>
     </section>
   </section>
 </Layout>
-<style is:global>
-  #quantity-tip{text-align:center;margin:6px 0 16px}
-  .qty-picks{display:none}
-  .fast .qty-picks{display:flex;gap:3px;margin-top:6px}
-  .qty-picks button{font-size:14px;padding:0;width:44px}
-  .qty button:disabled{opacity:.45;cursor:default}
-</style>
-
 <script>
-  import { clear, count, fmt, getCart, onCartChange, setQty, total, type CartItem } from '../scripts/cart';
-  import { buildOrder, type Delivery } from '../scripts/order';
+  import { availableItems, unavailable, showDeficits, getDelivery, rememberDelivery, clear, count, fmt, getCart, onCartChange, setQty, total, type CartItem } from '../scripts/cart';
+  import { deficit, isDelivery } from '../lib/delivery';
+  import { buildOrder } from '../scripts/order';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
   const rows = $('cartRows');
-  const MIN = 75;
-  const modes = document.querySelectorAll<HTMLButtonElement>('#quantity-preview button');
-  const modeKey = 'klubnika.preview.quantity';
-  function chooseMode(fast: boolean) {
-    rows?.classList.toggle('fast', fast);
-    modes.forEach((b, i) => b.setAttribute('aria-pressed', String(i === Number(fast))));
-    $('quantity-tip')!.textContent = fast
-      ? 'Кнопка ставит ровно столько штук, а не прибавляет их. Другое число можно ввести в поле.'
-      : 'Нажмите на число и введите нужное количество или используйте минус и плюс.';
-  }
-  modes.forEach((b, i) => b.onclick = () => {
-    chooseMode(i === 1);
-    try { localStorage.setItem(modeKey, String(i)); } catch { /* Page-only preview */ }
-  });
-  window.addEventListener('pageshow', () => {
-    try { chooseMode(localStorage.getItem(modeKey) === '1'); } catch { chooseMode(false); }
-  });
-
-  const delivery = (): Delivery => {
-    const v = document.querySelector<HTMLInputElement>('input[name="delivery"]:checked')?.value;
-    return v === 'market' || v === 'post' ? v : 'minsk';
+  const form = $<HTMLFormElement>('orderForm')!;
+  const methods = form.querySelectorAll<HTMLInputElement>('[name="delivery"]');
+  const delivery = () => {
+    const method = form.querySelector<HTMLInputElement>('[name="delivery"]:checked')?.value;
+    return isDelivery(method) ? method : null;
   };
+
+  function invalidate() {
+    $('orderResult')!.hidden = true;
+    $<HTMLTextAreaElement>('orderText')!.value = '';
+    $('copyBtn')!.textContent = 'Скопировать текст';
+    document.querySelector('[data-step3]')?.classList.remove('on');
+  }
+
+  function saveChange(success: boolean) {
+    if (success) return;
+    restore();
+    alert('Не удалось сохранить корзину. Проверьте настройки браузера и свободное место.');
+  }
 
   function row(i: CartItem): HTMLElement {
     const el = document.createElement('div');
     el.className = 'cart-row';
+    el.dataset.slug = i.slug;
     el.innerHTML = `
       <div class="nm"><a></a><span class="tp"></span></div>
       <div class="pr"></div>
-      <div class="qt"><span class="qty"><button type="button" data-d="-1" aria-label="Меньше">−</button><input type="number" min="1" inputmode="numeric" aria-label="Количество"><button type="button" data-d="1" aria-label="Больше">+</button></span>
-        <div class="qty-picks">${[5, 10, 15].map(n => `<button type="button" data-qty="${n}">${n} шт</button>`).join('')}</div>
-      </div>
+      <div class="qt"></div>
       <div class="sum"></div>
       <button type="button" class="del" aria-label="Убрать из корзины">×</button>`;
     const a = el.querySelector('a');
     if (a) { a.textContent = i.name; a.href = i.href; }
     el.querySelector('.tp')!.textContent = i.type;
     el.querySelector('.pr')!.textContent = `${fmt(i.price)} руб`;
-    el.querySelector('.sum')!.textContent = `${fmt(i.price * i.qty)} руб`;
+    el.querySelector('.qt')!.append($<HTMLTemplateElement>('quantity')!.content.cloneNode(true));
     const input = el.querySelector('input');
     if (input) {
-      input.value = String(i.qty);
+      input.id = 'cart-' + i.slug;
       input.addEventListener('change', () => {
         const n = input.valueAsNumber;
-        if (!Number.isSafeInteger(n) || n < 1) input.value = String(i.qty);
-        else if (n !== i.qty) setQty(i.slug, n);
+        if (!Number.isSafeInteger(n) || n < 1) input.value = input.defaultValue;
+        else if (n !== Number(input.defaultValue)) saveChange(setQty(i.slug, n));
       });
       input.addEventListener('keydown', e => {
         if (e.key === 'Enter') { e.preventDefault(); input.blur(); }
       });
     }
-    el.querySelectorAll<HTMLButtonElement>('[data-qty]').forEach(b => {
-      b.onclick = () => setQty(i.slug, Number(b.dataset.qty));
-    });
-    el.querySelector<HTMLButtonElement>('[data-d="-1"]')!.disabled = i.qty === 1;
-    el.querySelectorAll<HTMLElement>('[data-d]').forEach((b) => b.addEventListener('click', () => setQty(i.slug, i.qty + Number(b.dataset.d))));
-    el.querySelector('.del')?.addEventListener('click', () => setQty(i.slug, 0));
+    if (unavailable.has(i.slug)) {
+      el.querySelector('.tp')!.textContent = unavailable.get(i.slug)!;
+      el.querySelectorAll<HTMLInputElement | HTMLButtonElement>('.qty input, .qty button').forEach(control => control.disabled = true);
+    }
+    el.querySelector('.del')?.addEventListener('click', () => saveChange(setQty(i.slug, 0)));
     return el;
   }
 
@@ -145,29 +128,69 @@ import { CONTACTS, DELIVERY, MIN_ORDER_BYN, url } from '../lib/site';
     const items = getCart();
     document.querySelector<HTMLElement>('[data-cart-empty]')!.hidden = items.length > 0;
     document.querySelector<HTMLElement>('[data-cart-full]')!.hidden = items.length === 0;
-    rows?.replaceChildren(...items.map(row));
-    $('cartTotal')!.textContent = fmt(total(items));
-    $('cartCount')!.textContent = `${count(items)} шт, ${items.length} ${items.length === 1 ? 'сорт' : 'сорта(ов)'}`;
+    if (rows && (rows.children.length !== items.length || items.some((item, index) =>
+      rows.children[index]?.getAttribute('data-slug') !== item.slug))) {
+      rows.replaceChildren(...items.map(row));
+    }
+    items.forEach((item, index) => {
+      const el = rows!.children[index]!;
+      const input = el.querySelector('input')!;
+      input.defaultValue = input.value = String(item.qty);
+      const disabled = unavailable.has(item.slug);
+      el.querySelector<HTMLButtonElement>('[data-step="-1"]')!.disabled = disabled || item.qty === 1;
+      el.querySelector('.sum')!.textContent = disabled ? 'Не учтено' : fmt(item.price * item.qty) + ' руб';
+    });
+    const offered = availableItems(items);
+    const amount = total(offered);
+    $('cartTotal')!.textContent = fmt(amount);
+    $('cartCount')!.textContent = String(count(offered)) + ' шт.';
     const d = delivery();
     document.querySelectorAll<HTMLElement>('[data-for]').forEach((f) => { f.hidden = f.dataset.for !== d; });
-    const warn = $('minWarn');
-    const short = MIN - total(items);
-    if (warn) {
-      warn.hidden = d === 'market' || short <= 0;
-      warn.textContent = `До минимальной суммы ${MIN} руб не хватает ${fmt(short)} руб. Добавьте сорта или выберите получение на рынке.`;
-    }
-    $('orderResult')!.hidden = true;
-    document.querySelector('[data-step3]')?.classList.remove('on');
+    const warn = $('minWarn')!;
+    const problems = items.filter(i => unavailable.has(i.slug)).map(i => `Уберите из корзины сорт «${i.name}». ${unavailable.get(i.slug)}.`);
+    showDeficits(form, amount);
+    const short = d && deficit(d, amount);
+    if (!d) problems.push('Выберите способ получения.');
+    if (short) problems.push('Добавьте сорта или выберите самовывоз.');
+    warn.hidden = !problems.length;
+    warn.textContent = problems.join(' ');
+    $('postalWarn')!.hidden = true;
+    invalidate();
   }
 
-  onCartChange(render);
-  document.querySelectorAll('input[name="delivery"]').forEach((r) => r.addEventListener('change', render));
-  $('cartClear')?.addEventListener('click', () => { if (confirm('Убрать все сорта из корзины?')) clear(); });
+  let temporaryMethod: ReturnType<typeof getDelivery> = null;
+  function restore() {
+    const method = temporaryMethod ?? getDelivery();
+    methods.forEach(r => r.checked = r.value === method);
+    render();
+  }
+  onCartChange(restore);
+  window.addEventListener('pageshow', restore);
+  rows?.addEventListener('input', invalidate);
+  form.addEventListener('input', () => {
+    invalidate();
+    $('postalWarn')!.hidden = true;
+  });
+  methods.forEach(r => r.addEventListener('change', () => {
+    if (!isDelivery(r.value)) return;
+    temporaryMethod = rememberDelivery(r.value) ? null : r.value;
+    if (temporaryMethod) alert("Способ получения не сохранился. Выбор действует только на этой странице.");
+    render();
+  }));
+  $('cartClear')?.addEventListener('click', () => { if (confirm('Убрать все сорта из корзины?')) saveChange(clear()); });
   document.getElementById('orderForm')?.addEventListener('focusin', () => document.querySelector('[data-step2]')?.classList.add('on'));
 
   const val = (id: string) => ($<HTMLInputElement>(id)?.value ?? '').trim();
   $('orderForm')?.addEventListener('submit', (e) => {
     e.preventDefault();
+    invalidate();
+    const d = delivery();
+    const items = getCart();
+    if (!items.length || !d || deficit(d, total(items)) || items.some(i => unavailable.has(i.slug))) {
+      render();
+      (form.querySelector<HTMLInputElement>('[name="delivery"]:checked') ?? methods[0])?.focus();
+      return;
+    }
     const name = val('fName');
     const phone = val('fPhone');
     const nameErr = $('fName')?.parentElement?.querySelector<HTMLElement>('.err');
@@ -177,16 +200,23 @@ import { CONTACTS, DELIVERY, MIN_ORDER_BYN, url } from '../lib/site';
     if (phoneErr) phoneErr.hidden = phoneOk;
     if (!name) { $('fName')?.focus(); return; }
     if (!phoneOk) { $('fPhone')?.focus(); return; }
-    const d = delivery();
+    const fields = ['fIndex', 'fCity', 'fAddress', 'fReceiver'];
+    const missing = fields.filter(id => !val(id));
+    if (d === 'post' && missing.length) {
+      const warn = $('postalWarn')!;
+      warn.textContent = 'Для отправки заполните поля: ' + missing.map(id => form.querySelector(`label[for="${id}"]`)!.textContent).join(', ');
+      warn.hidden = false;
+      $(missing[0]!)?.focus();
+      return;
+    }
     const order = buildOrder({
-      items: getCart(), name, phone, delivery: d,
-      day: d === 'minsk' ? val('fDayMinsk') : d === 'market' ? val('fDayMarket') : undefined,
-      address: d === 'post' ? [val('fIndex'), val('fCity'), val('fAddress'), val('fReceiver')].filter(Boolean).join(', ') : undefined,
+      items, name, phone, delivery: d,
+      day: d === 'minsk' ? val('fDayMinsk') : undefined,
+      address: d === 'post' ? fields.map(val).join(', ') : undefined,
       comment: val('fComment'),
       consult: $<HTMLInputElement>('fConsult')?.checked ?? false,
     });
-    $('orderNum')!.textContent = `Ваш номер заказа: №${order.number}`;
-    $<HTMLTextAreaElement>('orderText')!.value = order.text;
+    $<HTMLTextAreaElement>('orderText')!.value = order;
     const res = $('orderResult')!;
     res.hidden = false;
     document.querySelector('[data-step3]')?.classList.add('on');
@@ -199,8 +229,8 @@ import { CONTACTS, DELIVERY, MIN_ORDER_BYN, url } from '../lib/site';
     const text = $<HTMLTextAreaElement>('orderText')?.value ?? '';
     try { await navigator.clipboard.writeText(text); btn.textContent = 'Скопировано ✓'; }
     catch { $<HTMLTextAreaElement>('orderText')?.select(); btn.textContent = 'Выделено: нажмите «Копировать»'; }
-    setTimeout(() => { btn.textContent = 'Скопировать текст'; }, 2000);
+
   });
 
-  render();
+  restore();
 </script>

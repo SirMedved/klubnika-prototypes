@@ -1,8 +1,9 @@
 ---
 // Каталог: прайс-таблица и плитки одних и тех же сортов, фильтр «в наличии», поиск.
 // Разметка статическая (видна поисковикам и без JS), скрипт только прячет/показывает строки.
-import { CATEGORIES, categoryById, fmtPrice, statusLabel, type CategoryId, type Sort } from '../lib/sorts';
+import { CATEGORIES, categoryById, fmtPrice, detailsFor, type CategoryId, type Sort } from '../lib/sorts';
 import { url } from '../lib/site';
+import { Image } from 'astro:assets';
 import CatalogControls from './CatalogControls.astro';
 import SortCard from './SortCard.astro';
 import AddButton from './AddButton.astro';
@@ -24,23 +25,26 @@ const groups = current
   <button slot="availability" type="button" class="chip avail" aria-pressed="false" data-avail-toggle>Только в наличии</button>
 <div class="tablewrap" data-pane="table">
   <table class="ptable">
-    <thead><tr><th>Сорт</th><th class="hide-m">Срок</th><th>Цена</th><th class="hide-m">Наличие</th><th></th></tr></thead>
+    <thead><tr><th>Сорт</th><th class="hide-m">Срок</th><th>Цена</th><th>Количество</th></tr></thead>
     {groups.map((g) => (
       <tbody data-group={g.cat.id}>
-        {!current && <tr class="grp"><td colspan="5"><a href={url(`catalog/${g.cat.path}/`)} style="color:inherit">{g.cat.title}</a></td></tr>}
-        {g.items.map((s) => (
+        {!current && <tr class="grp"><td colspan="4"><a href={url(`catalog/${g.cat.path}/`)} style="color:inherit">{g.cat.title}</a></td></tr>}
+        {g.items.map((s) => {
+          const photo = detailsFor(s)?.photos[0];
+          return (
           <tr data-item data-cat={s.category} data-avail={s.status === 'available' ? 'yes' : 'no'} data-name={s.name.toLowerCase()}>
             <td class="nm">
-              <a href={url(`catalog/${categoryById(s.category).path}/${s.slug}/`)}>{s.name}</a>
-              {s.novelty && <> <span class="st st-new">новинка</span></>}
+              <a href={url(`catalog/${categoryById(s.category).path}/${s.slug}/`)} class="product">
+                {photo ? <Image src={photo.src} alt="" width={160} height={160} loading="lazy" /> : <span class="initial" aria-hidden="true">{s.name[0]}</span>}
+                {s.name}
+              </a>
               <div class="incart" data-incart-for={s.slug}></div>
             </td>
-            <td class="hide-m">{s.term}<br /><span class="note">{s.type}</span></td>
+            <td class="hide-m">{s.term}</td>
             <td class="pr">{fmtPrice(s.priceByn)} руб<br /><span class="note">{s.priceRub} рос. руб</span></td>
-            <td class="hide-m"><span class={`st st-${s.status}`}>{statusLabel(s)}</span></td>
-            <td class="act"><AddButton sort={s} small /></td>
+            <td class="act"><AddButton sort={s} qtyFrom={"row-"+s.slug} small /></td>
           </tr>
-        ))}
+        ); })}
       </tbody>
     ))}
   </table>
