@@ -102,7 +102,7 @@ export const statusLabel = (s: Sort): string => {
 };
 
 export const typeLabel = (s: Sort): string =>
-  s.type === 'НСД' ? 'ремонтантный (НСД)' : 'однократного плодоношения (КСД)';
+  s.type === 'НСД' ? 'ремонтантный' : 'однократного плодоношения';
 
 export const fmtPrice = (n: number): string => n.toFixed(2).replace('.', ',');
 
@@ -164,4 +164,9 @@ export const detailsFor = (s: Sort): SortDetails | undefined => {
 };
 
 /** Рекомендуемые сорта главной: порядок задаёт питомник. */
-export const FEATURED_SLUGS = ['alba', 'clery', 'asia', 'malwina', 'albion', 'san-andreas'] as const;
+export const FEATURED_SLUGS = [
+  'alba', 'asia', 'malwina', 'brila', 'aprika',
+  'clery', 'aleksandra', 'kupchiha-zemklubnika', 'murano', 'vivara',
+  'molling-stoletie', 'genri', 'chamora-turusi', 'vivaldi', 'rozariya',
+  'rabunda', 'kimberli', 'eliane', 'sandra', 'roksana',
+] as const;

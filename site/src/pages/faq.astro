@@ -9,7 +9,7 @@ const faqLd = {
   mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.join(' ') } })),
 };
 ---
-<Layout title="Вопросы и ответы о рассаде клубники" description="Частые вопросы покупателей: переопыление сортов, КСД и НСД, рассада ЗКС, сроки посадки, доставка почтой." active="faq">
+<Layout title="Вопросы и ответы о рассаде клубники" description="Частые вопросы покупателей: переопыление сортов, сроки плодоношения, рассада ЗКС, сроки посадки, доставка почтой." active="faq">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(faqLd)} />
   <nav class="crumbs" aria-label="Хлебные крошки"><a href={url()}>Главная</a> / Вопросы</nav>
   <h1 class="ptitle">Вы спрашиваете, мы отвечаем</h1>

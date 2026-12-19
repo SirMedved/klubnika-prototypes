@@ -91,7 +91,7 @@ const jsonLd = {
       {d?.nameOrig && <div class="orig">{d.nameOrig}</div>}
       <div class="badges">
         <span class="st st-type">{cat.short.toLowerCase()}</span>
-        <span class="st st-type">{s.type}</span>
+        <span class="st st-type">{typeLabel(s)}</span>
         <span class={`st st-${s.status}`}>{statusLabel(s)}</span>
       </div>
       <div class="buy">

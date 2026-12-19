@@ -65,7 +65,7 @@ test.describe('собранный сайт', () => {
     expect(html).toContain('Альба');
     expect(html).toContain('2,50 руб');
     expect(html.replace(/<[^>]*>/g, ' ')).not.toMatch(/КСД|НСД|новинка|Показано сортов/);
-    for (const f of pages) expect(fs.readFileSync(f, 'utf8'), f).not.toMatch(/рынке в Дзержинске|рынок в Дзержинске/i);
+    for (const f of pages) expect(fs.readFileSync(f, 'utf8'), f).not.toMatch(/КСД|НСД|>\s*О сорте\s*<|рынке в Дзержинске|рынок в Дзержинске/i);
   });
 
   test('страница сорта несёт Product JSON-LD с ценой в BYN', () => {

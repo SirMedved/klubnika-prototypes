@@ -30,7 +30,7 @@ import { url } from '../../lib/site';
     </select>
     <div class="tablewrap" data-pane="table">
       <table class="ptable">
-        <thead><tr><th>Сорт</th><th class="hide-m">Созревание</th><th class="hide-m">Саженец</th><th>Цена</th><th class="hide-m"></th></tr></thead>
+        <thead><tr><th>Сорт</th><th class="hide-m">Созревание</th><th class="hide-m">Саженец</th><th>Цена</th></tr></thead>
         <tbody>
           {blueberries.map((b,index) => (
             <tr data-item data-index={index} data-grown={b.method} data-name={b.search} data-season={b.seasonOrder}>
@@ -43,7 +43,6 @@ import { url } from '../../lib/site';
               <td class="hide-m">{b.season}</td>
               <td class="hide-m">{b.methodLabel}</td>
               <td class="pr">{b.price}</td>
-              <td class="act hide-m"><a class="btn btn-olive btn-sm" href={b.href}>О сорте</a></td>
             </tr>
           ))}
         </tbody>

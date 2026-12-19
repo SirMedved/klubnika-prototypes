@@ -1,4 +1,5 @@
 ---
+import { SORTS, typeLabel } from '../lib/sorts';
 import Layout from '../layouts/Layout.astro';
 import DeliveryOptions from '../components/DeliveryOptions.astro';
 import Quantity from '../components/Quantity.astro';
@@ -18,7 +19,7 @@ import { CONTACTS, url } from '../lib/site';
   <section data-cart-full hidden>
     <template id="quantity"><Quantity /></template>
     <div class="cart-head"><span>Сорт</span><span>Цена</span><span>Количество</span><span>Сумма</span><span></span></div>
-    <div id="cartRows"></div>
+    <div id="cartRows" data-types={JSON.stringify(SORTS.map(s => [s.slug, typeLabel(s)]))}></div>
     <div class="cart-total"><small id="cartCount"></small><span>Итого: <span id="cartTotal">0,00</span> руб</span></div>
     <p style="text-align:right"><button type="button" class="btn btn-ghost btn-sm" id="cartClear">Очистить корзину</button></p>
 
@@ -89,6 +90,9 @@ import { CONTACTS, url } from '../lib/site';
     alert('Не удалось сохранить корзину. Проверьте настройки браузера и свободное место.');
   }
 
+  // Older baskets stored the display label with the item.
+  const types = new Map<string, string>(JSON.parse(document.getElementById('cartRows')!.dataset.types!));
+
   function row(i: CartItem): HTMLElement {
     const el = document.createElement('div');
     el.className = 'cart-row';
@@ -101,7 +105,7 @@ import { CONTACTS, url } from '../lib/site';
       <button type="button" class="del" aria-label="Убрать из корзины">×</button>`;
     const a = el.querySelector('a');
     if (a) { a.textContent = i.name; a.href = i.href; }
-    el.querySelector('.tp')!.textContent = i.type;
+    el.querySelector('.tp')!.textContent = types.get(i.slug) ?? '';
     el.querySelector('.pr')!.textContent = `${fmt(i.price)} руб`;
     el.querySelector('.qt')!.append($<HTMLTemplateElement>('quantity')!.content.cloneNode(true));
     const input = el.querySelector('input');

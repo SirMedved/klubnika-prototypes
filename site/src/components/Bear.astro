@@ -12,6 +12,12 @@ const fruit = [
 <button type="button" class="bh-logo" aria-label="Остановить анимацию медведя" title="Остановить анимацию медведя">
 <svg class="scene" viewBox="58 0 254 166" aria-hidden="true">
   <defs>
+    <g id="sprig" stroke="#255640" stroke-width="1.3">
+      <path d="M0 0Q-10-10 0-19Q10-10 0 0" fill="#70a75d"/>
+      <path d="M0 0Q-14 3-16-10Q-4-12 0 0" fill="#387249"/>
+      <path d="M0 0Q4-13 16-10Q13 3 0 0" fill="#66a84e"/>
+      <path d="M-10-6L0 0L10-6M0 0V-12" fill="none"/>
+    </g>
     <radialGradient id="bbG" cx="0.38" cy="0.32" r="0.75">
       <stop offset="0" stop-color="#8ea3d6"/>
       <stop offset="0.45" stop-color="#4a5e9c"/>
@@ -36,15 +42,23 @@ const fruit = [
   <path d="M65 143 Q106 135 147 142 T274 141 L299 146 Q277 155 104 154 Q78 151 65 143" fill="#d5d98a"/>
   <path d="M191 145h71m-148 6h28" stroke="#a0ae63" stroke-width="2" stroke-linecap="round"/>
   <g class="tree">
-    <path d="M215 142c3-19 2-38-2-58l13-1c1 24 6 42 13 59z" fill="#925435" stroke="#603d2c" stroke-width="3"/>
+    <path d="M204 146Q224 136 212 85L225 83Q228 137 247 146L228 141L222 147L219 142Z" fill="#925435" stroke="#603d2c" stroke-width="3"/>
+    <path d="M221 135Q224 121 218 95" stroke="#603d2c" stroke-width="2" fill="none"/>
     <path d="M223 116 Q193 127 158 104" stroke="#603d2c" stroke-width="12" stroke-linecap="round" fill="none"/>
     <path d="M223 116 Q193 127 158 104" stroke="#814326" stroke-width="7" stroke-linecap="round" fill="none"/>
     <path d="M175 113q6-5 5-15m14 21q9 0 15-8" stroke="#603d2c" fill="none" stroke-width="4" stroke-linecap="round"/>
     <path d="M180 104Q165 103 166 93Q178 92 180 104M180 103Q182 90 195 92Q193 102 180 103M190 119Q205 120 207 131Q194 132 190 119" fill="#66a84e" stroke="#255640" stroke-width="1.8"/>
-    <path d="M223 115c-5-17-20-26-31-32m32 27c4-17 16-23 23-32" fill="none" stroke="#603d2c" stroke-width="7" stroke-linecap="round"/>
-    <path d="M166 68c-10-17 4-36 25-35 5-23 35-30 52-14 22-4 40 14 35 33 23 10 18 42-2 49-7 12-36 19-51 8-20 8-44 1-47-11-18 1-29-20-12-30z" fill="#387249" stroke="#255640" stroke-width="4"/>
-    <path d="M180 64c1-14 10-19 21-19 4-16 20-21 36-16 9 2 17 10 15 21-14-4-20 12-41 11-13-5-18 2-31 3z" fill="#70a75d"/>
-    <path d="M236 93c18 6 33-4 40-17m-96-1c10-4 18-3 27 4" fill="none" stroke="#507f44" stroke-width="4" stroke-linecap="round"/>
+    <g fill="none" stroke="#603d2c" stroke-linecap="round">
+      <path d="M222 112Q219 83 180 72M219 92Q213 63 226 38M223 108Q228 89 265 76" stroke-width="7"/>
+      <path d="M198 80L177 47M186 74L167 77M217 68L199 35M224 48L238 22M218 79Q246 70 258 39M249 82L279 53M254 81L283 86" stroke-width="4"/>
+      <path d="M186 59L186 35M210 52L215 23M238 65L237 46M270 65L286 69M230 97L246 98" stroke-width="2.5"/>
+    </g>
+    {[[168,77,-70],[178,51,-45],[188,39,-20],[204,36,-20],[219,24,0],
+      [237,26,10],[238,48,30],[259,39,23],[280,55,42],[283,71,55],
+      [282,86,75],[260,79,20],[246,97,90],[224,63,-7],[201,72,-25],
+      [186,84,-75]].map(([x,y,angle]) =>
+      <use href="#sprig" transform={`translate(${x} ${y}) rotate(${angle})`}/>
+    )}
     {fruit.map(([kind,x,y,size,left,ground]) => (
       <g class="fall" style={`--dx:${left-x}px;--dy:${ground-y}px`}>
         {kind === 'red'

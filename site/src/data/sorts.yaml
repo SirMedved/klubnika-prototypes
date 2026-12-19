@@ -10,7 +10,7 @@
   type: КСД
   price_byn: 2.5
   price_rub: 125
-  status: available
+  status: retired
 - name: Флёр
   slug: fler-ultra
   category: ultra
@@ -67,7 +67,7 @@
   type: КСД
   price_byn: 2.5
   price_rub: 125
-  status: available
+  status: retired
 - name: Элли
   slug: elli
   category: early
@@ -83,7 +83,7 @@
   type: КСД
   price_byn: 2.5
   price_rub: 125
-  status: available
+  status: retired
 - name: Верди
   slug: verdi
   category: early
@@ -203,7 +203,7 @@
   type: КСД
   price_byn: 2.5
   price_rub: 125
-  status: available
+  status: retired
 - name: Антеа
   slug: antea
   category: early
@@ -211,7 +211,7 @@
   type: КСД
   price_byn: 2.5
   price_rub: 125
-  status: available
+  status: retired
 - name: Сапоре
   slug: sapore
   category: early
@@ -267,7 +267,7 @@
   type: КСД
   price_byn: 2.5
   price_rub: 125
-  status: available
+  status: retired
 - name: Фронтерас
   slug: fronteras
   category: early
@@ -275,7 +275,7 @@
   type: КСД
   price_byn: 2.5
   price_rub: 125
-  status: available
+  status: retired
 - name: Бивхарт
   slug: bivhart
   category: early
@@ -307,7 +307,7 @@
   type: КСД
   price_byn: 2.5
   price_rub: 125
-  status: available
+  status: retired
 - name: Дали
   slug: dali
   category: early
@@ -315,7 +315,7 @@
   type: КСД
   price_byn: 2.5
   price_rub: 125
-  status: available
+  status: retired
 - name: Розария
   slug: rozariya
   category: early
@@ -332,7 +332,7 @@
   type: КСД
   price_byn: 2.5
   price_rub: 125
-  status: available
+  status: retired
   novelty: true
 - name: Джуси
   slug: dzhusi
@@ -341,7 +341,7 @@
   type: КСД
   price_byn: 2.5
   price_rub: 125
-  status: available
+  status: retired
   novelty: true
 - name: Клодия
   slug: klodiya
@@ -350,7 +350,7 @@
   type: КСД
   price_byn: 2.5
   price_rub: 125
-  status: available
+  status: retired
   novelty: true
 - name: Хлое
   slug: hloe
@@ -368,7 +368,7 @@
   type: КСД
   price_byn: 2.5
   price_rub: 125
-  status: available
+  status: retired
 - name: Фламиния
   slug: flaminiya
   category: early
@@ -598,7 +598,7 @@
   type: КСД
   price_byn: 2.5
   price_rub: 125
-  status: available
+  status: retired
 - name: Фейт
   slug: feyt
   category: late
@@ -614,7 +614,7 @@
   type: КСД
   price_byn: 2.5
   price_rub: 125
-  status: available
+  status: retired
 - name: Фусанока
   slug: fusanoka
   category: late
@@ -758,7 +758,7 @@
   type: НСД
   price_byn: 3
   price_rub: 150
-  status: available
+  status: retired
   novelty: true
 - name: Ауджи
   slug: audzhi
@@ -767,7 +767,7 @@
   type: НСД
   price_byn: 3
   price_rub: 150
-  status: available
+  status: retired
   novelty: true
 - name: Валиант
   slug: valiant
@@ -776,7 +776,7 @@
   type: НСД
   price_byn: 3
   price_rub: 150
-  status: available
+  status: retired
   novelty: true
 - name: Монтеррей
   slug: monterrey
@@ -802,7 +802,7 @@
   type: НСД
   price_byn: 3
   price_rub: 150
-  status: available
+  status: retired
   novelty: true
 - name: Рабунда
   slug: rabunda

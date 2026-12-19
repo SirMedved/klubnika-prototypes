@@ -9,30 +9,52 @@ import box from '../assets/photos/main-box.jpg';
 import boxes from '../assets/photos/boxes.jpg';
 
 const slides = [
-  { src: plant, cap: 'Наша плантация под Минском', alt: 'Ряды рассады клубники в стаканчиках на нашей плантации' },
-  { src: box, cap: 'Рассада ЗКС в стаканчиках 0,4 л', alt: 'Ящик с рассадой клубники в стаканчиках' },
+  { src: url('nursery/fair.webp'), cap: 'Наш питомник на ярмарке. Знакомим покупателей с сортами клубники и помогаем выбрать рассаду.', alt: 'Стенд питомника на ярмарке' },
+  { src: plant, cap: 'Наша плантация под Минском', alt: 'Ряды рассады клубники на плантации' },
+  { src: box, cap: 'Рассада в стаканчиках 0,4 л', alt: 'Ящик с рассадой клубники' },
+  { src: url('nursery/pots.webp'), cap: 'Рассада с закрытой корневой системой. Каждый саженец растёт в отдельном стаканчике.', alt: 'Саженцы в стаканчиках и с открытым земляным комом' },
+  { src: url('nursery/roots.webp'), cap: 'Корневая система крупным планом. Посмотрите, как корни оплетают земляной ком.', alt: 'Корни саженца оплетают земляной ком' },
   { src: boxes, cap: 'Коробки с рассадой перед отправкой', alt: 'Рассада в коробках с ячейками' },
+  { src: url('nursery/poster.webp'), video: true, cap: 'Видео с ярмарки. Наши саженцы и плодоносящие кусты клубники.', alt: 'Видео с ярмарки' },
 ];
 const featured = FEATURED_SLUGS.map(sortBySlug);
 ---
 <Layout title="Клубника-Минск: рассада клубники ЗКС в Минске и по Беларуси" description="Семейный питомник клубники под Минском: рассада с закрытой корневой системой в стаканчиках 0,4 л, сорта всех сроков созревания, выдача в Минске и почта по Беларуси." active="home" hideHelp>
 
-  <div class="hero-acc" id="heroAcc">
+  <div class="hero-acc" id="heroAcc" aria-live="polite">
     {slides.map((s, i) => (
-      <button type="button" class={`slide${i === 0 ? ' open' : ''}`} aria-label={s.cap}>
-        <Image src={s.src} alt={s.alt} widths={[480, 900, 1400]} sizes="(max-width:1000px) 100vw, 880px" loading={i === 0 ? 'eager' : 'lazy'} />
-        <span class="cap">{s.cap}</span>
-      </button>
+      <figure class="slide" hidden={i !== 0}>
+        {s.video
+          ? <video controls playsinline preload="none" poster={String(s.src)} aria-label={s.alt}>
+              <source src={url('nursery/fair.webm')} type="video/webm" />
+              <source src={url('nursery/fair.mp4')} type="video/mp4" />
+            </video>
+          : typeof s.src === 'string'
+            ? <img src={s.src} alt={s.alt} loading={i === 0 ? 'eager' : 'lazy'} />
+            : <Image src={s.src} alt={s.alt} widths={[480, 900, 1400]} sizes="(max-width:1000px) 100vw, 880px" />}
+        <figcaption>{s.cap}</figcaption>
+      </figure>
     ))}
   </div>
   <div class="hero-dots" id="heroDots">
-    {slides.map((s, i) => <button type="button" aria-label={`Фото ${i + 1}: ${s.cap}`} aria-current={i === 0 ? 'true' : 'false'}></button>)}
+    {slides.map((s, i) => (
+      <button type="button" aria-label={s.alt} aria-current={i === 0 ? 'true' : 'false'}>
+        {typeof s.src === 'string' ? <img src={s.src} alt="" /> : <Image src={s.src} width={156} alt="" />}
+        {s.video && <span aria-hidden="true">▶</span>}
+      </button>
+    ))}
   </div>
 
-  <section class="panel" style="margin-top:22px">
-    <h1 class="ptitle">Как мы выращиваем рассаду клубники</h1>
-    <p>В нашем семейном питомнике под Минском клубника растёт в коробах. Каждый год мы заменяем в них торф.</p>
-    <p>Рассаду выращиваем в стаканчиках по 0,4 л. Для отправки мы разработали коробку с ячейками. В каждой закрепляем один стаканчик.</p>
+  <section class="panel intro">
+    <h1 class="ptitle">Здравствуйте, дорогие любители клубники!</h1>
+    <p>Мы выращиваем рассаду клубники в нашем семейном питомнике под Минском. За годы работы мы разработали собственную технологию выращивания, чтобы вы получали крепкие саженцы с хорошо развитой корневой системой.</p>
+    <h2>Каждый сезон начинаем со свежего торфа</h2>
+    <p>Мы самостоятельно разработали и изготовили специальные ящики для выращивания клубники. Каждый год полностью заменяем в них торф на свежий, который закупаем у специализированных предприятий.</p>
+    <p>Так мы снижаем риск накопления в почве возбудителей заболеваний и вредителей, которые могут передаваться растениям при многолетнем выращивании на одном месте.</p>
+    <h2>Заботимся о каждом саженце</h2>
+    <p>Рассада растёт в отдельных стаканчиках объёмом 0,4 литра. Корни постепенно оплетают земляной ком, который сохраняется при пересадке на вашу грядку.</p>
+    <h2>Продумали даже дорогу до вашего дома</h2>
+    <p>Для отправки рассады мы разработали специальную коробку с индивидуальными ячейками. Каждый стаканчик закреплён на своём месте, чтобы растения меньше травмировались при перевозке.</p>
     <div class="actions" style="margin-top:16px">
       <a class="btn btn-red btn-lg" href={url('catalog/')}>Смотреть сорта</a>
       <a class="btn btn-ghost btn-lg" href={url('order/')}>Как заказать</a>
@@ -52,31 +74,26 @@ const featured = FEATURED_SLUGS.map(sortBySlug);
 </Layout>
 
 <script>
-  // Герой: аккордеон на десктопе, слайд-шоу с точками, свайпом и автопрокруткой на мобиле.
   const slides = [...document.querySelectorAll<HTMLElement>('#heroAcc .slide')];
-  const dots = [...document.querySelectorAll<HTMLElement>('#heroDots button')];
-  const mobile = window.matchMedia('(max-width:700px)');
+  const dots = [...document.querySelectorAll<HTMLButtonElement>('#heroDots button')];
   let cur = 0;
-  let timer = 0;
   const show = (i: number) => {
-    cur = (i + slides.length) % slides.length;
-    slides.forEach((s, k) => s.classList.toggle('open', k === cur));
+    const next = (i + slides.length) % slides.length;
+    if (next === cur) return;
+    slides[cur]?.querySelector('video')?.pause();
+    cur = next;
+    slides.forEach((s, k) => s.hidden = k !== cur);
     dots.forEach((d, k) => d.setAttribute('aria-current', String(k === cur)));
   };
-  const restart = () => {
-    window.clearInterval(timer);
-    if (mobile.matches) timer = window.setInterval(() => show(cur + 1), 5000);
-  };
-  slides.forEach((s, i) => s.addEventListener('click', () => { show(i); restart(); }));
-  dots.forEach((d, i) => d.addEventListener('click', () => { show(i); restart(); }));
+  dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
   let x0: number | null = null;
   const acc = document.getElementById('heroAcc');
-  acc?.addEventListener('touchstart', (e) => { x0 = e.touches[0]?.clientX ?? null; }, { passive: true });
+  acc?.addEventListener('touchstart', (e) => {
+    x0 = e.target instanceof HTMLVideoElement ? null : e.touches[0]?.clientX ?? null;
+  }, { passive: true });
   acc?.addEventListener('touchend', (e) => {
     const x1 = e.changedTouches[0]?.clientX;
-    if (x0 !== null && x1 !== undefined && Math.abs(x1 - x0) > 40) { show(cur + (x1 < x0 ? 1 : -1)); restart(); }
+    if (x0 !== null && x1 !== undefined && Math.abs(x1 - x0) > 40) show(cur + (x1 < x0 ? 1 : -1));
     x0 = null;
   });
-  mobile.addEventListener('change', restart);
-  restart();
 </script>

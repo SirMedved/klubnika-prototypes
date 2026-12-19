@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 const BASE = '/klubnika-prototypes/variant2/';
 const ROOT = path.resolve('dist');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.json': 'application/json' };
+const TYPES = { '.mp4': 'video/mp4', '.webm': 'video/webm', '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.json': 'application/json' };
 http.createServer((req, res) => {
   const u = decodeURIComponent(new URL(req.url ?? '/', 'http://x').pathname);
   if (!u.startsWith(BASE)) { res.writeHead(404).end('not found'); return; }
