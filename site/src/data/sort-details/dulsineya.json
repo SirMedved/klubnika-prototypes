@@ -1,6 +1,5 @@
 {
   "name_orig": "Dulcinea",
-  "description_ru": "Дульсинея плодоносит несколько раз за сезон. Ягоды крупные и плотные, с блестящей насыщенно-красной кожицей. Мякоть сладкая, ароматная.",
   "facts_sources": [
     "https://agritecfossato.it/products/pianta-rifiorente-var-dulcinea-orto-mio",
     "https://drevo.in.ua/ua/p2931635314-klubnika-dulsineya.html"
@@ -13,5 +12,7 @@
       "what": "ягоды",
       "license": "unverified"
     }
-  ]
+  ],
+  "summary": "Дульсинея даёт несколько урожаев за сезон. Ягоды крупные, сладкие и ароматные.",
+  "berry": "Плотные, с блестящей кожицей насыщенного красного цвета."
 }

@@ -1,15 +1,18 @@
 {
   "name_orig": "Florida Beauty",
-  "description_ru": "У Флориды Бьюти компактный куст и ровные ярко-красные ягоды. В испытаниях во Флориде сорт давал стабильный урожай, а сладость и кислинка во вкусе дополняли друг друга.",
   "facts_sources": [
     "https://patents.google.com/patent/USPP30385P3/en"
   ],
   "photos": [
     {
-      "credit": "Vance M. Whitaker / UF/IFAS",
-      "source_page": "https://edis.ifas.ufl.edu/publication/HS1307",
-      "what": "кусты со спелыми ягодами, фрагмент публикации",
-      "file": "reviewed-1.jpg"
+      "file": "fruit.jpg",
+      "credit": "Казанский плодопитомник",
+      "source_page": "https://www.plodopitomnik-kazan.ru/goods/484/",
+      "what": "спелые ягоды",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Флориды Бьюти сладкие ягоды с заметной кислинкой.",
+  "berry": "Ровные, ярко-красные.",
+  "plant": "Куст компактный."
 }

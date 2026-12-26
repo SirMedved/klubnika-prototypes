@@ -1,6 +1,5 @@
 {
   "name_orig": "Korona",
-  "description_ru": "У Короны крупные ягоды широкой конической формы. Куст сильный, густой и прямостоячий.",
   "facts_sources": [
     "https://www.bogl-bw.de/korona/"
   ],
@@ -9,7 +8,11 @@
       "credit": "BOGL",
       "source_page": "https://www.bogl-bw.de/korona/",
       "what": "спелые ягоды в лотке",
-      "file": "reviewed-1.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Короны крупные кисло-сладкие ягоды. К полной спелости они становятся тёмно-красными.",
+  "berry": "Широкие у основания, с блеском. В жару сильно размягчаются.",
+  "plant": "Куст густой, растёт прямо."
 }

@@ -1,3 +1,5 @@
+import { FLAIR } from '../lib/flair';
+import { url } from '../lib/site';
 import { deficit, isDelivery, type Delivery } from '../lib/delivery';
 // Корзина: хранится в localStorage браузера покупателя, сервер не нужен.
 // Данные из localStorage считаются внешними и проверяются при чтении.
@@ -27,7 +29,21 @@ function isCartItem(x: unknown): x is CartItem {
 export function getCart(): CartItem[] {
   try {
     const parsed: unknown = JSON.parse(localStorage.getItem(KEY) ?? '[]');
-    return Array.isArray(parsed) ? parsed.filter(isCartItem) : [];
+    if (!Array.isArray(parsed)) return [];
+    const items = parsed.filter(isCartItem);
+    const legacy = items.find(item => item.slug === FLAIR.alias);
+    if (!legacy) return items;
+    const canonical = items.find(item => item.slug === FLAIR.slug);
+    if (canonical) {
+      const qty = canonical.qty + legacy.qty;
+      if (!Number.isSafeInteger(qty)) return items;
+      canonical.qty = qty;
+      return items.filter(item => item !== legacy);
+    }
+    legacy.slug = FLAIR.slug;
+    legacy.name = FLAIR.name;
+    legacy.href = url(`catalog/ultrarannie/${FLAIR.slug}/`);
+    return items;
   } catch {
     return [];
   }

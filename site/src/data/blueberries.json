@@ -5,14 +5,18 @@
     "method": "cutting",
     "slug": "duke",
     "season": "Раннее",
-    "berry": "Светло-синие, среднего размера",
+    "berry": "Светло-синие, плотные, среднего размера.",
     "plant": "Прямостоячий, с крепкими побегами",
-    "harvest": "Дружный, за короткий срок",
     "priceByn": null,
-    "description": "Ранний сорт с прямыми крепкими побегами. Цветёт сравнительно поздно, а урожай созревает дружно. Удобен, если хочется собрать основную часть ягод за короткий срок.",
     "source": "https://extension.psu.edu/blueberry-variety-selection-in-the-home-fruit-planting",
     "photoPage": "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777",
-    "credit": "Haley Sater, University of Maryland"
+    "credit": "Haley Sater, University of Maryland",
+    "summary": "Дюк цветёт сравнительно поздно, но ягоды поспевают рано и почти одновременно.",
+    "license": "unverified",
+    "observation": "В Ганцевичах в разные годы средняя масса ягоды составляла от 1,4 до 2,2 г.",
+    "additionalSources": [
+      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499"
+    ]
   },
   {
     "name": "Река",
@@ -20,14 +24,17 @@
     "method": "vitro",
     "slug": "reka",
     "season": "Раннее",
-    "berry": "Некрупные, с пряной ноткой",
-    "plant": "Сильнорослый, прямостоячий",
-    "harvest": "Много ягод на кусте",
+    "plant": "Сильнорослый, с прямыми побегами. Приспосабливается к разным типам почвы.",
     "priceByn": null,
-    "description": "Ранний сорт из Новой Зеландии. Куст сильнорослый, с прямыми побегами. Ягод много, они некрупные, с пряной ноткой во вкусе.",
     "source": "https://extension.psu.edu/blueberry-variety-selection-in-the-home-fruit-planting",
     "photoPage": "https://www.matysiak.com.pl/p782,borowka-amerykanska-reka-sadzonka-1-roczna.html",
-    "credit": "Szkółka Matysiak"
+    "credit": "Szkółka Matysiak",
+    "summary": "У Реки некрупные ягоды с пряным привкусом.",
+    "license": "unverified",
+    "observation": "В Ганцевичах в разные годы средняя масса ягоды составляла от 1,6 до 2,1 г.",
+    "additionalSources": [
+      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499"
+    ]
   },
   {
     "name": "Патриот",
@@ -35,18 +42,19 @@
     "method": "vitro",
     "slug": "patriot",
     "season": "Раннее",
-    "berry": "Крупные, плотные",
-    "plant": "Средней высоты, прямостоячий",
-    "harvest": "Первые ягоды самые крупные",
+    "plant": "Средней высоты, с прямыми побегами. Цветёт рано и переносит тяжёлые почвы.",
     "priceByn": null,
     "additionalSources": [
       "https://extension.psu.edu/blueberry-variety-selection-in-the-home-fruit-planting",
-      "https://www.sadzonkiborowki.pl/en"
+      "https://www.sadzonkiborowki.pl/en",
+      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499"
     ],
-    "description": "Ранний сорт с крупными плотными ягодами для свежего стола. Цветёт рано. Лучше многих других сортов переносит более тяжёлые почвы.",
     "source": "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777",
     "photoPage": "https://www.matysiak.com.pl/k98,rosliny-owocowe-borowka-amerykanska-patriot.html",
-    "credit": "Szkółka Matysiak"
+    "credit": "Szkółka Matysiak",
+    "summary": "У Патриота крупные плотные ягоды. Самые крупные обычно снимают в начале сбора.",
+    "license": "unverified",
+    "observation": "В Ганцевичах в разные годы средняя масса ягоды составляла от 1,8 до 3,0 г."
   },
   {
     "name": "Ханна Чойс",
@@ -55,15 +63,15 @@
     "slug": "hannahs-choice",
     "season": "Раннее",
     "berry": "Крупные, плотные",
-    "taste": "Очень сладкие, с ярким ароматом",
     "priceByn": null,
     "additionalSources": [
       "https://superborowka.pl/pobierz/superborowka-catalogue-en.pdf#page=4"
     ],
-    "description": "Ранняя голубика с очень сладкими, ароматными ягодами. Урожайность умеренная. Хороший выбор для домашнего сада, если важнее всего вкус свежих ягод.",
     "source": "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777",
     "photoPage": "https://www.matysiak.com.pl/p93,borowka-amerykanska-hannah-s-choice.html",
-    "credit": "Szkółka Matysiak"
+    "credit": "Szkółka Matysiak",
+    "summary": "У Ханны Чойс очень сладкие ягоды с выраженным ароматом.",
+    "license": "unverified"
   },
   {
     "name": "Блюкроп",
@@ -71,14 +79,19 @@
     "method": "cutting",
     "slug": "bluecrop",
     "season": "Среднее",
-    "berry": "Плотные, от средних до крупных",
+    "berry": "От средних до крупных. Размер зависит от обрезки куста.",
     "plant": "Сильнорослый, прямостоячий",
-    "harvest": "Растянутый",
     "priceByn": null,
-    "description": "Среднеспелый сорт с прямыми побегами. Ягоды плотные, характерный вкус голубики особенно хорошо раскрывается при полном созревании. Сбор растянут.",
     "source": "https://extension.psu.edu/blueberry-variety-selection-in-the-home-fruit-planting",
     "photoPage": "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777",
-    "credit": "Haley Sater, University of Maryland"
+    "credit": "Haley Sater, University of Maryland",
+    "summary": "Плотные ягоды Блюкропа приобретают насыщенный вкус, когда полностью созреют на кусте.",
+    "license": "unverified",
+    "harvest": "Ягоды созревают постепенно.",
+    "observation": "В Ганцевичах в разные годы средняя масса ягоды составляла от 1,5 до 2,6 г.",
+    "additionalSources": [
+      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499"
+    ]
   },
   {
     "name": "Блюголд",
@@ -87,17 +100,17 @@
     "slug": "bluegold",
     "season": "Среднее",
     "berry": "Среднего размера",
-    "plant": "Невысокий, густой, с округлой кроной",
-    "harvest": "Плодоножки могут оставаться на ягодах",
+    "plant": "Невысокий, осенью листья желтеют.",
     "priceByn": null,
     "additionalSources": [
       "https://www.sadzonkiborowki.pl/en",
       "https://superborowka.pl/pobierz/superborowka-catalogue-en.pdf#page=4"
     ],
-    "description": "Среднеспелый зимостойкий сорт. Куст сравнительно невысокий, осенью листья желтеют. При сборе на ягодах иногда остаются плодоножки.",
     "source": "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777",
     "photoPage": "https://www.matysiak.com.pl/k96,rosliny-owocowe-borowka-amerykanska-bluegold.html",
-    "credit": "Szkółka Matysiak"
+    "credit": "Szkółka Matysiak",
+    "summary": "У Блюголда при сборе на ягодах иногда остаются плодоножки.",
+    "license": "unverified"
   },
   {
     "name": "Дениз Блю",
@@ -105,13 +118,18 @@
     "method": "cutting",
     "slug": "denise-blue",
     "season": "Среднепозднее",
-    "berry": "Крупные, плотные",
-    "harvest": "После Блюкропа, до Элизабет",
     "priceByn": null,
-    "description": "Крупные ягоды с плотной мякотью. По сроку созревания Дениз Блю занимает промежуточное место между Блюкропом и Элизабет.",
     "source": "https://superborowka.pl/pobierz/superborowka-catalogue-en.pdf#page=4",
     "photoPage": "https://wildobstschnecke.de/de/Vaccinium-corymbosum--Denise-Blue----Kulturheidelbeere.html",
-    "credit": "Wildobstschnecke"
+    "credit": "Wildobstschnecke",
+    "summary": "У Дениз Блю крупные плотные ягоды. После сбора у плодоножки остаётся маленький след.",
+    "license": "unverified",
+    "observation": "В Ганцевичах в разные годы средняя масса ягоды составляла от 1,2 до 3,0 г.",
+    "additionalSources": [
+      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499",
+      "https://www.blueberry.by/blueberry/%D0%B3%D0%BE%D0%BB%D1%83%D0%B1%D0%B8%D0%BA%D0%B0-denise-blue-%28%D0%B4%D0%B5%D0%BD%D0%B8%D1%81-%D0%B1%D0%BB%D1%8E%29"
+    ],
+    "plant": "Куст компактный."
   },
   {
     "name": "Нортланд",
@@ -119,17 +137,17 @@
     "method": "vitro",
     "slug": "northland",
     "season": "Среднераннее",
-    "berry": "Некрупные, тёмно-синие",
     "plant": "Невысокий, раскидистый, с гибкими ветвями",
-    "taste": "Напоминает лесную чернику",
     "priceByn": null,
-    "additionalSources": [
-      "https://rosliny.cieplucha.com.pl/borowka-polwysoka-i-niska/158-202-borowka-polwysoka-northblue.html"
-    ],
-    "description": "Невысокий куст с гибкими ветвями, которые хорошо выдерживают снег. Некрупные тёмно-синие ягоды по вкусу напоминают лесную чернику.",
     "source": "https://hammarlundnursery.com/products/blueberry-northland-blueberry",
     "photoPage": "https://hammarlundnursery.com/products/blueberry-northland-blueberry",
-    "credit": "Hammarlund Nursery"
+    "credit": "Bailey Nurseries, Hammarlund Nursery",
+    "summary": "Небольшие тёмно-синие ягоды Нортланда по вкусу напоминают лесную голубику.",
+    "license": "unverified",
+    "observation": "В Ганцевичах в разные годы средняя масса ягоды составляла от 0,9 до 1,7 г.",
+    "additionalSources": [
+      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499"
+    ]
   },
   {
     "name": "Блюджей",
@@ -139,12 +157,12 @@
     "season": "Среднераннее",
     "berry": "Плотные, светло-синие, в рыхлых кистях",
     "plant": "Прямостоячий, с открытой кроной",
-    "harvest": "Спелые ягоды долго держатся на кусте",
     "priceByn": null,
-    "description": "Светло-синие плотные ягоды на длинных плодоножках собраны в рыхлые кисти. Первые спелые ягоды могут оставаться на кусте, пока дозревают остальные.",
     "source": "https://extension.psu.edu/blueberry-variety-selection-in-the-home-fruit-planting",
     "photoPage": "https://www.matysiak.com.pl/k102,rosliny-owocowe-borowka-amerykanska-bluejay.html",
-    "credit": "Szkółka Matysiak"
+    "credit": "Szkółka Matysiak",
+    "summary": "Первые спелые ягоды Блюджея долго держатся на кусте. Со сбором можно подождать, пока поспеют остальные.",
+    "license": "unverified"
   },
   {
     "name": "Норт Блю",
@@ -152,13 +170,17 @@
     "method": "vitro",
     "slug": "northblue",
     "season": "Среднее",
-    "berry": "С насыщенным вкусом",
-    "plant": "Полувысокорослый, зимостойкий",
+    "plant": "Невысокий. Сорт получили от скрещивания высокорослой и низкорослой голубики.",
     "priceByn": null,
-    "description": "Полувысокорослая голубика, полученная от скрещивания высокорослой и низкорослой. Селекционеры отбирали растения по зимостойкости. Ягоды с насыщенным вкусом.",
     "source": "https://extension.psu.edu/blueberry-variety-selection-in-the-home-fruit-planting",
     "photoPage": "https://rosliny.cieplucha.com.pl/borowka-polwysoka-i-niska/158-202-borowka-polwysoka-northblue.html",
-    "credit": "Ciepłucha"
+    "credit": "Ciepłucha",
+    "summary": "У Норт Блю крупные ягоды с насыщенным вкусом.",
+    "license": "unverified",
+    "observation": "В Ганцевичах в разные годы средняя масса ягоды составляла от 1,6 до 2,5 г.",
+    "additionalSources": [
+      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499"
+    ]
   },
   {
     "name": "Элизабет",
@@ -166,14 +188,17 @@
     "method": "vitro",
     "slug": "elizabeth",
     "season": "Позднее",
-    "berry": "Крупные",
     "plant": "Широкий, раскидистый",
-    "taste": "Ароматные, с лёгкой кислинкой",
     "priceByn": null,
-    "description": "Поздний сорт с широко раскинутыми ветвями. Крупные ароматные ягоды с лёгкой кислинкой особенно хороши свежими. При посадке стоит оставить место для широкой кроны.",
     "source": "https://extension.rutgers.edu/fs419",
     "photoPage": "https://rosliny.cieplucha.com.pl/borowka-amerykanska/167-borowka-amerykanska-elizabeth.html",
-    "credit": "Ciepłucha"
+    "credit": "Ciepłucha",
+    "summary": "У Элизабет крупные ароматные ягоды с лёгкой кислинкой.",
+    "license": "unverified",
+    "observation": "В Ганцевичах в разные годы средняя масса ягоды составляла от 1,4 до 2,5 г.",
+    "additionalSources": [
+      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499"
+    ]
   },
   {
     "name": "Нельсон",
@@ -181,14 +206,18 @@
     "method": "vitro",
     "slug": "nelson",
     "season": "Позднее",
-    "berry": "Крупные, плотные",
-    "plant": "Прямостоячий, зимостойкий",
-    "taste": "Выраженный вкус",
+    "berry": "Крупные.",
+    "plant": "Побеги растут прямо.",
     "priceByn": null,
-    "description": "Поздний зимостойкий сорт. Куст растёт вверх, ягоды плотные, с выраженным вкусом. Подходит для сбора в конце сезона.",
     "source": "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777",
     "photoPage": "https://www.polskaborowka.eu/en/pb-varieties-en/",
-    "credit": "Polska Borówka"
+    "credit": "Polska Borówka",
+    "summary": "У Нельсона плотные ягоды с выраженным вкусом. Их собирают в конце сезона.",
+    "license": "unverified",
+    "observation": "В Ганцевичах в разные годы средняя масса ягоды составляла от 1,5 до 2,4 г.",
+    "additionalSources": [
+      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499"
+    ]
   },
   {
     "name": "Джерси",
@@ -196,14 +225,18 @@
     "method": "vitro",
     "slug": "jersey",
     "season": "Позднее",
-    "berry": "Среднего размера, в открытых кистях",
+    "berry": "Среднего размера.",
     "plant": "Сильнорослый, прямостоячий",
-    "taste": "Очень сладкие",
     "priceByn": null,
-    "description": "Сильнорослый куст с прямыми ветвями. Кисти открытые, ягоды среднего размера, очень сладкие. При слабом опылении часть ягод может остаться мелкой.",
     "source": "https://extension.psu.edu/blueberry-variety-selection-in-the-home-fruit-planting",
     "photoPage": "https://shop.baileynurseries.com/Product/Detail/1465",
-    "credit": "Bailey Nurseries"
+    "credit": "Bailey Nurseries",
+    "summary": "У Джерси очень сладкие ягоды в рыхлых кистях. При слабом опылении часть ягод остаётся мелкой.",
+    "license": "unverified",
+    "observation": "В Ганцевичах в разные годы средняя масса ягоды составляла от 0,6 до 1,6 г.",
+    "additionalSources": [
+      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499"
+    ]
   },
   {
     "name": "Цукер Траубе",
@@ -211,14 +244,14 @@
     "method": "cutting",
     "slug": "zuckertraube",
     "season": "Среднее",
-    "berry": "Крупные, сочные, с голубоватым налётом",
+    "berry": "Крупные, с голубоватым налётом. Подходят для заморозки.",
     "plant": "Густоветвистый, слегка раскидистый",
-    "taste": "Сладкие, с виноградной ноткой",
     "priceByn": null,
-    "description": "Густоветвистый куст со слегка раскидистой кроной. У сладких сочных ягод лёгкий виноградный оттенок вкуса. Осенью листья окрашиваются в красные и бордовые тона.",
     "source": "https://www.zahradnictvi-spomysl.cz/kanadska-boruvka-zuckertraube/",
     "photoPage": "https://www.zahradnictvi-spomysl.cz/kanadska-boruvka-zuckertraube/",
-    "credit": "Zahradnictví Spomyšl"
+    "credit": "Zahradnictví Spomyšl",
+    "summary": "У Цукер Траубе сладкие сочные ягоды с лёгким привкусом винограда.",
+    "license": "unverified"
   },
   {
     "name": "Легаси",
@@ -228,15 +261,15 @@
     "season": "Среднепозднее",
     "berry": "Среднего и крупного размера",
     "plant": "Часть листьев может оставаться на зиму",
-    "harvest": "Постепенное созревание, длительный сбор",
     "priceByn": null,
     "additionalSources": [
       "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777",
       "https://www.polskaborowka.eu/en/pb-varieties-en/"
     ],
-    "description": "Урожай созревает постепенно, собирать ягоды можно долго. Сорт ценят за вкус. Листья иногда остаются на зиму, а побеги чувствительнее к морозам, чем у многих северных сортов.",
     "source": "https://extension.psu.edu/blueberry-variety-selection-in-the-home-fruit-planting",
     "photoPage": "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777",
-    "credit": "Haley Sater, University of Maryland"
+    "credit": "Haley Sater, University of Maryland",
+    "summary": "У Легаси ягоды поспевают постепенно. Собирать их можно долго.",
+    "license": "unverified"
   }
 ]

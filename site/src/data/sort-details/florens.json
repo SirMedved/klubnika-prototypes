@@ -1,15 +1,18 @@
 {
   "name_orig": "Florence",
-  "description_ru": "Флоренс созревает поздно. У сорта сильный куст и крупные плотные ягоды, от красных до тёмно-красных.",
   "facts_sources": [
     "https://netetrade.com/app/media/vissers-aardbeiplanten/files/V65V03_GB.pdf#page=48"
   ],
   "photos": [
     {
-      "credit": "Vissers Aardbeiplanten",
-      "source_page": "https://netetrade.com/app/media/vissers-aardbeiplanten/files/V65V03_GB.pdf#page=48",
+      "file": "fruit.jpg",
+      "credit": "Сажай Урожай",
+      "source_page": "https://pitomnick.ru/product/klubnika-florens-frigo/",
       "what": "спелые ягоды",
-      "file": "reviewed-1.jpg"
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "Флоренс даёт крупные плотные ягоды в конце сезона.",
+  "berry": "Цвет меняется от красного до тёмно-красного.",
+  "plant": "Куст мощный, подходит для выращивания на одном месте несколько лет."
 }

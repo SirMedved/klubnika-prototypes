@@ -1,15 +1,19 @@
 {
   "name_orig": "Capri",
-  "description_ru": "Капри рано начинает цвести и продолжает цветение долго. Куст средней или большой силы роста, со стоячими цветоносами.",
   "facts_sources": [
-    "https://www.salvivivai.it/wp-content/uploads/2019/05/SALVIVIVAI_FRAGOLA_capri_ita.pdf"
+    "https://www.salvivivai.it/wp-content/uploads/2019/05/SALVIVIVAI_FRAGOLA_capri_ita.pdf",
+    "https://superklubnika.by/klubnika-nsd-rem/klubnika-%C2%ABcapri%C2%BB"
   ],
   "photos": [
     {
       "credit": "Salvi Vivai",
       "source_page": "https://www.salvivivai.it/wp-content/uploads/2019/05/SALVIVIVAI_FRAGOLA_capri_ita.pdf",
       "what": "спелые и недозрелые ягоды на кусте",
-      "file": "reviewed-1.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Капри сочная красная мякоть. Полностью спелые ягоды темнеют.",
+  "berry": "Ровные, конические, с тонкой прочной кожицей.",
+  "plant": "Цветёт рано и долго."
 }

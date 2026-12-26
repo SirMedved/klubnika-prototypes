@@ -1,0 +1,21 @@
+{
+  "name_orig": "Sonsation",
+  "breeder": "Flevo Berry",
+  "origin_country": "Нидерланды",
+  "facts_sources": [
+    "https://flevoberry.nl/variety/sonsation/",
+    "https://klubnikaray.ru/klubnika_sensaciya/"
+  ],
+  "summary": "У Сенсации крупные сочные ягоды с сильным земляничным ароматом.",
+  "berry": "Ярко-красные, блестящие, похожи на короткий округлый конус. На первых ягодах бывают бороздки.",
+  "plant": "Компактный, листья приподняты. Кисти хорошо видны, ягоды легко собирать.",
+  "photos": [
+    {
+      "file": "fruit.jpg",
+      "credit": "Клубничный Рай",
+      "source_page": "https://klubnikaray.ru/klubnika_sensaciya/",
+      "what": "спелые ягоды",
+      "license": "unverified"
+    }
+  ]
+}

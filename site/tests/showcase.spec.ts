@@ -20,7 +20,7 @@ test('family picks, seasonal availability and retired varieties', async ({page})
     expect(await stopped.evaluateAll(rows => rows.map(row => row.querySelector('a')?.pathname.split('/').at(-2)).sort())).toEqual([...retired].sort());
     await expect(stopped.locator('[data-add]')).toHaveCount(0);
   }
-  await expect(page.locator('tr[data-avail=yes]')).toHaveCount(56);
+  await expect(page.locator('tr[data-avail=yes]')).toHaveCount(55);
   await expect(page.locator('tr[data-item]', {hasText:'на испытании'})).toHaveCount(4);
 });
 
@@ -29,10 +29,10 @@ for (const path of ['catalog/', 'catalog/golubika/']) {
     await page.goto(path);
     const rows = await page.locator('tr[data-item]').evaluateAll(items => items.map(row => {
       const link = row.querySelector('a.product')!.cloneNode(true) as HTMLAnchorElement;
-      link.querySelectorAll('.initial,small').forEach(el => el.remove());
+      link.querySelectorAll('small').forEach(el => el.remove());
       return [link.textContent?.trim(), link.getAttribute('href')];
     }));
-    expect(rows.length).toBe(path === 'catalog/' ? 100 : 15);
+    expect(rows.length).toBe(path === 'catalog/' ? 99 : 15);
     await fits(page);
     await page.getByRole('button',{name:'Фото'}).click();
     const cards = await page.locator('article[data-item]').evaluateAll(items => items.map(card => ({

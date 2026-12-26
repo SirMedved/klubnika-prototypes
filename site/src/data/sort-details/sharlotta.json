@@ -1,6 +1,5 @@
 {
   "name_orig": "Charlotte",
-  "description_ru": "Шарлотта плодоносит волнами. Ягоды ярко-красные, плотные и сладкие, с ароматом лесной земляники.",
   "facts_sources": [
     "https://www.angier-international.com/en/charlotte/"
   ],
@@ -9,7 +8,10 @@
       "credit": "Angier International / CIREF",
       "source_page": "https://www.angier-international.com/en/charlotte/",
       "what": "спелые ягоды на кусте",
-      "file": "reviewed-1.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Шарлотты сладкие ягоды с запахом лесной земляники. Кислинка едва заметна.",
+  "berry": "Ярко-красные, с плотной кожицей и мякотью."
 }

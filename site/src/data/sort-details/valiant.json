@@ -1,15 +1,19 @@
 {
   "name_orig": "UCD Valiant",
-  "description_ru": "Валиант плодоносит волнами. Ягоды крупные, с плотной мякотью.",
   "facts_sources": [
-    "https://patents.google.com/patent/USPP32984P3/en"
+    "https://patents.google.com/patent/USPP32984P3/en",
+    "https://klubnikaray.ru/klubnika_valiant/"
   ],
   "photos": [
     {
-      "credit": "University of California / USPP32984",
-      "source_page": "https://patents.google.com/patent/USPP32984P3/en",
-      "what": "ягоды и их разрез, снимок из патента",
-      "file": "reviewed-1.jpg"
+      "file": "fruit.jpg",
+      "credit": "Клубничный Рай",
+      "source_page": "https://klubnikaray.ru/klubnika_valiant/",
+      "what": "спелые ягоды",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Валианта крупные плотные ягоды, сладкие почти без кислинки.",
+  "berry": "Ароматные, хорошо хранятся после сбора.",
+  "plant": "Куст крупный."
 }

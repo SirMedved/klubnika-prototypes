@@ -1,6 +1,5 @@
 {
   "name_orig": "Federica",
-  "description_ru": "У Федерики крупные ягоды насыщенного красного цвета. Куст сильный, урожай созревает поздно.",
   "facts_sources": [
     "https://www.pob-obstbauberatung.de/pdf/strawberry_subs/federica_-_pdf_.pdf"
   ],
@@ -9,7 +8,11 @@
       "credit": "POB Jäger",
       "source_page": "https://www.pob-obstbauberatung.de/pdf/strawberry_subs/federica_-_pdf_.pdf",
       "what": "спелые ягоды на кусте",
-      "file": "reviewed-1.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "Федерика даёт очень крупные ягоды ближе к концу сезона.",
+  "berry": "Красные, иногда с тёмным оттенком.",
+  "plant": "Куст сильнорослый."
 }

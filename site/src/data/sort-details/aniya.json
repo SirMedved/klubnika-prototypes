@@ -1,6 +1,5 @@
 {
   "name_orig": "Ania (CIVRH612)",
-  "description_ru": "Ания плодоносит продолжительное время. Ягоды среднего размера, в форме сердечка, ровные по размеру в течение сбора.",
   "facts_sources": [
     "https://www.salvivivai.it/wp-content/uploads/2024/06/C025_FRAGOLA_ANIA_ita.pdf"
   ],
@@ -8,14 +7,18 @@
     {
       "credit": "Salvi Vivai",
       "source_page": "https://www.salvivivai.it/wp-content/uploads/2024/06/C025_FRAGOLA_ANIA_ita.pdf",
-      "what": "ягоды на кусте",
-      "file": "reviewed-1.jpg"
+      "what": "ягоды крупным планом",
+      "file": "reviewed-2.jpg",
+      "license": "unverified"
     },
     {
       "credit": "Salvi Vivai",
       "source_page": "https://www.salvivivai.it/wp-content/uploads/2024/06/C025_FRAGOLA_ANIA_ita.pdf",
-      "what": "ягоды крупным планом",
-      "file": "reviewed-2.jpg"
+      "what": "ягоды на кусте",
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Ании сладкие сочные ягоды в форме сердца. Их можно собирать долго.",
+  "berry": "Среднего размера, с блестящей красной кожицей. Хорошо хранятся после сбора."
 }

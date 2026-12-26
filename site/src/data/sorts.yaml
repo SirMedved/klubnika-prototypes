@@ -164,14 +164,6 @@
   price_byn: 2.5
   price_rub: 125
   status: available
-- name: Флер
-  slug: fler
-  category: early
-  term: ранняя
-  type: КСД
-  price_byn: 2.5
-  price_rub: 125
-  status: available
 - name: Азия
   slug: asia
   category: early

@@ -1,6 +1,5 @@
 {
   "name_orig": "Manon des Fraises",
-  "description_ru": "У Манон де Фрез блестящие красные ягоды вытянутой конической формы. Куст сильный, сорт созревает рано по данным французского производителя.",
   "facts_sources": [
     "https://www.angier-international.com/en/manon-des-fraises/"
   ],
@@ -9,13 +8,11 @@
       "credit": "Angier International",
       "source_page": "https://www.angier-international.com/en/manon-des-fraises/",
       "what": "спелые ягоды крупным планом",
-      "file": "reviewed-1.jpg"
-    },
-    {
-      "credit": "Angier International",
-      "source_page": "https://www.angier-international.com/en/manon-des-fraises/",
-      "what": "ряд кустов со спелыми ягодами",
-      "file": "reviewed-2.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Манон де Фрез вытянутые ягоды, которые долго хранятся после сбора.",
+  "berry": "Конические, с ярко-красной блестящей кожицей.",
+  "plant": "Куст сильнорослый."
 }

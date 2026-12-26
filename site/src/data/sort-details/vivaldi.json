@@ -1,6 +1,5 @@
 {
   "name_orig": "Vivaldi",
-  "description_ru": "У Вивальди блестящие светло-красные ягоды с плотной мякотью. Они хорошо хранятся после сбора.",
   "facts_sources": [
     "https://www.fresh-forward.nl/en/download/27/vivaldi-du"
   ],
@@ -9,7 +8,11 @@
       "credit": "Fresh Forward",
       "source_page": "https://www.fresh-forward.nl/en/download/27/vivaldi-du",
       "what": "спелые ягоды, фрагмент техлиста",
-      "file": "reviewed-1.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Вивальди плотные светло-красные ягоды, которые хорошо хранятся после сбора.",
+  "berry": "Сочные, в форме короткого конуса. На блестящей кожице почти не остаётся вмятин при сборе.",
+  "plant": "Высокий, с густой листвой."
 }

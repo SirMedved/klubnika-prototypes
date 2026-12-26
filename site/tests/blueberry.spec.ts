@@ -41,7 +41,9 @@ test('photo, tile body and table lead to blueberry details with photo credit onl
     await page.locator(`[data-pane="${view}"] ${selector}`).first().click();
     await expect(page).toHaveURL(/golubika\/duke\/$/);
     await expect(page.locator('h1')).toHaveText('Дюк');
+    await page.getByText('Подробнее о сорте').press('Enter');
     await expect(page.locator('.traits')).toContainText('Черенкование');
+    await expect(page.locator('.traits')).toContainText('от 1,4 до 2,2 г');
     await expect(page.locator('.traits')).toContainText('Раннее');
     await expect(page.locator('.price').first()).toHaveText('По запросу');
     await expect(page.locator('.credit a')).toContainText('Haley Sater');
@@ -55,14 +57,11 @@ test('photo, tile body and table lead to blueberry details with photo credit onl
 test('на карточках обеих культур видны характеристики и открывается исходное фото', async ({page}) => {
   for (const [path, name] of [['golubika/duke', 'Дюк'], ['ultrarannie/alba', 'Альба']] as const) {
     await page.goto('catalog/' + path + '/');
+    await expect(page.locator('.traits')).toBeHidden();
+    await page.getByText('Подробнее о сорте').click();
     await expect(page.locator('.traits')).toBeVisible();
-    await page.getByText('Полное описание').click();
-    await expect(page.locator('details p')).toBeVisible();
     await page.getByRole('link', {name:'Увеличить фото: ' + name}).click();
     await expect(page.locator('body > img')).toBeVisible();
     expect(await page.locator('body > img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(400);
   }
-  await page.goto('catalog/ultrarannie/fler-ultra/');
-  await expect(page.locator('.traits')).toContainText('Созревание');
-  await expect(page.getByText('Полное описание')).toHaveCount(0);
 });

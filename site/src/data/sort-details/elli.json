@@ -1,6 +1,5 @@
 {
   "name_orig": "Elly",
-  "description_ru": "Элли созревает рано. Ягоды красные, с выступающей чашечкой и плотной мякотью. У куста светло-зелёные листья.",
   "facts_sources": [
     "https://netetrade.com/app/media/vissers-aardbeiplanten/files/V65V03_GB.pdf#page=24"
   ],
@@ -9,7 +8,11 @@
       "credit": "Vissers Aardbeiplanten",
       "source_page": "https://netetrade.com/app/media/vissers-aardbeiplanten/files/V65V03_GB.pdf#page=24",
       "what": "куст с ягодами",
-      "file": "reviewed-1.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Элли рано поспевают плотные красные ягоды.",
+  "berry": "Зелёные листочки у плодоножки заметно приподняты.",
+  "plant": "Листья светло-зелёные."
 }

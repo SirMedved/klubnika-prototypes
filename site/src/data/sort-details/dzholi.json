@@ -1,15 +1,19 @@
 {
   "name_orig": "Joly",
-  "description_ru": "У Джоли крепкий прямостоячий куст и развитые корни. Листья не образуют плотной кроны.",
   "facts_sources": [
-    "https://www.salvivivai.it/wp-content/uploads/2019/05/SALVIVIVAI_FRAGOLA_joly_ita.pdf"
+    "https://www.salvivivai.it/wp-content/uploads/2019/05/SALVIVIVAI_FRAGOLA_joly_ita.pdf",
+    "https://superklubnika.by/klubnika-%C2%ABjoly%C2%BB"
   ],
   "photos": [
     {
       "credit": "Salvi Vivai",
       "source_page": "https://www.salvivivai.it/wp-content/uploads/2019/05/SALVIVIVAI_FRAGOLA_joly_ita.pdf",
       "what": "спелые ягоды крупным планом",
-      "file": "reviewed-1.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Джоли сладкие ягоды с лёгкой кислинкой. Красная мякоть плотная и сочная.",
+  "berry": "На блестящей кожице видны мелкие жёлтые семена.",
+  "plant": "Куст растёт прямо, листва негустая."
 }

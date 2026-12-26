@@ -1,6 +1,5 @@
 {
   "name_orig": "Lola (Hans Lola)",
-  "description_ru": "У Ханселолы ярко-красные, блестящие ягоды с плотной мякотью. Во вкусе сладость сочетается с кислинкой. Куст компактный.",
   "facts_sources": [
     "https://www.hansabred.org/cultivars/lola.html"
   ],
@@ -9,13 +8,18 @@
       "credit": "Hansabred",
       "source_page": "https://www.hansabred.org/cultivars/lola.html",
       "what": "спелые ягоды в лотке",
-      "file": "reviewed-1.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     },
     {
       "credit": "Hansabred",
       "source_page": "https://www.hansabred.org/cultivars/lola.html",
       "what": "ягоды на грядке",
-      "file": "reviewed-2.jpg"
+      "file": "reviewed-2.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Ханселолы сладкие с кислинкой ягоды с плотной мякотью.",
+  "berry": "Ярко-красные, с прочной блестящей кожицей.",
+  "plant": "Компактный, ягоды удобно собирать."
 }

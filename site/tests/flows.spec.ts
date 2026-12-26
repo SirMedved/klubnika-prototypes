@@ -33,7 +33,7 @@ test('каталог: поиск, фильтр наличия, переключ�
   await page.goto('catalog/');
   const rows = page.locator('[data-pane="table"] tr[data-item]:visible');
   const all = await rows.count();
-  expect(all).toBe(100);
+  expect(all).toBe(99);
   await page.getByRole('button', { name: 'Только в наличии' }).click();
   const avail = await rows.count();
   expect(avail).toBeLessThan(all);

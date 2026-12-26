@@ -1,6 +1,5 @@
 {
   "name_orig": "Favori",
-  "description_ru": "Фавори плодоносит волнами. Куст растёт энергично и образует мало усов.",
   "facts_sources": [
     "https://www.angier-international.com/en/favori/"
   ],
@@ -9,7 +8,11 @@
       "credit": "Angier International",
       "source_page": "https://www.angier-international.com/en/favori/",
       "what": "спелые ягоды на кусте",
-      "file": "reviewed-1.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Февори сладкие ягоды с кислинкой. Размер почти не меняется в течение сезона.",
+  "berry": "Хорошо хранятся после сбора.",
+  "plant": "Куст быстро растёт, но даёт мало усов."
 }

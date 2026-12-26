@@ -1,6 +1,5 @@
 {
   "name_orig": "Antea",
-  "description_ru": "У Антеи ровные, удлинённые ягоды в форме конуса. Кожица ярко-красная, блестящая, а мякоть плотная и сладкая.",
   "facts_sources": [
     "https://pomologie.com/fraise/fraise1/antea/antea.html",
     "https://agro-landing.com.ua/ua/p1896453771-sazhentsy-klubniki-rassada.html"
@@ -13,5 +12,7 @@
       "what": "ягоды",
       "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Антеи вытянутые ягоды с плотной и очень сладкой мякотью.",
+  "berry": "По форме напоминают ровные конусы. Кожица ярко-красная, блестящая."
 }

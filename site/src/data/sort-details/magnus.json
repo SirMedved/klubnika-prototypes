@@ -1,6 +1,5 @@
 {
   "name_orig": "Magnus",
-  "description_ru": "Магнус созревает поздно. У сорта сильный куст, а ягоды ярко-красные, блестящие и плотные.",
   "facts_sources": [
     "https://www.angier-international.com/en/magnus/"
   ],
@@ -9,7 +8,11 @@
       "credit": "Angier International",
       "source_page": "https://www.angier-international.com/en/magnus/",
       "what": "спелые ягоды в миске",
-      "file": "reviewed-1.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "Магнус даёт плотные ярко-красные ягоды в конце сезона.",
+  "berry": "Кожица сильно блестит.",
+  "plant": "Куст мощный."
 }

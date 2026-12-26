@@ -1,6 +1,5 @@
 {
   "name_orig": "Flaminia",
-  "description_ru": "У Фламинии вытянутые конические ягоды. Плодоносящие кисти хорошо видны, поэтому ягоды удобно собирать.",
   "facts_sources": [
     "https://www.salvivivai.it/wp-content/uploads/2019/05/SALVIVIVAI_FRAGOLA_flavia-flaminia_eng.pdf"
   ],
@@ -9,7 +8,11 @@
       "credit": "Salvi Vivai",
       "source_page": "https://www.salvivivai.it/wp-content/uploads/2019/05/SALVIVIVAI_FRAGOLA_flavia-flaminia_eng.pdf",
       "what": "три спелые ягоды",
-      "file": "reviewed-1.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Фламинии сладкие плотные ягоды. Кисти хорошо видны при сборе.",
+  "berry": "Вытянутые, конические, почти не меняют размер к концу сбора.",
+  "plant": "Куст растёт прямо."
 }

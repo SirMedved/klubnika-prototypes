@@ -1,6 +1,5 @@
 {
   "name_orig": "Scala",
-  "description_ru": "У Скалы светло-красные блестящие ягоды. Сорт созревает во второй половине сезона, ягоды хорошо хранятся.",
   "facts_sources": [
     "https://en.cizetavivai.com/copia-di-malga"
   ],
@@ -9,13 +8,10 @@
       "credit": "CiZeta Vivai",
       "source_page": "https://en.cizetavivai.com/copia-di-malga",
       "what": "спелые ягоды в лотках",
-      "file": "reviewed-1.jpg"
-    },
-    {
-      "credit": "CiZeta Vivai",
-      "source_page": "https://en.cizetavivai.com/copia-di-malga",
-      "what": "цветок и формирующиеся ягоды",
-      "file": "reviewed-2.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Скалы светло-красные ягоды, которые долго хранятся после сбора.",
+  "berry": "Блестящие, со средней плотностью мякоти."
 }

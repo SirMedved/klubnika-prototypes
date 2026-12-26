@@ -1,0 +1,21 @@
+{
+  "name_orig": "Flair",
+  "breeder": "Flevo Berry",
+  "origin_country": "Нидерланды",
+  "facts_sources": [
+    "https://flevoberry.nl/variety/flair/",
+    "https://klubnikaray.ru/klubnika_fler/"
+  ],
+  "summary": "Флёр созревает одной из первых. Ягоды сладкие, с лёгкой кислинкой.",
+  "berry": "Вытянутые, конические, насыщенно-красные.",
+  "plant": "Длинные цветоносы поднимаются над листьями. Ягоды удобно собирать.",
+  "photos": [
+    {
+      "file": "fruit.jpg",
+      "credit": "Клубничный Рай",
+      "source_page": "https://klubnikaray.ru/klubnika_fler/",
+      "what": "спелые ягоды",
+      "license": "unverified"
+    }
+  ]
+}

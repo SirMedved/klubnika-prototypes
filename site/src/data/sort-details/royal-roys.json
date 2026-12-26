@@ -1,15 +1,19 @@
 {
   "name_orig": "UCD Royal Royce",
-  "description_ru": "Роял Ройс плодоносит волнами и даёт высокий урожай. По данным селекционера, куст образует сравнительно мало усов.",
   "facts_sources": [
-    "https://patents.google.com/patent/USPP32952P3/en"
+    "https://patents.google.com/patent/USPP32952P3/en",
+    "https://klubnikaray.ru/klubnika_royal-rojs/"
   ],
   "photos": [
     {
-      "credit": "University of California / USPP32952",
-      "source_page": "https://patents.google.com/patent/USPP32952P3/en",
-      "what": "ягоды и их разрез, снимок из патента",
-      "file": "reviewed-1.jpg"
+      "file": "fruit.jpg",
+      "credit": "Клубничный Рай",
+      "source_page": "https://klubnikaray.ru/klubnika_royal-rojs/",
+      "what": "спелые ягоды",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Роял Ройса сладкие сочные ягоды с плотной мякотью. После сбора они долго хранятся.",
+  "berry": "Крупные, насыщенного красного цвета.",
+  "plant": "Куст даёт сравнительно мало усов."
 }

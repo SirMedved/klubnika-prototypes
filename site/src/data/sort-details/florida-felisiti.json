@@ -1,15 +1,19 @@
 {
   "name_orig": "Florida Felicity (FL 17.15-86)",
-  "description_ru": "У Флориды Фелисити ровные конические ягоды. В испытаниях во Флориде у ягод был насыщенный вкус, в котором сладость сочеталась с кислотой.",
   "facts_sources": [
-    "https://patents.google.com/patent/USPP34008P2/en"
+    "https://patents.google.com/patent/USPP34008P2/en",
+    "https://www.emcocal.com/felicity-strawberry/"
   ],
   "photos": [
     {
-      "credit": "Florida Foundation Seed Producers",
-      "source_page": "https://ffsp.net/varieties/strawberry/florida-felicity-fl-17-15-86/",
-      "what": "ряд кустов со спелыми ягодами",
-      "file": "reviewed-1.jpg"
+      "file": "fruit.jpg",
+      "credit": "CalPac Berry Plants",
+      "source_page": "https://www.calpac-plants.com/products/felicity%C2%AE",
+      "what": "спелые ягоды",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Флориды Фелисити ровные конические ягоды. Во вкусе заметны и сладость, и кислинка.",
+  "berry": "Кожица блестящая, мякоть красная. Ягоды хорошо переносят дорогу.",
+  "plant": "Компактный, ягоды легко собирать."
 }

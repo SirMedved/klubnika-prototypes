@@ -1,6 +1,5 @@
 {
   "name_orig": "Dahli",
-  "description_ru": "Дали созревает очень рано. У сорта компактный куст и ярко-красные ягоды.",
   "facts_sources": [
     "https://www.angier-international.com/en/dahli/"
   ],
@@ -9,7 +8,11 @@
       "credit": "Angier International",
       "source_page": "https://www.angier-international.com/en/dahli/",
       "what": "три спелые ягоды",
-      "file": "reviewed-1.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "Дали даёт ярко-красные ягоды в самом начале сезона.",
+  "berry": "По данным питомника Angier, ягода в среднем весит больше 20 г.",
+  "plant": "Листья собраны компактно."
 }

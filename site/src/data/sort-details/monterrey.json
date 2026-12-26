@@ -1,21 +1,25 @@
 {
   "name_orig": "Monterey",
-  "description_ru": "Монтерей плодоносит волнами и даёт крупные ягоды.",
   "facts_sources": [
-    "https://patents.google.com/patent/USPP19767P2/en"
+    "https://patents.google.com/patent/USPP19767P2/en",
+    "https://belklubnika.by/sort-remontantoj-klubniki-monterej/"
   ],
   "photos": [
+    {
+      "file": "fruit.jpg",
+      "credit": "Питомник Голубевых",
+      "source_page": "https://sarsad.ru/index.php?product_id=980&route=product%2Fproduct",
+      "what": "спелые ягоды",
+      "license": "unverified"
+    },
     {
       "credit": "Vissers Aardbeiplanten",
       "source_page": "https://netetrade.com/app/media/vissers-aardbeiplanten/files/V65V03_GB.pdf#page=66",
       "what": "спелые ягоды в лотке",
-      "file": "reviewed-1.jpg"
-    },
-    {
-      "credit": "University of California / USPP19767",
-      "source_page": "https://patents.google.com/patent/USPP19767P2/en",
-      "what": "спелые ягоды, снимок из патента",
-      "file": "reviewed-2.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У крупных ягод Монтеррея сладкое послевкусие. Куст плодоносит несколько раз за сезон.",
+  "plant": "Для посадки нужна рыхлая плодородная почва. Куст образует мало усов."
 }

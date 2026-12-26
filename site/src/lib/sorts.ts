@@ -1,5 +1,6 @@
 // Каталог сортов: чтение и проверка src/data/sorts.yaml на сборке.
 // Данные проверяются здесь, на границе; дальше по коду типы считаются надёжными.
+import { FLAIR } from './flair';
 import YAML from 'yaml';
 import raw from '../data/sorts.yaml?raw';
 import type { ImageMetadata } from 'astro';
@@ -40,6 +41,7 @@ export interface Sort {
   name: string;
   slug: string;
   category: CategoryId;
+  routeSlug: string;
   /** срок созревания словами, как у родителей: «средне-ранняя» */
   term: string;
   type: 'КСД' | 'НСД';
@@ -64,6 +66,7 @@ function parseSort(r: Record<string, unknown>, i: number): Sort {
     name: r.name as string,
     slug: r.slug as string,
     category: r.category as CategoryId,
+    routeSlug: r.slug as string,
     term: String(r.term ?? ''),
     type: r.type as Sort['type'],
     priceByn: r.price_byn as number,
@@ -85,10 +88,21 @@ export const SORTS: readonly Sort[] = (() => {
 })();
 
 export const sortBySlug = (slug: string): Sort => {
-  const s = SORTS.find((x) => x.slug === slug);
+  const canonical = slug === FLAIR.alias ? FLAIR.slug : slug;
+  const s = SORTS.find((x) => x.slug === canonical);
   if (!s) throw new Error(`unknown sort ${slug}`);
   return s;
 };
+
+// Only the category and URL vary. Stock, photos and cart always use the canonical slug.
+export function sortsIn(category: CategoryId): Sort[] {
+  const sorts = SORTS.filter(s => s.category === category);
+  if (category === 'early') {
+    const afterMalling = sorts.findIndex(s => s.slug === 'molling-stoletie') + 1;
+    sorts.splice(afterMalling, 0, { ...sortBySlug(FLAIR.slug), category, routeSlug: FLAIR.alias });
+  }
+  return sorts;
+}
 
 export const isOrderable = (s: Sort): boolean => s.status === 'available';
 
@@ -106,27 +120,24 @@ export const typeLabel = (s: Sort): string =>
 
 export const fmtPrice = (n: number): string => n.toFixed(2).replace('.', ',');
 
-// ---------- описания и фото сортов (есть не у всех) ----------
+// ---------- описания и фото сортов ----------
 
 export interface SortPhoto {
   src: ImageMetadata;
   alt: string;
-  credit?: string;
-  sourcePage?: string;
-  license?: string;
+  credit: string;
+  sourcePage: string;
+  license: string;
 }
 
 export interface SortDetails {
   nameOrig?: string;
   breeder?: string;
   origin?: string;
-  year?: number;
-  ripening?: string;
   berry?: string;
-  taste?: string;
-  yield?: string;
   plant?: string;
-  description: string;
+  summary: string;
+  cover: SortPhoto;
   photos: SortPhoto[];
 }
 
@@ -134,34 +145,43 @@ interface DetailsJson {
   name_orig?: string;
   breeder?: string;
   origin_country?: string;
-  year?: number;
-  ripening?: string;
   berry?: string;
-  taste?: string;
-  yield?: string;
   plant?: string;
-  description_ru: string;
-  photos?: { file: string; credit?: string; source_page?: string; license?: string; what?: string }[];
+  summary: string;
+  facts_sources: string[];
+  photos: { file: string; credit: string; source_page: string; license: string; what?: string }[];
 }
 
 const detailFiles = import.meta.glob<DetailsJson>('../data/sort-details/*.json', { eager: true, import: 'default' });
 const photoFiles = import.meta.glob<ImageMetadata>('../assets/sorts/*/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' });
 
-export const detailsFor = (s: Sort): SortDetails | undefined => {
+function loadDetails(s: Sort): SortDetails {
   const d = detailFiles[`../data/sort-details/${s.slug}.json`];
-  if (!d) return undefined;
+  if (!d?.summary?.trim()) throw new Error(`${s.slug}: missing summary`);
+  if (!d.facts_sources?.length || !d.facts_sources.every(validSource)) throw new Error(`${s.slug}: missing evidence`);
   const photos: SortPhoto[] = [];
   for (const p of d.photos ?? []) {
     const src = photoFiles[`../assets/sorts/${s.slug}/${p.file}`];
     if (!src) throw new Error(`sort-details/${s.slug}.json: missing photo ${p.file}`);
+    if (!p.credit?.trim() || !validSource(p.source_page) || !p.license?.trim())
+      throw new Error(`${s.slug}: missing credit for ${p.file}`);
     photos.push({ src, alt: `Клубника ${s.name}${p.what ? `: ${p.what}` : ''}`, credit: p.credit, sourcePage: p.source_page, license: p.license });
   }
+  const cover = photos[0];
+  if (!cover) throw new Error(`${s.slug}: missing cover`);
   return {
-    nameOrig: d.name_orig, breeder: d.breeder?.replace(/\s*\([^)]*\)/g, ''), origin: d.origin_country, year: d.year,
-    ripening: d.ripening, berry: d.berry, taste: d.taste, yield: d.yield, plant: d.plant,
-    description: d.description_ru, photos,
+    nameOrig: d.name_orig, breeder: d.breeder?.replace(/\s*\([^)]*\)/g, ''), origin: d.origin_country,
+    berry: d.berry, plant: d.plant,
+    summary: d.summary, cover, photos,
   };
-};
+}
+
+export function validSource(value: string): boolean {
+  return URL.canParse(value) && /^https?:\/\//.test(value);
+}
+
+const details = new Map(SORTS.map(s => [s.slug, loadDetails(s)]));
+export const detailsFor = (s: Sort): SortDetails => details.get(s.slug)!;
 
 /** Рекомендуемые сорта главной: порядок задаёт питомник. */
 export const FEATURED_SLUGS = [

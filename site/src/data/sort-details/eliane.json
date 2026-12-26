@@ -1,6 +1,5 @@
 {
   "name_orig": "Elianny",
-  "description_ru": "У Элиане плотные ярко-красные ягоды с выступающей чашечкой. После сбора ягоды хорошо хранятся.",
   "facts_sources": [
     "https://netetrade.com/app/media/vissers-aardbeiplanten/files/V65V03_GB.pdf#page=31"
   ],
@@ -9,7 +8,10 @@
       "credit": "Vissers Aardbeiplanten",
       "source_page": "https://netetrade.com/app/media/vissers-aardbeiplanten/files/V65V03_GB.pdf#page=31",
       "what": "спелые ягоды крупным планом",
-      "file": "reviewed-1.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "Ярко-красные ягоды Элиане плотные и хорошо хранятся после сбора.",
+  "berry": "У плодоножки зелёные листочки слегка приподняты."
 }

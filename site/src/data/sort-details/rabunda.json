@@ -1,17 +1,20 @@
 {
   "name_orig": "Rabunda",
-  "description_ru": "Рабунда продолжает цвести после первого сбора, поэтому новые ягоды созревают постепенно. Спелые ягоды красные, сочные и сладкие.",
   "facts_sources": [
     "https://npgsweb.ars-grin.gov/gringlobal/accessiondetail?id=1446596",
-    "https://www.tuinland.nl/product/fragaria-rabunda-p105cm"
+    "https://www.tuinland.nl/product/fragaria-rabunda-p105cm",
+    "https://nsksad.ru/product/klubnika-rabunda/"
   ],
   "photos": [
     {
-      "file": "catalog-1.jpg",
-      "credit": "USDA ARS, GRIN (PI 551624)",
-      "source_page": "https://npgsweb.ars-grin.gov/gringlobal/accessiondetail?id=1446596",
-      "what": "ягоды",
+      "file": "fruit.webp",
+      "credit": "НСК Сад",
+      "source_page": "https://nsksad.ru/product/klubnika-rabunda/",
+      "what": "спелые ягоды",
       "license": "unverified"
     }
-  ]
+  ],
+  "summary": "Рабунда продолжает цвести после первого сбора. Новые ягоды созревают постепенно.",
+  "berry": "Красные, сочные и сладкие, с выраженным ароматом.",
+  "plant": "Чтобы кусты не росли слишком густо, оставляйте только те усы, которые нужны для размножения."
 }

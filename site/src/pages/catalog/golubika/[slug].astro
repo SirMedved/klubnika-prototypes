@@ -17,18 +17,18 @@ const more = blueberries.filter(x => x.slug !== b.slug && x.method === b.method)
 const traits = [
   ['🗓','Созревание',b.season],
   ['🫐','Ягода',b.berry],
-  ['😋','Вкус и аромат',b.taste],
+  ['🧪','Наблюдения в Беларуси',b.observation],
   ['🌿','Куст',b.plant],
   ['🧺','Сбор урожая',b.harvest],
-  ['🪴','Размножение',b.method === 'vitro' ? 'In vitro' : 'Черенкование'],
+  ['🪴','Размножение',b.method === 'vitro' ? 'In vitro, из части растения в лаборатории' : 'Черенкование'],
 ];
 const catalog = url('catalog/golubika/');
 const product = {
   '@context':'https://schema.org', '@type':'Product', name:`Голубика ${b.name}`,
-  description:b.description, image:new URL(b.photo, Astro.site).href, category:'Саженцы голубики',
+  description:b.summary, image:new URL(b.photo, Astro.site).href, category:'Саженцы голубики',
 };
 ---
-<Layout title={`Голубика ${b.name} (${b.original})`} description={b.description} active="catalog">
+<Layout title={`Голубика ${b.name} (${b.original})`} description={b.summary} active="catalog">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(product)} />
   <nav class="crumbs" aria-label="Хлебные крошки"><a href={url()}>Главная</a> / <a href={catalog}>Голубика</a> / {b.name}</nav>
   <div class="sortcard">
@@ -45,16 +45,16 @@ const product = {
         <span class="st st-type">{b.season} созревание</span>
         <span class="st st-type">{b.methodLabel}</span>
       </div>
-      <div class="buy"><div><div class="rub">Цена за саженец</div><span class="price">{b.price}</span></div></div>
-      <div class="buy"><a class="btn btn-red btn-lg" href={`tel:${CONTACTS.orders.tel}`}>Узнать цену</a></div>
-      <Description text={b.description} />
+      <Description summary={b.summary}>
+        <Fragment slot="purchase">
+          <div class="buy"><div><div class="rub">Цена за саженец</div><span class="price">{b.price}</span></div></div>
+          <div class="buy"><a class="btn btn-red btn-lg" href={`tel:${CONTACTS.orders.tel}`}>Узнать цену</a></div>
+        </Fragment>
+        {traits.map(([icon,label,value]) => value && (
+          <div class="trait"><span class="ic" aria-hidden="true">{icon}</span><div><b>{label}</b><p>{value}</p></div></div>
+        ))}
+      </Description>
     </div>
-  </div>
-  <h2 class="sec">Характеристики</h2>
-  <div class="traits">
-    {traits.map(([icon,label,value]) => value && (
-      <div class="trait"><span class="ic" aria-hidden="true">{icon}</span><div><b>{label}</b><p>{value}</p></div></div>
-    ))}
   </div>
   <div class="neighbors">
     <a class="btn btn-ghost" href={prev.href}>← {prev.name}</a>

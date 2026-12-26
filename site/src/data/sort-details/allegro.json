@@ -1,6 +1,5 @@
 {
   "name_orig": "Allegro",
-  "description_ru": "Аллегро рано даёт урожай. Ягоды ровные, ярко-красные, с выраженным вкусом.",
   "facts_sources": [
     "https://www.fresh-forward.nl/en/breed/allegro"
   ],
@@ -9,7 +8,11 @@
       "credit": "Fresh Forward",
       "source_page": "https://www.fresh-forward.nl/en/download/3/allegro-uk",
       "what": "кисть со спелыми ягодами",
-      "file": "reviewed-1.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Аллегро сладкие ароматные ягоды. Кожица выдерживает лёгкое нажатие при сборе.",
+  "berry": "Ровные ярко-красные конусы с плотной мякотью.",
+  "plant": "Листья на длинных черешках тянутся вверх."
 }

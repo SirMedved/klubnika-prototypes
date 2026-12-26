@@ -30,12 +30,12 @@ const groups = current
       <tbody data-group={g.cat.id}>
         {!current && <tr class="grp"><td colspan="4"><a href={url(`catalog/${g.cat.path}/`)} style="color:inherit">{g.cat.title}</a></td></tr>}
         {g.items.map((s) => {
-          const photo = detailsFor(s)?.photos[0];
+          const photo = detailsFor(s).cover;
           return (
           <tr data-item data-cat={s.category} data-avail={s.status === 'available' ? 'yes' : 'no'} data-name={s.name.toLowerCase()}>
             <td class="nm">
-              <a href={url(`catalog/${categoryById(s.category).path}/${s.slug}/`)} class="product">
-                {photo ? <Image src={photo.src} alt="" width={160} height={160} loading="lazy" /> : <span class="initial" aria-hidden="true">{s.name[0]}</span>}
+              <a href={url(`catalog/${categoryById(s.category).path}/${s.routeSlug}/`)} class="product">
+                <Image src={photo.src} alt="" width={160} height={160} loading="lazy" />
                 {s.name}
               </a>
               <div class="incart" data-incart-for={s.slug}></div>

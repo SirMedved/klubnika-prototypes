@@ -2,14 +2,14 @@
 import type { GetStaticPaths } from 'astro';
 import Layout from '../../../layouts/Layout.astro';
 import CatalogView from '../../../components/CatalogView.astro';
-import { CATEGORIES, SORTS, type Category } from '../../../lib/sorts';
+import { CATEGORIES, sortsIn, type Category } from '../../../lib/sorts';
 import { url } from '../../../lib/site';
 
 export const getStaticPaths = (() => CATEGORIES.map((cat) => ({ params: { category: cat.path }, props: { cat } }))) satisfies GetStaticPaths;
 
 interface Props { cat: Category }
 const { cat } = Astro.props;
-const sorts = SORTS.filter((s) => s.category === cat.id);
+const sorts = sortsIn(cat.id);
 const INTRO: Record<Category['id'], string> = {
   ultra: 'Самые первые ягоды сезона: начинают созревать уже в конце мая.',
   early: 'Ранние сорта дают основной урожай в начале июня.',

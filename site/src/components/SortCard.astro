@@ -7,14 +7,12 @@ import AddButton from './AddButton.astro';
 interface Props { sort: Sort; eager?: boolean }
 const { sort: s, eager = false } = Astro.props;
 const cat = categoryById(s.category);
-const href = url(`catalog/${cat.path}/${s.slug}/`);
-const cover = detailsFor(s)?.photos[0];
+const href = url(`catalog/${cat.path}/${s.routeSlug}/`);
+const cover = detailsFor(s).cover;
 ---
 <article class="pcard" data-item data-cat={s.category} data-avail={isOrderable(s) ? 'yes' : 'no'} data-name={s.name.toLowerCase()}>
   <a class="ph" href={href} aria-label={s.name}>
-    {cover
-      ? <Image src={cover.src} alt={cover.alt} widths={[240, 480]} sizes="(max-width:700px) 50vw, 240px" loading={eager ? 'eager' : 'lazy'} />
-      : <span class="letter">{s.name[0]}</span>}
+    <Image src={cover.src} alt={cover.alt} widths={[240, 480]} sizes="(max-width:700px) 50vw, 240px" loading={eager ? 'eager' : 'lazy'} />
   </a>
   <div class="body">
     <a class="name" href={href}>{s.name}</a>

@@ -1,6 +1,5 @@
 {
   "name_orig": "Sweetheart",
-  "description_ru": "У Свитхарта крупные ягоды ровной конической формы. Во вкусе сладость сочетается с лёгкой кислинкой.",
   "facts_sources": [
     "https://rwwalpole.co.uk/plants/sweetheart-strawberry/"
   ],
@@ -9,13 +8,17 @@
       "credit": "RW Walpole",
       "source_page": "https://rwwalpole.co.uk/plants/sweetheart-strawberry/",
       "what": "спелые ягоды",
-      "file": "reviewed-1.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     },
     {
       "credit": "RW Walpole",
       "source_page": "https://rwwalpole.co.uk/plants/sweetheart-strawberry/",
       "what": "кисть со спелыми ягодами",
-      "file": "reviewed-2.jpg"
+      "file": "reviewed-2.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Свитхарта крупные сладкие ягоды с лёгкой кислинкой.",
+  "berry": "Ровные, в форме конуса. Благодаря прочной кожице ягоды меньше мнутся при сборе."
 }

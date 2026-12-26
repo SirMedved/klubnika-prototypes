@@ -1,15 +1,18 @@
 {
   "name_orig": "Parlando",
-  "description_ru": "Парландо созревает в первой половине сезона. Куст растёт прямо, а цветоносы легко отделить от листьев при сборе.",
   "facts_sources": [
-    "https://www.fresh-forward.nl/en/breed/parlando"
+    "https://www.fresh-forward.nl/en/breed/parlando",
+    "https://klubnichnysalut.ru/rassada-klubniki-na-vesnu/parlando-parlando-.html"
   ],
   "photos": [
     {
       "credit": "Fresh Forward",
       "source_page": "https://www.fresh-forward.nl/en/download/104/parlando-en",
       "what": "кисть со спелыми ягодами, фрагмент техлиста",
-      "file": "reviewed-1.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Порландо сладкие ягоды насыщенного красного цвета. По размеру они почти одинаковые.",
+  "plant": "Куст растёт прямо. Длинные цветоносы легко отделить от листьев при сборе."
 }

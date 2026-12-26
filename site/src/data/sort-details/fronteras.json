@@ -1,15 +1,19 @@
 {
   "name_orig": "Fronteras",
-  "description_ru": "Фронтерас плодоносит один раз за сезон. У сорта крупные ягоды и сильный куст.",
   "facts_sources": [
-    "https://patents.google.com/patent/USPP26709P3/en"
+    "https://patents.google.com/patent/USPP26709P3/en",
+    "https://klubnichnysalut.ru/rassada-klubniki-na-vesnu/fronteras.html"
   ],
   "photos": [
     {
-      "credit": "University of California / USPP26709",
-      "source_page": "https://patents.google.com/patent/USPP26709P3/en",
-      "what": "форма и разрез ягод, снимок из патента",
-      "file": "reviewed-1.jpg"
+      "file": "fruit.jpg",
+      "credit": "ЛПХ «Клубничный салют»",
+      "source_page": "https://klubnichnysalut.ru/rassada-klubniki-na-vesnu/fronteras.html",
+      "what": "спелые ягоды",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Фронтераса крупные блестящие ягоды. Их можно есть свежими или пустить на заготовки.",
+  "plant": "Куст сильнорослый.",
+  "berry": "Вытянутые, с тупым кончиком. Форма мало меняется от первого сбора до последнего."
 }

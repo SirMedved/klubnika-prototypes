@@ -1,10 +1,11 @@
 ---
 import Quantity from './Quantity.astro';
-import { categoryById, isOrderable, statusLabel, typeLabel, type Sort } from '../lib/sorts';
+import { sortBySlug, categoryById, isOrderable, statusLabel, typeLabel, type Sort } from '../lib/sorts';
 import { url } from '../lib/site';
 
 interface Props { sort: Sort; small?: boolean; large?: boolean; qtyFrom?: string; label?: string }
-const { sort: s, small = false, large = false, qtyFrom = 'card-' + s.slug, label = 'В корзину' } = Astro.props;
+const { sort, small = false, large = false, qtyFrom = 'card-' + sort.slug, label = 'В корзину' } = Astro.props;
+const s = sortBySlug(sort.slug);
 const size = small ? ' btn-sm' : large ? ' btn-lg' : '';
 ---
 {isOrderable(s)

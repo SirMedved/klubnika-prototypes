@@ -1,6 +1,5 @@
 {
   "name_orig": "Aprica",
-  "description_ru": "У Априки крупные ягоды правильной конической формы. Размер ягод остаётся ровным на протяжении сбора.",
   "facts_sources": [
     "https://www.salvivivai.it/wp-content/uploads/2019/05/SALVIVIVAI_FRAGOLA_aprica_ita.pdf"
   ],
@@ -9,19 +8,25 @@
       "credit": "CIV",
       "source_page": "https://civ.it/wp-content/uploads/2025/02/APRICA_IT.pdf",
       "what": "спелые ягоды среди листьев",
-      "file": "reviewed-1.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     },
     {
       "credit": "CIV",
       "source_page": "https://civ.it/wp-content/uploads/2025/02/APRICA_IT.pdf",
       "what": "ягоды на кустах",
-      "file": "reviewed-2.jpg"
+      "file": "reviewed-2.jpg",
+      "license": "unverified"
     },
     {
       "credit": "CIV",
       "source_page": "https://civ.it/fragola/aprica/",
       "what": "одна спелая ягода",
-      "file": "reviewed-3.jpg"
+      "file": "reviewed-3.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Априки ягоды остаются крупными от первого сбора до последнего.",
+  "berry": "Плотные, конические, хорошо хранятся после сбора.",
+  "plant": "Цветки скрыты под листьями."
 }

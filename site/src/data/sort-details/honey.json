@@ -1,29 +1,18 @@
 {
   "name_orig": "Honeoye (NY 1409)",
-  "description_ru": "Хонэй созревает рано. Ягоды крупные, с плотной мякотью. У этого сорта бывает заметная кислинка.",
   "facts_sources": [
-    "https://extension.umaine.edu/publications/2184e/"
+    "https://extension.umaine.edu/publications/2184e/",
+    "https://netetrade.com/app/media/vissers-aardbeiplanten/files/V65V03_GB.pdf#page=23"
   ],
   "photos": [
     {
       "credit": "University of Maine Cooperative Extension",
       "source_page": "https://extension.umaine.edu/publications/2184e/",
       "what": "спелые ягоды в лотке с подписью сорта",
-      "file": "reviewed-1.jpg"
-    },
-    {
-      "credit": "Salicyna / Wikimedia Commons (CC BY-SA 4.0)",
-      "source_page": "https://commons.wikimedia.org/wiki/File:Fragaria_ananassa_Honeoye_2023-06-02_6831.jpg",
-      "what": "недозрелые ягоды на кусте",
-      "license": "CC BY-SA 4.0",
-      "file": "reviewed-2.jpg"
-    },
-    {
-      "credit": "Salicyna / Wikimedia Commons (CC BY-SA 4.0)",
-      "source_page": "https://commons.wikimedia.org/wiki/File:Fragaria_ananassa_Honeoye_2023-06-02_6832.jpg",
-      "what": "недозрелая ягода крупным планом",
-      "license": "CC BY-SA 4.0",
-      "file": "reviewed-3.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Хонэй заметная кислинка. Крупные ягоды подходят для заморозки.",
+  "berry": "Тёмно-красные, блестящие, с плотной мякотью."
 }

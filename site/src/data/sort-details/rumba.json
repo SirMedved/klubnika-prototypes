@@ -1,15 +1,24 @@
 {
   "name_orig": "Rumba",
-  "description_ru": "Румба созревает рано. Ягоды блестящие, ярко-красные и ровные по форме. После сбора хорошо хранятся.",
   "facts_sources": [
     "https://www.fresh-forward.nl/en/breed/rumba"
   ],
   "photos": [
     {
+      "file": "fruit.jpg",
+      "credit": "ЛПХ «Клубничный салют»",
+      "source_page": "https://klubnichnysalut.ru/rassada-klubniki-na-vesnu/rumba-216328.html",
+      "what": "спелые ягоды",
+      "license": "unverified"
+    },
+    {
       "credit": "Kaack Pflanzenvermehrung",
       "source_page": "https://www.kaack-pflanzenvermehrung.de/en/varieties/rumba.html",
       "what": "спелые ягоды на грядке",
-      "file": "reviewed-1.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "Румба созревает рано. Ягоды хорошо хранятся после сбора.",
+  "berry": "Ярко-красные, блестящие, ровные по форме."
 }

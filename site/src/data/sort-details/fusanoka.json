@@ -1,15 +1,19 @@
 {
   "name_orig": "Fusanoka (ふさの香)",
-  "description_ru": "Фусанока вывели в японской префектуре Тиба. У ягод сладкий вкус и заметный аромат.",
   "facts_sources": [
-    "https://www.pref.chiba.lg.jp/ryuhan/ichigo/chi-babery6.html"
+    "https://www.pref.chiba.lg.jp/ryuhan/ichigo/chi-babery6.html",
+    "https://superklubnika.by/klubnika-ksd-pd/klubnika-fusanoka-fusanoka-"
   ],
   "photos": [
     {
-      "credit": "Chiba Prefectural Government",
-      "source_page": "https://www.pref.chiba.lg.jp/ryuhan/ichigo/chi-babery6.html",
-      "what": "спелые ягоды на кусте",
-      "file": "reviewed-1.jpg"
+      "file": "fruit.jpg",
+      "credit": "ЛПХ «Клубничный салют»",
+      "source_page": "https://klubnichnysalut.ru/rassada-klubniki-na-vesnu/fusanoka.html",
+      "what": "спелые ягоды",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Фусаноки сладкие ягоды с сильным земляничным ароматом.",
+  "berry": "Тёмно-красные, вытянутые или в форме сердца. Мякоть плотная и сочная.",
+  "origin_country": "Япония"
 }

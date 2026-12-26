@@ -1,6 +1,5 @@
 {
   "name_orig": "Giusy (CIVH413)",
-  "description_ru": "У Джуси прямостоячий куст, с которого удобно собирать ягоды. Они крупные, ровные, конические, светло-красного цвета. Вкус сладкий, мякоть плотная.",
   "facts_sources": [
     "https://www.strawberries.eu.com/nl/varieties/52-Giusy",
     "https://traskovskyi.ua/products/sadzhantsi-rannoi-polunitsi-dzhusi-giusy-zakrita-koreneva?variant=6018",
@@ -14,5 +13,8 @@
       "what": "ягоды",
       "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Джуси крупные сладкие ягоды с плотной мякотью.",
+  "berry": "Ровные, светло-красные, в форме конуса.",
+  "plant": "На прямостоячем кусте ягоды удобно собирать."
 }

@@ -1,21 +1,26 @@
 {
   "name_orig": "Darselect",
-  "description_ru": "Дарселект формирует сильный куст. Ягоды крупные, конической формы.",
   "facts_sources": [
-    "https://patents.google.com/patent/USPP10402P/en"
+    "https://patents.google.com/patent/USPP10402P/en",
+    "https://yagoda-klubnika.by/klubnika/darselekt"
   ],
   "photos": [
     {
       "credit": "Planasa",
       "source_page": "https://planasa.com/variety/strawberry-darselect/",
       "what": "спелая ягода крупным планом",
-      "file": "reviewed-1.jpg"
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     },
     {
       "credit": "University of Maine Cooperative Extension",
       "source_page": "https://extension.umaine.edu/publications/2184e/",
       "what": "спелые ягоды в лотке с подписью сорта",
-      "file": "reviewed-2.jpg"
+      "file": "reviewed-2.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Дарселекта крупные сладкие ягоды с выраженным ароматом.",
+  "berry": "По форме напоминают конус.",
+  "plant": "Куст хорошо растёт на плодородной почве."
 }

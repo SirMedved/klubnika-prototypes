@@ -1,6 +1,5 @@
 {
   "name_orig": "Verdi",
-  "description_ru": "У Верди первые ягоды бывают особенно крупными. Следующие обычно вытянутые, конические и ровные по форме.",
   "facts_sources": [
     "https://www.fresh-forward.nl/en/breed/verdi"
   ],
@@ -8,14 +7,18 @@
     {
       "credit": "Fresh Forward",
       "source_page": "https://www.fresh-forward.nl/en/breed/verdi",
-      "what": "спелые ягоды крупным планом",
-      "file": "reviewed-1.jpg"
+      "what": "спелые ягоды в руке",
+      "file": "reviewed-2.jpg",
+      "license": "unverified"
     },
     {
       "credit": "Fresh Forward",
       "source_page": "https://www.fresh-forward.nl/en/breed/verdi",
-      "what": "спелые ягоды в руке",
-      "file": "reviewed-2.jpg"
+      "what": "спелые ягоды крупным планом",
+      "file": "reviewed-1.jpg",
+      "license": "unverified"
     }
-  ]
+  ],
+  "summary": "У Верди сочные ароматные ягоды. Самые крупные попадаются в первом сборе.",
+  "berry": "Позднее ягоды становятся ровнее и принимают форму вытянутого конуса."
 }
