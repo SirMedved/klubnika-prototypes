@@ -110,53 +110,56 @@ document.addEventListener('click', (e) => {
   picker.showModal();
 });
 
-// ---------- матрица падающих ягод ----------
-// Прототип: системная настройка «уменьшить движение» сознательно игнорируется (решение Владимира).
-// TODO прод: уважать prefers-reduced-motion.
+// Draw only in the spare margins. Stop the loop entirely on narrow screens.
 function berryField(): void {
-  const c = document.getElementById('berryField');
-  if (!(c instanceof HTMLCanvasElement)) return;
-  const ctx = c.getContext('2d');
-  if (!ctx) return;
-  const mobile = window.matchMedia('(max-width:700px)').matches;
+  const c = document.querySelector<HTMLCanvasElement>('#berryField');
+  const page = document.querySelector<HTMLElement>('.page');
+  const ctx = c?.getContext('2d');
+  if (!c || !page || !ctx) return;
   const img = new Image();
   img.src = c.dataset.sprite ?? '';
-  const COUNT = mobile ? 14 : 34;
-  const DPR = Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 2);
-  let W = 0; let H = 0; let raf = 0; let last = 0;
-  interface Berry { x: number; y: number; s: number; v: number; r: number; vr: number; sway: number }
-  const make = (init: boolean): Berry => ({
-    x: Math.random() * W, y: init ? Math.random() * H : -40,
-    s: mobile ? 11 + Math.random() * 9 : 16 + Math.random() * 20,
-    v: 12 + Math.random() * 22, r: Math.random() * Math.PI * 2,
-    vr: (Math.random() - 0.5) * 0.8, sway: Math.random() * Math.PI * 2,
-  });
-  const resize = () => {
-    W = window.innerWidth; H = window.innerHeight;
-    c.width = W * DPR; c.height = H * DPR; c.style.width = `${W}px`; c.style.height = `${H}px`;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  };
-  resize();
-  const berries = Array.from({ length: COUNT }, () => make(true));
+  const berries = Array.from({length: 24}, (_, i) => ({
+    right: i % 2, x: Math.random(), y: Math.random() * innerHeight,
+    size: 16 + Math.random() * 18, speed: 12 + Math.random() * 22, angle: Math.random() * 6,
+  }));
+  let raf = 0, last = 0, margin = 0, width = 0;
   const loop = (t: number) => {
     const dt = last ? Math.min((t - last) / 1000, 0.05) : 0;
     last = t;
-    ctx.clearRect(0, 0, W, H);
-    berries.forEach((b, i) => {
-      b.y += b.v * dt; b.sway += dt * 0.7; b.x += Math.sin(b.sway) * 0.3; b.r += b.vr * dt;
-      if (b.y > H + 50) berries[i] = make(false);
+    ctx.clearRect(0, 0, width, innerHeight);
+    for (const b of berries) {
+      b.y += b.speed * dt;
+      if (b.y > innerHeight + 30) b.y = -30;
+      b.angle += dt * 0.3;
+      const x = 25 + b.x * (margin - 50);
       if (img.complete && img.naturalWidth) {
-        ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r);
-        ctx.drawImage(img, -b.s / 2, -b.s / 2, b.s, b.s); ctx.restore();
+        ctx.save();
+        ctx.translate(b.right ? width - x : x, b.y);
+        ctx.rotate(b.angle);
+        ctx.drawImage(img, -b.size / 2, -b.size / 2, b.size, b.size);
+        ctx.restore();
       }
-    });
+    }
+    raf = requestAnimationFrame(loop);
+  };
+  const resize = () => {
+    cancelAnimationFrame(raf);
+    width = document.documentElement.clientWidth;
+    const rect = page.getBoundingClientRect();
+    margin = Math.min(rect.left, width - rect.right);
+    c.hidden = margin < 50;
+    if (c.hidden || document.hidden) return;
+    const dpr = Math.min(devicePixelRatio, 2);
+    c.width = width * dpr;
+    c.height = innerHeight * dpr;
+    c.style.width = `${width}px`;
+    c.style.height = `${innerHeight}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    last = 0;
     raf = requestAnimationFrame(loop);
   };
   window.addEventListener('resize', resize, { passive: true });
-  document.addEventListener('visibilitychange', () => {
-    cancelAnimationFrame(raf);
-    if (!document.hidden) { last = 0; raf = requestAnimationFrame(loop); }
-  });
-  raf = requestAnimationFrame(loop);
+  document.addEventListener('visibilitychange', resize);
+  resize();
 }
 berryField();

@@ -11,6 +11,7 @@ export interface CartItem {
   href: string;
   type: string;
   price: number;
+  previousPrice?: number;
   qty: number;
 }
 
@@ -26,11 +27,32 @@ function isCartItem(x: unknown): x is CartItem {
     && typeof o.qty === 'number' && Number.isSafeInteger(o.qty) && o.qty > 0;
 }
 
+const prices = new Map<string, number>(JSON.parse(document.body.dataset.prices!));
+const statuses = new Map(Object.entries<string>(JSON.parse(document.body.dataset.unavailable!)));
+const canonicalSlug = (slug: string) => slug === FLAIR.alias ? FLAIR.slug : slug;
+
+export const catalogPrice = (slug: string) => prices.get(canonicalSlug(slug));
+
+export function unavailable(slug: string) {
+  const id = canonicalSlug(slug);
+  return statuses.get(id) ?? (prices.has(id) ? undefined : 'Нет в каталоге');
+}
+
+// Reconcile in memory, even when storage is read-only. Keep the notice across additions.
+function reprice(item: CartItem) {
+  const current = catalogPrice(item.slug);
+  if (current === undefined) return;
+  if (current !== item.price) item.previousPrice = item.price;
+  if (!Number.isFinite(item.previousPrice) || item.previousPrice === current) delete item.previousPrice;
+  item.price = current;
+}
+
 export function getCart(): CartItem[] {
   try {
     const parsed: unknown = JSON.parse(localStorage.getItem(KEY) ?? '[]');
     if (!Array.isArray(parsed)) return [];
     const items = parsed.filter(isCartItem);
+    items.forEach(reprice);
     const legacy = items.find(item => item.slug === FLAIR.alias);
     if (!legacy) return items;
     const canonical = items.find(item => item.slug === FLAIR.slug);
@@ -38,6 +60,7 @@ export function getCart(): CartItem[] {
       const qty = canonical.qty + legacy.qty;
       if (!Number.isSafeInteger(qty)) return items;
       canonical.qty = qty;
+      canonical.previousPrice ??= legacy.previousPrice;
       return items.filter(item => item !== legacy);
     }
     legacy.slug = FLAIR.slug;
@@ -96,10 +119,8 @@ export function rememberDelivery(method: Delivery) {
   try { localStorage.setItem(METHOD_KEY, method); return true; } catch { return false; }
 }
 
-export const unavailable = new Map(Object.entries<string>(JSON.parse(document.body.dataset.unavailable!)));
-
 export function availableItems(items = getCart()) {
-  return items.filter(item => !unavailable.has(item.slug));
+  return items.filter(item => !unavailable(item.slug));
 }
 
 export function showDeficits(root: HTMLElement, amount: number) {

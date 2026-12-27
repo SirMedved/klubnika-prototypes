@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import Help from './Help.astro';
 import Social from './Social.astro';
 import Icon from './Icon.astro';
 import { CONTACTS, NAV, url, type NavId } from '../lib/site';
@@ -57,4 +58,5 @@ const { active } = Astro.props;
       </a>
     ))}
   </nav>
+  <Help />
 </div>

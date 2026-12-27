@@ -35,6 +35,7 @@ const traits = ([
   .flatMap(([icon, label, text]) => (text ? [{ icon, label, text: cap(text) }] : []));
 
 const cover = await getImage({ src: d.cover.src, width: 800 });
+const showPrice = s.status !== 'retired';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Product',
@@ -42,15 +43,15 @@ const jsonLd = {
   description: d.summary,
   category: cat.title,
   image: new URL(cover.src, Astro.site).href,
-  offers: {
+  offers: showPrice ? {
     '@type': 'Offer',
     price: s.priceByn.toFixed(2),
     priceCurrency: 'BYN',
     availability: isOrderable(s) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-  },
+  } : undefined,
 };
 ---
-<Layout title={`Клубника ${s.name}: рассада ЗКС, ${fmtPrice(s.priceByn)} руб`} description={d.summary} active="catalog" activeCategory={s.category}>
+<Layout title={`Клубника ${s.name}: рассада ЗКС, ${showPrice ? fmtPrice(s.priceByn) + " руб" : statusLabel(s)}`} description={d.summary} active="catalog" activeCategory={s.category}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
   <nav class="crumbs" aria-label="Хлебные крошки"><a href={url()}>Главная</a> / <a href={url('catalog/')}>Каталог</a> / <a href={url(`catalog/${cat.path}/`)}>{cat.short}</a> / {s.name}</nav>
 
@@ -88,9 +89,9 @@ const jsonLd = {
       </div>
       <Description summary={d.summary}>
         <Fragment slot="purchase">
-          <div class="buy">
+          {showPrice && <div class="buy">
             <div><span class="price">{fmtPrice(s.priceByn)} руб</span> <span class="rub">/ {s.priceRub} рос. руб за стаканчик</span></div>
-          </div>
+          </div>}
           {isOrderable(s)
             ? (
               <div class="buy">
