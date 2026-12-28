@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import { url } from '../lib/site';
+import { detailsFor, sortBySlug } from '../lib/sorts';
+
+const media = (file: string) => url('prototypes/' + file);
+const questions = [
+  { id: 'logo', title: 'Какой логотип выбрать?', options: ['Чёрный с красным', 'Синяя буква К', 'Зелёная буква К', 'Малиновая буква К'] },
+  { id: 'medal', title: 'Какой знак поставить рядом?', options: ['Со звёздами', 'С галочкой', 'Знак качества', 'КМ на ленте'] },
+  { id: 'text', title: 'Что написать в бегущей строке?', options: [
+    'Открыли предзаказ на весну! Выбирайте сорта клубники для своей грядки.',
+    'Хотите собирать клубнику всё лето? Закажите на весну ранние, поздние и ремонтантные сорта.',
+    'Любимый сорт уже выбрали? Оставьте заявку на весеннюю рассаду клубники.',
+    'От первой ягоды до осени. Соберите свою подборку сортов клубники на весну!',
+    'Планируете весеннюю посадку? Закажите рассаду сейчас. Привезём в Минск или отправим почтой.',
+  ] },
+];
+const videos = [['07-motion','Кнопки и бегущая строка'], ['08-coins','Поворот и блеск медалей']] as const;
+const examples = [['04-catalog','Корни рассады в каталоге'], ['05-order','Количество кустов и доставка'], ['06-send','Как отправить заявку']] as const;
+const varieties = ['elli','molling-stoletie','kimberli','genri','vivara','valter'].map(sortBySlug);
+---
+<Layout title="Прототипы" description="Варианты логотипа, золотого знака и объявления о предзаказе." active="prototypes">
+  <h1 class="ptitle">Прототипы</h1>
+  <p>Выберите по одному варианту в каждом разделе. В голосовом сообщении назовите коды, например «1Б, 2Г, 3В». Если ничего не подходит, расскажите, что изменить.</p>
+  <div id="choices">
+    <a class="summary" href="#combination" hidden>Посмотреть вместе <output></output></a>
+    {questions.map(({id,title,options}, group) => (
+      <section class={id} aria-labelledby={id}>
+        <h2 class="sec" id={id}>{group+1}. {title}</h2>
+        <div class="grid">{options.map((option,i) => {
+          const code = (group+1) + 'АБВГД'[i]!;
+          return <label>
+            <b><input type="radio" name={id} value={code} /> {code}</b>
+            {id === 'text' ? <span>{option}</span> : <img src={media(id+i+'.svg')} alt={option} />}
+          </label>
+        })}</div>
+      </section>
+    ))}
+    <section class="panel" id="combination" hidden>
+      <h2 class="sec">Ваш выбор</h2>
+      <div></div>
+    </section>
+  </div>
+  <h2 class="sec">Как это выглядит в движении</h2>
+  <div class="grid films">{videos.map(([file,title]) => <figure>
+    <figcaption>{title}</figcaption>
+    <video controls playsinline preload="none" aria-label={title} poster={media(file+'.webp')} src={media(file+'.mp4')}></video>
+  </figure>)}</div>
+  <h2 class="sec">Каталог и заказ</h2>
+  <div class="grid samples">{examples.map(([file,title]) => <a href={media(file+'.webp')}>
+    <img loading="lazy" src={media(file+'.webp')} alt={title} width="1080" height="1848" />
+  </a>)}</div>
+  <h2 class="sec">Новые фото сортов</h2>
+  <div class="grid berries">{varieties.map(s => {
+    const { src, alt, sourcePage, credit } = detailsFor(s).cover;
+    return <figure><Image src={src} alt={alt} width={460} loading="lazy" />
+      <figcaption>{s.name}<br/><small><a href={sourcePage}>{credit}</a></small></figcaption>
+    </figure>
+  })}</div>
+</Layout>
+
+<script>
+  const choices = document.querySelector('#choices')!;
+  const result = choices.querySelector<HTMLElement>('#combination')!;
+  const summary = choices.querySelector<HTMLAnchorElement>('.summary')!;
+  function combine() {
+    const picked = [...choices.querySelectorAll<HTMLInputElement>('input:checked')];
+    const codes = picked.map(input => input.value).join(', ');
+    summary.querySelector('output')!.value = codes;
+    result.querySelector('h2')!.textContent = 'Ваш выбор · ' + codes;
+    result.querySelector('div')!.replaceChildren(...picked.map(input => input.closest('label')!.lastElementChild!.cloneNode(true)));
+    result.hidden = summary.hidden = !codes;
+  }
+  choices.addEventListener('change', combine);
+  window.addEventListener('pageshow', combine);
+</script>
+
+<style>
+  #choices{margin-top:20px}
+  .summary{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px;position:sticky;top:0;z-index:1;background:var(--navy);color:white;padding:10px;border-radius:10px;font-weight:700}
+  output{color:var(--gold)}
+  section{margin-bottom:26px;scroll-margin-top:90px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .medal .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .text .grid{grid-template-columns:1fr}
+  label,figure{background:white;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+  label{display:flex;align-items:center;gap:12px;padding:12px;border:3px solid transparent;cursor:pointer;scroll-margin-top:90px}
+  label:has(:checked){border-color:var(--blue-d);background:var(--paper)}
+  label b{display:flex;gap:6px;align-items:center;color:var(--navy)}
+  input{width:20px;height:20px;accent-color:var(--blue-d)}
+  .medal label{flex-direction:column;gap:0}
+  .medal img{width:130px}
+  .logo img{min-width:0;width:100%}
+  #combination div{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;text-align:center}
+  #combination img[src*="medal"]{width:22%;max-width:130px;order:-1}
+  #combination img[src*="logo"]{width:72%}
+  #combination span{width:100%;padding:10px;background:var(--gold);border-radius:8px}
+  video,.samples img{width:100%;display:block;aspect-ratio:1080/1848}
+  .samples,.berries{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .berries img{aspect-ratio:4/3;width:100%;object-fit:cover}
+  figcaption{font-size:18px;font-weight:700;text-align:center}
+  @media(max-width:700px){
+    .grid,.samples,.films{grid-template-columns:1fr}
+    .medal .grid,.berries{grid-template-columns:repeat(2,minmax(0,1fr))}
+    label{padding:9px;gap:8px}
+    .text label{align-items:flex-start}
+    .summary{font-size:16px}
+  }
+</style>

@@ -1,7 +1,7 @@
 // Сценарии покупателя в браузере (десктоп и телефон).
 import { test, expect, type Page } from '@playwright/test';
 
-const KEY_PAGES = ['', 'catalog/', 'catalog/rannie/', 'catalog/remontantnye/albion/', 'cart/', 'order/', 'faq/', 'about/'];
+const KEY_PAGES = ['', 'catalog/', 'catalog/rannie/', 'catalog/remontantnye/albion/', 'cart/', 'order/', 'faq/', 'about/', 'prototypes/'];
 
 const openMenuIfMobile = async (page: Page) => {
   const burger = page.locator('.burger');
@@ -22,7 +22,7 @@ test('ключевые страницы открываются без ошибо
 
 test('меню ведёт на все разделы', async ({ page }) => {
   await page.goto('');
-  for (const label of ['Каталог', 'Доставка', 'Вопросы', 'О нас', 'Корзина']) {
+  for (const label of ['Каталог', 'Доставка', 'Вопросы', 'О нас', 'Корзина', 'ПРОТОТИПЫ']) {
     await openMenuIfMobile(page);
     await page.locator('nav.main a', { hasText: label }).click();
     await expect(page.locator('nav.main a[aria-current="page"]')).toContainText(label);
@@ -104,4 +104,42 @@ test('пустая корзина подсказывает путь в ката�
   await page.goto('cart/');
   await expect(page.locator('[data-cart-empty]')).toBeVisible();
   await expect(page.locator('[data-cart-full]')).toBeHidden();
+});
+
+test('варианты оформления можно сочетать и назвать голосом', async ({page}) => {
+  await page.goto('');
+  await page.locator('nav.main').getByText('ПРОТОТИПЫ').click({timeout:3000});
+  const main = page.locator('main');
+  await expect(main).not.toContainText(/мам|пап|пришли|скинь|родител|перешли/i);
+  await expect(main.getByRole('radio')).toHaveCount(13);
+  for (const code of ['1Б','2Г','3В']) await main.getByRole('radio',{name:code}).check();
+  await expect(main.locator('output')).toHaveText('1Б, 2Г, 3В');
+  await expect(main.locator('#combination')).toContainText('Любимый сорт уже выбрали?');
+  await expect(main.locator('#combination img').first()).toHaveAttribute('alt','Синяя буква К');
+  await main.getByRole('radio',{name:'1А'}).check();
+  await expect(main.locator('output')).toHaveText('1А, 2Г, 3В');
+  await expect(main.locator('#combination img').first()).toHaveAttribute('alt','Чёрный с красным');
+  await expect(main.locator('#combination img').last()).toHaveAttribute('alt','КМ на ленте');
+  await expect(main.locator('video[controls]')).toHaveCount(2);
+  for (const clip of await main.locator('video').all()) {
+    await clip.evaluate(async (video: HTMLVideoElement) => {
+      const poster = new Image();
+      poster.src = video.poster;
+      await poster.decode();
+      await video.play();
+    });
+    await expect.poll(() => clip.evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(0);
+    await clip.evaluate((video: HTMLVideoElement) => video.pause());
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('подсказка корзины оставляет доступной нижнюю строку меню', async ({page}) => {
+  await page.setViewportSize({width:760,height:1800});
+  await page.goto('catalog/ultrarannie/');
+  await page.locator('tr',{hasText:'Альба'}).getByRole('button',{name:'В корзину'}).click();
+  await page.locator('#deliveryPicker [value=pickup]').check();
+  await page.getByText('Подтвердить добавление').click();
+  await expect(page.locator('nav.main a[href$="cart/"]')).toBeInViewport();
+  await expect(page.locator('#toast .cart-point')).toHaveText('Перейти в корзину',{timeout:1500});
 });

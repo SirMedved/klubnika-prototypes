@@ -43,7 +43,9 @@ function pointToCart(link: HTMLAnchorElement) {
   } catch { /* page only */ }
   const navCart = document.querySelector<HTMLAnchorElement>('nav.main a[href$="cart/"]');
   const box = navCart?.getBoundingClientRect();
-  const target = navCart && box && box.width && box.top >= 0 && box.bottom < innerHeight - 55 ? navCart : link;
+  const next = navCart?.nextElementSibling?.getBoundingClientRect();
+  const spaceBelow = !next || (box && next.top < box.bottom);
+  const target = spaceBelow && navCart && box && box.width && box.top >= 0 && box.bottom < innerHeight - 55 ? navCart : link;
   target.classList.add('cart-point');
   setTimeout(() => target.classList.remove('cart-point'), 3500);
 }

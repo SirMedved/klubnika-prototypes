@@ -16,7 +16,7 @@ export const CONTACTS = {
 
 export { DELIVERY, VARIETY_RULE, POST_PAYMENT } from './delivery';
 
-export type NavId = 'home' | 'catalog' | 'order' | 'faq' | 'about' | 'cart';
+export type NavId = 'home' | 'catalog' | 'order' | 'faq' | 'about' | 'cart' | 'prototypes';
 
 export const NAV: readonly { id: NavId; label: string; path: string }[] = [
   { id: 'home', label: 'Главная', path: '' },
@@ -25,6 +25,7 @@ export const NAV: readonly { id: NavId; label: string; path: string }[] = [
   { id: 'faq', label: 'Вопросы', path: 'faq/' },
   { id: 'about', label: 'О нас', path: 'about/' },
   { id: 'cart', label: 'Корзина', path: 'cart/' },
+  { id: 'prototypes', label: 'ПРОТОТИПЫ', path: 'prototypes/#content' },
 ];
 
 export const SITE_NAME = 'Клубника-Минск';

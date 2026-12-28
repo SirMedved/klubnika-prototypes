@@ -66,7 +66,7 @@ button{font:inherit}
 
 /* ---------- лента меню ---------- */
 .navribbon{background:var(--blue);border-radius:10px;max-width:var(--max);margin:14px auto;width:calc(100% - 40px)}
-nav.main{display:grid;grid-template-columns:repeat(6,1fr);gap:10px 6px;padding:7px 7px 11px}
+nav.main{display:grid;grid-template-columns:repeat(7,auto);gap:10px 6px;padding:7px 7px 11px}
 nav.main a{color:#fff;text-decoration:none;font-weight:600;font-size:17px;letter-spacing:.5px;padding:10px 3px;justify-content:center;display:flex;align-items:center;border-radius:8px;background:var(--blue-d);box-shadow:0 4px var(--navy),inset 0 1px #ffffff66}
 nav.main a:hover{background:var(--navy)}
 nav.main a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
@@ -447,7 +447,7 @@ summary{cursor:pointer;font-weight:700}
 @keyframes spring-orbit{to{offset-distance:100%}}
 @media(prefers-reduced-motion:no-preference){
   .track span{animation:spring-scroll 18s linear infinite}
-  nav.main a{animation:spring-press 9s ease-in-out calc(var(--position)*1.5s) infinite}
+  nav.main a{animation:spring-press 10.5s ease-in-out calc(var(--position)*1.5s) infinite}
   .crop-links a:is([aria-current], :where(body:has(nav.main a:first-child[aria-current])) a:first-child)::before{content:"";position:absolute;top:0;left:0;pointer-events:none;offset-path:inset(0 round 10px);width:10px;height:10px;border-radius:50%;background:white;box-shadow:0 0 6px 3px var(--red-d);animation:spring-orbit 4s linear infinite}
   .motion-paused nav.main a,.motion-paused .crop-links a:is([aria-current], :where(body:has(nav.main a:first-child[aria-current])) a:first-child)::before{animation:none}
 }
@@ -460,7 +460,8 @@ summary{cursor:pointer;font-weight:700}
 .sort-heading{display:flex;align-items:center;gap:4px;justify-content:space-between}
 .roots{display:block;width:48px;height:62px;flex:none}
 .sort-heading .roots{width:36px;height:48px}
-@media(max-width:950px){
+@media(max-width:1000px){
+  nav.main a:last-child{grid-column:1/-1}
   nav.main{grid-template-columns:repeat(3,minmax(0,1fr))}
   nav.main a{font-size:16px;letter-spacing:0}
 }
