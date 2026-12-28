@@ -2,9 +2,11 @@ import { test, expect } from '@playwright/test';
 
 test('blueberry search, propagation filters and order survive switching views', async ({page}) => {
   await page.goto('');
-  await page.getByRole('link',{name:/Голубика/}).click();
+  await page.locator('.crop-links').getByRole('link',{name:'Голубика'}).click();
   const rows = page.locator('.ptable tbody tr:visible');
   await expect(rows).toHaveCount(15);
+  await expect(rows.locator('.pr')).toHaveText(Array(15).fill('13,00 руб'));
+  await expect(page.locator('article .price')).toHaveText(Array(15).fill('13,00 руб'));
   await page.locator('main summary').click();
   await expect(page.getByText(/С маточного куста/)).toBeVisible();
   await page.getByRole('button',{name:'Черенковые'}).click();
@@ -45,7 +47,8 @@ test('photo, tile body and table lead to blueberry details with photo credit onl
     await expect(page.locator('.traits')).toContainText('Черенкование');
     await expect(page.locator('.traits')).toContainText('от 1,4 до 2,2 г');
     await expect(page.locator('.traits')).toContainText('Раннее');
-    await expect(page.locator('.price').first()).toHaveText('По запросу');
+    await expect(page.locator('.price').first()).toHaveText('13,00 руб');
+    await expect(page.getByRole('link',{name:'Заказать по телефону'})).toHaveAttribute('href','tel:+375291803282');
     await expect(page.locator('.credit a')).toContainText('Haley Sater');
     await expect(page.locator('main')).not.toContainText('Источник описания');
     await page.locator('.main-ph img').evaluate((el: HTMLImageElement) => el.decode());

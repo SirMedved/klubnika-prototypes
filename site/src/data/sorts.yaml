@@ -419,8 +419,7 @@
   type: КСД
   price_byn: 2.5
   price_rub: 125
-  status: season
-  season: август
+  status: available
 - name: Сенсация
   slug: sensatsiya
   category: mid

@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import { CONTACTS, DELIVERY, MIN_ORDER_BYN, url } from '../lib/site';
+import { CONTACTS, DELIVERY, POST_PAYMENT, VARIETY_RULE, url } from '../lib/site';
 import pickup from '../assets/photos/pickup.jpg';
 import boxes from '../assets/photos/boxes.jpg';
 import box from '../assets/photos/main-box.jpg';
@@ -9,13 +9,14 @@ import box from '../assets/photos/main-box.jpg';
 <Layout title="Доставка и как заказать" description="Как заказать рассаду клубники: корзина на сайте, текст заявки в Telegram или Viber. Выдача в Минске у метро Каменная Горка, самовывоз в Дзержинске, почта по Беларуси." active="order">
   <nav class="crumbs" aria-label="Хлебные крошки"><a href={url()}>Главная</a> / Доставка</nav>
   <h1 class="ptitle">Как заказать и получить</h1>
-  <p class="lead">Через корзину на сайте: весь заказ одним сообщением, без долгих созвонов и пересчёта по телефону.</p>
+  <p class="lead">{VARIETY_RULE}</p>
 
   <div class="steps">
     <div class="s"><span class="num">1</span><div><b>Соберите заказ в корзине</b><p>Откройте <a href={url('catalog/')}>каталог</a> и добавьте нужные сорта. Цена и наличие видны сразу.</p></div></div>
     <div class="s"><span class="num">2</span><div><b>Подготовьте черновик</b><p>Укажите способ получения и контакты. Сайт подготовит сообщение. Чтобы мы получили заявку, отправьте её сами.</p></div></div>
     <div class="s"><span class="num">3</span><div><b>Отправьте нам в Telegram или Viber</b><p>Скопируйте текст и отправьте одним сообщением. Мы ответим и согласуем время.</p></div></div>
-    <div class="s"><span class="num">4</span><div><b>Заберите или получите почтой</b><p>Для Минска и Белпочты предварительный минимум составляет {MIN_ORDER_BYN} руб.</p></div></div>
+    <div class="s"><span class="num">4</span><div><b>Заберите или получите почтой</b><p>В Минске и Дзержинске принимаем заказы {DELIVERY.pickup.quantity}. Белпочтой отправляем только {DELIVERY.post.quantity}.</p></div></div>
+    <div class="s"><span class="num">5</span><div><b>Нет Telegram или Viber?</b><p>Закажите по телефону. <strong><a href={`tel:${CONTACTS.orders.tel}`}>{CONTACTS.orders.who}, {CONTACTS.orders.phone}</a></strong></p></div></div>
   </div>
 
   <h2 class="sec">Способы получения</h2>
@@ -23,15 +24,15 @@ import box from '../assets/photos/main-box.jpg';
     <div class="c">
       <figure class="photo"><Image src={pickup} alt="Коробки с рассадой в пункте выдачи" widths={[300, 600]} sizes="(max-width:800px) 100vw, 290px" /><figcaption>Коробки с рассадой в пункте выдачи</figcaption></figure>
       <div class="in"><b>{DELIVERY.minsk.title}</b><p>Выдача у метро. Подходит для Минска и окрестностей.</p>
-        <dl><dt>Когда</dt><dd>{DELIVERY.minsk.when}</dd><dt>Предварительный минимум</dt><dd>{MIN_ORDER_BYN} руб</dd></dl></div>
+        <dl><dt>Когда</dt><dd>{DELIVERY.minsk.when}</dd><dt>Заказ</dt><dd>{DELIVERY.minsk.quantity}</dd></dl></div>
     </div>
     <div class="c">
       <figure class="photo"><Image src={boxes} alt="Коробки с рассадой, собранные к отправке почтой" widths={[300, 600]} sizes="(max-width:800px) 100vw, 290px" /><figcaption>Коробки с рассадой, собранные к отправке почтой</figcaption></figure>
       <div class="in"><b>{DELIVERY.post.title}</b><p>Фирменная коробка с ячейками: каждый стаканчик зафиксирован, корни во влажной земле.</p>
-        <dl><dt>Куда</dt><dd>любой город и посёлок Беларуси</dd><dt>Предварительный минимум</dt><dd>{MIN_ORDER_BYN} руб</dd></dl></div>
+        <dl><dt>Куда</dt><dd>любой город и посёлок Беларуси</dd><dt>Заказ</dt><dd>{DELIVERY.post.quantity}</dd><dt>Оплата</dt><dd>{POST_PAYMENT}</dd></dl></div>
     </div>
     <div class="c">
-      <div class="in"><b>{DELIVERY.pickup.title}</b><p>{DELIVERY.pickup.when}.</p></div>
+      <div class="in"><b>{DELIVERY.pickup.title}</b><p>{DELIVERY.pickup.when}.</p><p>Заказ {DELIVERY.pickup.quantity}.</p></div>
     </div>
   </div>
 

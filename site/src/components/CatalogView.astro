@@ -36,7 +36,8 @@ const groups = current
             <td class="nm">
               <a href={url(`catalog/${categoryById(s.category).path}/${s.routeSlug}/`)} class="product">
                 <Image src={photo.src} alt="" width={160} height={160} loading="lazy" />
-                {s.name}
+                <span>{s.name}</span>
+                <svg class="roots" aria-hidden="true"><use href="#nursery-root" /></svg>
               </a>
               <div class="incart" data-incart-for={s.slug}></div>
             </td>

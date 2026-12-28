@@ -48,7 +48,7 @@ const product = {
       <Description summary={b.summary}>
         <Fragment slot="purchase">
           <div class="buy"><div><div class="rub">Цена за саженец</div><span class="price">{b.price}</span></div></div>
-          <div class="buy"><a class="btn btn-red btn-lg" href={`tel:${CONTACTS.orders.tel}`}>Узнать цену</a></div>
+          <div class="buy"><a class="btn btn-red btn-lg" href={`tel:${CONTACTS.orders.tel}`}>{b.priceByn === null ? 'Узнать цену' : 'Заказать по телефону'}</a></div>
         </Fragment>
         {traits.map(([icon,label,value]) => value && (
           <div class="trait"><span class="ic" aria-hidden="true">{icon}</span><div><b>{label}</b><p>{value}</p></div></div>

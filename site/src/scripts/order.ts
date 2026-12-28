@@ -6,7 +6,7 @@ export interface OrderInput {
   name: string;
   phone: string;
   delivery: Delivery;
-  day?: string;
+  payment: string;
   address?: string;
   comment?: string;
   consult: boolean;
@@ -17,8 +17,9 @@ export function buildOrder(o: OrderInput): string {
     'Хочу заказать рассаду.',
     `Имя: ${o.name}`,
     `Телефон: ${o.phone}`,
-    `Получение: ${DELIVERY[o.delivery].title}${o.day ? `, ${o.day}` : ''}`,
+    `Получение: ${DELIVERY[o.delivery].title}${o.delivery === 'minsk' ? `, ${DELIVERY.minsk.when}` : ''}`,
   ];
+  if (o.payment) lines.push(o.payment);
   if (o.address) lines.push(`Адрес: ${o.address}`);
   lines.push('', 'Сорта:');
   o.items.forEach((i, k) => lines.push(`${k + 1}. ${i.name}: ${i.qty} шт × ${fmt(i.price)} = ${fmt(i.qty * i.price)} руб`));

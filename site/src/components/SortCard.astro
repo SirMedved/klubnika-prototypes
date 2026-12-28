@@ -15,7 +15,7 @@ const cover = detailsFor(s).cover;
     <Image src={cover.src} alt={cover.alt} widths={[240, 480]} sizes="(max-width:700px) 50vw, 240px" loading={eager ? 'eager' : 'lazy'} />
   </a>
   <div class="body">
-    <a class="name" href={href}>{s.name}</a>
+    <div class="sort-heading"><a class="name" href={href}>{s.name}</a><svg class="roots" aria-hidden="true"><use href="#nursery-root" /></svg></div>
     <div class="meta">{s.term}</div>
     {s.status !== 'retired' && <div class="price">{fmtPrice(s.priceByn)} руб</div>}
     <div class="incart" data-incart-for={s.slug}></div>

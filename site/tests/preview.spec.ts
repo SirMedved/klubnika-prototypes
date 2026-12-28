@@ -1,13 +1,16 @@
 import { test, expect } from '@playwright/test';
-import { deficit, isDelivery } from '../src/lib/delivery';
+import { validateOrder, isDelivery } from '../src/lib/delivery';
 
-test('предварительный минимум применяется только к Минску и Белпочте', () => {
-  for (const method of ['minsk', 'post'] as const) {
-    expect(deficit(method, 74.99)).toBe(0.01);
-    expect(deficit(method, 75)).toBe(0);
-    expect(deficit(method, 78)).toBe(0);
+test('plant counts and full boxes govern eligibility', () => {
+  for (const method of ['minsk', 'pickup'] as const) {
+    expect(validateOrder(method, [{ name: 'Альба', qty: 14 }]).hint).toContain('ещё 1 шт.');
+    expect(validateOrder(method, [{ name: 'Альба', qty: 15 }]).problems).toEqual([]);
   }
-  expect(deficit('pickup', 2.5)).toBe(0);
+  expect(validateOrder('post', [{ name: 'Альба', qty: 29 }, { name: 'Ания', qty: 1, unavailable: 'Нет' }]).hint).toContain('ещё 1 шт.');
+  expect(validateOrder('post', [{ name: 'Альба', qty: 35 }]).hint).toContain('ещё 25 шт.');
+  expect(validateOrder('post', [{ name: 'Альба', qty: 30 }]).payment).toContain('наложенным платежом');
+  expect(validateOrder('post', [{ name: 'Альба', qty: 60 }]).payment).toContain('по телефону');
+  expect(validateOrder('post', [{ name: 'Альба', qty: 90 }]).problems).toEqual([]);
   expect(isDelivery('market')).toBe(false);
 });
 
@@ -17,7 +20,8 @@ test('независимые строки, отмена, смена способ
   const alba = page.locator('#row-alba');
   const add = page.locator('tr [data-slug=alba]');
   const dialog = page.getByRole('dialog');
-  for (const invalid of ['0','-1','1.5','']) {
+  await expect(alba).toHaveValue('5');
+  for (const invalid of ['0','-1','1.5','4','']) {
     await alba.fill(invalid);
     await add.click();
     await expect(dialog).toBeHidden();
@@ -25,7 +29,7 @@ test('независимые строки, отмена, смена способ
   await alba.fill('7');
   await page.locator('#row-albion').fill('3');
   await add.click();
-  await expect(dialog.locator('[data-short=post]')).toHaveText('Не хватает 57,50 руб.');
+  await expect(dialog.locator('[data-short=post]')).toHaveText('До полной коробки добавьте ещё 23 шт.');
   await dialog.locator('[value=post]').check();
   await page.keyboard.press('Escape');
   await expect(add).toBeFocused();
@@ -38,16 +42,18 @@ test('независимые строки, отмена, смена способ
   await page.reload();
   await expect(page.locator('#cartRows input')).toHaveValue('7');
   await expect(page.locator('[value=post]')).toBeChecked();
-  await expect(page.locator('label:has(:checked) [data-short]')).toContainText('57,50');
+  await expect(page.locator('label:has(:checked) [data-short]')).toContainText('ещё 23 шт.');
   await page.locator('#fName').fill('Тест');
   await page.locator('#fPhone').fill('1234567');
   const submit = page.locator('[type=submit]');
   await submit.click();
   await expect(page.locator('#orderResult')).toBeHidden();
   await page.locator('[value=pickup]').check();
+  await expect(page.locator('#minWarn')).toContainText('ещё 8 шт.');
+  await page.locator('#cart-alba').fill('15');
   await expect(page.locator('#minWarn')).toBeHidden();
   await submit.click();
-  await expect(page.locator('#orderText')).toHaveValue(/Самовывоз в Дзержинске.*Альба: 7 шт/s);
+  await expect(page.locator('#orderText')).toHaveValue(/Самовывоз в Дзержинске.*Альба: 15 шт/s);
   await page.evaluate(() => Object.defineProperty(navigator,'clipboard',{value:undefined}));
   await page.locator('#copyBtn').click();
   await expect(page.locator('#copyBtn')).toContainText('Выделено');
@@ -56,7 +62,7 @@ test('независимые строки, отмена, смена способ
   await page.locator('#fComment').fill('Вопрос');
   await expect(page.locator('#orderResult')).toBeHidden();
   await page.locator('[value=minsk]').check();
-  await expect(page.locator('label:has(:checked) [data-short]')).toContainText('57,50');
+  await expect(page.locator('label:has(:checked) [data-short]')).toBeEmpty();
 });
 
 test('первое добавление из фото и сохранённый Твист', async ({page}) => {
@@ -137,7 +143,7 @@ test('при ошибке сохранения способа изменение
   page.once('dialog', dialog => dialog.accept());
   await page.locator('[value=pickup]').check();
   await page.getByRole('button', {name:'Больше'}).click();
-  await expect(page.locator('#cartTotal')).toHaveText('5,00');
+  await expect(page.locator('#cartTotal')).toHaveText('15,00');
   await expect(page.locator('[value=pickup]')).toBeChecked();
-  await expect(page.locator('#minWarn')).toBeHidden();
+  await expect(page.locator('#minWarn')).toContainText('ещё 9 шт.');
 });

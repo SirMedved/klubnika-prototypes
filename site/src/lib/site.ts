@@ -14,7 +14,7 @@ export const CONTACTS = {
   viber: 'viber://chat?number=%2B375291803282',
 } as const;
 
-export { DELIVERY, MIN_ORDER_BYN } from './delivery';
+export { DELIVERY, VARIETY_RULE, POST_PAYMENT } from './delivery';
 
 export type NavId = 'home' | 'catalog' | 'order' | 'faq' | 'about' | 'cart';
 

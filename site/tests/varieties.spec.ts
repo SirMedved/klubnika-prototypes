@@ -97,8 +97,8 @@ test('both Flair routes use one basket line, including old saved items', async (
   }
   await page.goto('cart/');
   await expect(page.locator('.cart-row')).toHaveCount(1);
-  await expect(page.locator('.cart-row input')).toHaveValue('7');
-  await expect(page.locator('#cartTotal')).toHaveText('17,50');
+  await expect(page.locator('.cart-row input')).toHaveValue('15');
+  await expect(page.locator('#cartTotal')).toHaveText('37,50');
 });
 
 test('early Flair keeps both original neighbors', async ({page}) => {

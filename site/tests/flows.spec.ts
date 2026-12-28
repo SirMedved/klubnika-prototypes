@@ -55,18 +55,15 @@ test('заказ: от каталога до текста заявки', async (
   await expect(page.locator('#toast')).toContainText('Альбион, 20 шт');
   await page.goto('catalog/ultrarannie/');
   await page.locator('tr', { hasText: 'Альба' }).getByRole('button', { name: 'В корзину' }).click();
-  await expect(page.locator('[data-cart-count]').first()).toHaveText('21');
+  await expect(page.locator('[data-cart-count]').first()).toHaveText('25');
 
   await page.goto('cart/');
   await expect(page.locator('.cart-row')).toHaveCount(2);
-  await expect(page.locator('#cartTotal')).toHaveText('62,50');
-  await expect(page.locator('#minWarn')).toBeVisible();
-  await page.locator('.cart-row', { hasText: 'Альба' }).getByRole('button', { name: 'Больше' }).click();
-  await page.locator('.cart-row', { hasText: 'Альба' }).getByRole('button', { name: 'Больше' }).click();
-  await page.locator('.cart-row', { hasText: 'Альба' }).getByRole('button', { name: 'Больше' }).click();
-  await page.locator('.cart-row', { hasText: 'Альба' }).getByRole('button', { name: 'Больше' }).click();
-  await page.locator('.cart-row', { hasText: 'Альба' }).getByRole('button', { name: 'Больше' }).click();
-  await expect(page.locator('#cartTotal')).toHaveText('75,00');
+  await expect(page.locator('#cartTotal')).toHaveText('72,50');
+  await expect(page.locator('#minWarn')).toBeHidden();
+  const plus = page.locator('.cart-row', { hasText: 'Альба' }).getByRole('button', { name: 'Больше' });
+  for (let n = 0; n < 5; n++) await plus.click();
+  await expect(page.locator('#cartTotal')).toHaveText('85,00');
   await expect(page.locator('#minWarn')).toBeHidden();
 
   await page.getByRole('button', { name: 'Сформировать текст заявки' }).click();
@@ -89,8 +86,8 @@ test('заказ: от каталога до текста заявки', async (
   expect(text).toContain('Получение: Белпочта');
   expect(text).toContain('Адрес: 222000, Борисов, Тест 7, Тест Тест Тест');
   expect(text).toContain('Альбион: 20 шт × 3,00 = 60,00 руб');
-  expect(text).toContain('Альба: 6 шт × 2,50 = 15,00 руб');
-  expect(text).toContain('Всего: 26 шт на 75,00 руб');
+  expect(text).toContain('Альба: 10 шт × 2,50 = 25,00 руб');
+  expect(text).toContain('Всего: 30 шт на 85,00 руб');
 
   await page.locator('.cart-row', { hasText: 'Альба' }).getByRole('button', { name: 'Убрать из корзины' }).click();
   await expect(page.locator('.cart-row')).toHaveCount(1);

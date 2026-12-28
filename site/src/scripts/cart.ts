@@ -1,6 +1,6 @@
 import { FLAIR } from '../lib/flair';
 import { url } from '../lib/site';
-import { deficit, isDelivery, type Delivery } from '../lib/delivery';
+import { MIN_VARIETY, validateOrder, isDelivery, type Delivery } from '../lib/delivery';
 // Корзина: хранится в localStorage браузера покупателя, сервер не нужен.
 // Данные из localStorage считаются внешними и проверяются при чтении.
 
@@ -80,10 +80,11 @@ function save(items: CartItem[]): boolean {
 
 export const onCartChange = (fn: () => void): void => { listeners.add(fn); };
 
-export function add(item: Omit<CartItem, 'qty'>, qty = 1): 'added' | 'invalid' | 'storage' {
+export function add(item: Omit<CartItem, 'qty'>, qty = MIN_VARIETY): 'added' | 'invalid' | 'storage' {
   const items = getCart();
   const found = items.find((i) => i.slug === item.slug);
   if (!Number.isSafeInteger(qty) || qty < 1 || !Number.isSafeInteger((found?.qty ?? 0) + qty)) return 'invalid';
+  if (unavailable(item.slug) || (found?.qty ?? 0) + qty < MIN_VARIETY) return 'invalid';
   if (found) found.qty += qty;
   else items.push({ ...item, qty });
   return save(items) ? 'added' : 'storage';
@@ -123,11 +124,18 @@ export function availableItems(items = getCart()) {
   return items.filter(item => !unavailable(item.slug));
 }
 
-export function showDeficits(root: HTMLElement, amount: number) {
+export function checkOrder(method: Delivery | null, items: CartItem[]) {
+  return validateOrder(method, items.map(item => ({
+    name: item.name, qty: item.qty, unavailable: unavailable(item.slug),
+  })));
+}
+
+export function showDeficits(root: HTMLElement, items: CartItem[]) {
   root.querySelectorAll<HTMLElement>('[data-short]').forEach(el => {
     const method = el.dataset.short;
     if (!isDelivery(method)) return;
-    const short = deficit(method, amount);
-    el.textContent = short ? `Не хватает ${fmt(short)} руб.` : '';
+    const { hint, payment } = checkOrder(method, items);
+    el.textContent = hint;
+    if (method === 'post') root.querySelector('[data-payment]')!.textContent = payment;
   });
 }

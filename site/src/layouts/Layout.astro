@@ -3,6 +3,7 @@
 // Страница отдаёт только содержимое <main>; разъехаться шапкам и футерам негде.
 import '../styles/global.css';
 import DeliveryOptions from '../components/DeliveryOptions.astro';
+import Roots from '../components/Roots.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CategoryColumn from '../components/CategoryColumn.astro';
@@ -41,6 +42,7 @@ const fullTitle = title.includes('Клубника-Минск') ? title : `${tit
     <form method="dialog">
       <h2 id="pickerTitle">Как получить заказ?</h2>
       <p id="pendingItem"></p>
+      <p class="warn" id="pendingWarning" hidden></p>
       <DeliveryOptions />
       <div class="actions">
         <button class="btn btn-green" value="add">Подтвердить добавление</button>
@@ -48,6 +50,7 @@ const fullTitle = title.includes('Клубника-Минск') ? title : `${tit
       </div>
     </form>
   </dialog>}
+  {(active === 'home' || active === 'catalog') && <Roots />}
   <Header active={active} />
   <div class="page">
     <main id="content">

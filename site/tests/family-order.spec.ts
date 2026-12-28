@@ -34,16 +34,16 @@ test('picker and cart use current prices for both Flair spellings', async ({page
   await seed(page, [['fler','Флер',15,4],['fler-ultra','Флёр',13,2.5]]);
   await page.goto('catalog/ultrarannie/alba/');
   await page.locator('.sortcard [data-add]').click();
-  await expect(page.locator('#pendingItem')).toContainText('72,50');
-  await expect(page.locator('[data-short=minsk]')).toContainText('2,50');
+  await expect(page.locator('#pendingItem')).toContainText('82,50');
+  await expect(page.locator('[data-short=post]')).toContainText('ещё 27 шт.');
   await page.locator('[value=minsk]').check();
   await page.getByText('Подтвердить добавление').click();
   await expect(page.locator('#toast')).toBeVisible();
   await page.goto('cart/');
   await expect(page.locator('#priceNotice')).toContainText('Флёр');
   await expect(page.locator('#cart-fler-ultra')).toHaveValue('28');
-  await expect(page.locator('#cartTotal')).toHaveText('72,50');
-  await expect(page.locator('#minWarn')).toBeVisible();
+  await expect(page.locator('#cartTotal')).toHaveText('82,50');
+  await expect(page.locator('#minWarn')).toBeHidden();
 });
 
 test('retired varieties have labels without prices, offers or purchase and can be removed', async ({page}) => {
@@ -96,15 +96,15 @@ test('help fits a phone and decoration stays outside the reading area after resi
   })).toEqual([false,true]);
 });
 
-test('seasonal prices remain visible, unknown saved varieties cannot contribute', async ({page}) => {
+test('Aprica can be ordered, unknown saved varieties cannot contribute', async ({page}) => {
   await seed(page, [['aprika','Априка',1,2],['unknown','Старый сорт',40,3],['alba','Альба',1,2.5]]);
   await page.goto('cart/');
-  await expect(page.locator('[data-slug=aprika] .tp')).toHaveText('появится: август');
+  await expect(page.locator('[data-slug=aprika] .tp')).toHaveText('однократного плодоношения');
   await expect(page.locator('[data-slug=aprika] .pr')).toHaveText('2,50 руб');
   await expect(page.locator('[data-slug=unknown] .tp')).toHaveText('Нет в каталоге');
   await expect(page.locator('[data-slug=unknown] .pr')).toBeEmpty();
-  await expect(page.locator('#cartTotal')).toHaveText('2,50');
-  await expect(page.locator('#priceNotice')).toBeHidden();
+  await expect(page.locator('#cartTotal')).toHaveText('5,00');
+  await expect(page.locator('#priceNotice')).toContainText('Априка');
 });
 
 test('wide phone help remains clickable over the footer', async ({page}) => {
@@ -118,4 +118,105 @@ test('wide phone help remains clickable over the footer', async ({page}) => {
   })).toBe(true);
   await help.click();
   await expect(page.locator('#phone-help a:visible')).toHaveCount(2);
+});
+
+test('one basket switches from collection to full postal boxes, with payment and manual sending', async ({page}) => {
+  await seed(page, [['alba','Альба',14,2.5]]);
+  await page.goto('cart/');
+  const quantity = page.locator('#cart-alba');
+  const warning = page.locator('#minWarn');
+  const draft = page.locator('#orderText');
+  const submit = page.locator('[type=submit]');
+  await page.locator('#fName').fill('Ирина');
+  await page.locator('#fPhone').fill('1234567');
+  for (const method of ['minsk','pickup']) {
+    await page.locator('[value=' + method + ']').check();
+    await quantity.fill('14');
+    await expect(warning).toContainText('ещё 1 шт.');
+    await submit.click();
+    await expect(draft).toBeHidden();
+    await quantity.fill('15');
+    await expect(warning).toBeHidden();
+    await submit.click();
+    await expect(draft).toHaveValue(/Всего: 15 шт на 37,50 руб/);
+    await expect(draft).toHaveValue(method === 'minsk' ? /Каменная Горка, четверг/ : /Самовывоз в Дзержинске/);
+  }
+  await page.locator('[value=post]').check();
+  await expect(draft).toBeHidden();
+  await page.locator('#fIndex').fill('220000');
+  await page.locator('#fCity').fill('Минск');
+  await page.locator('#fAddress').fill('Тест 7');
+  await page.locator('#fReceiver').fill('Ирина');
+  for (const [qty, gap] of [[29,1],[30,0],[35,25],[60,0],[90,0]] as const) {
+    await quantity.fill(String(qty));
+    await expect(draft).toBeHidden();
+    if (gap) {
+      await expect(warning).toContainText('ещё ' + gap + ' шт.');
+      await submit.click();
+      await expect(draft).toBeHidden();
+    } else {
+      await expect(warning).toBeHidden();
+      const payment = qty === 30 ? /наложенным платежом/ : /по телефону/;
+      await expect(page.locator('#orderForm [data-payment]')).toHaveText(payment);
+      await submit.click();
+      await expect(draft).toHaveValue(payment);
+      await expect(draft).toHaveValue(new RegExp('Всего: ' + qty + ' шт'));
+    }
+  }
+  const expected = await draft.inputValue();
+  await page.evaluate(() => Object.defineProperty(navigator,'clipboard',{value:{
+    writeText: async (value: string) => sessionStorage.setItem('test-copy',value)
+  }}));
+  await expect(page.locator('#copyBtn')).toHaveText('Скопировать заявку на заказ');
+  await page.locator('#copyBtn').click();
+  await expect(page.locator('#copyBtn')).toContainText('Скопировано');
+  expect(await page.evaluate(() => sessionStorage.getItem('test-copy'))).toBe(expected);
+  await expect(page.locator('#copyStatus')).toContainText('Отправьте');
+  await page.locator('[value=pickup]').check();
+  await expect(draft).toHaveValue('');
+  await expect(page.locator('#copyStatus')).toBeEmpty();
+});
+
+test('saved short and unavailable lines stay visible until the buyer corrects them', async ({page}) => {
+  await seed(page, [['alba','Альба',4,2.5],['murano','Мурано',11,3],['aniya','Ания',30,3]]);
+  await page.goto('cart/');
+  await page.locator('[value=pickup]').check();
+  await page.locator('#fName').fill('Ирина');
+  await page.locator('#fPhone').fill('1234567');
+  await expect(page.locator('#cart-alba')).toHaveValue('4');
+  await expect(page.locator('#cartCount')).toHaveText('15 шт.');
+  await expect(page.locator('#minWarn')).toContainText('Ания');
+  await page.locator('[data-slug=aniya] .del').click();
+  await expect(page.locator('#minWarn')).toContainText('Альба');
+  await page.locator('[type=submit]').click();
+  await expect(page.locator('#orderResult')).toBeHidden();
+  await page.locator('#cart-alba').fill('6');
+  await page.locator('#cart-murano').fill('9');
+  await page.locator('[type=submit]').click();
+  await expect(page.locator('#orderText')).toHaveValue(/Альба: 6 шт.*Мурано: 9 шт.*Всего: 15 шт/s);
+});
+
+test('editing another row keeps invalid input visible and blocks a draft', async ({page}) => {
+  await seed(page,[['alba','Альба',10,2.5],['murano','Мурано',5,3]]);
+  await page.goto('cart/');
+  await page.locator('[value=pickup]').check();
+  await page.locator('#fName').fill('Ирина');
+  await page.locator('#fPhone').fill('1234567');
+  await page.locator('#cart-alba').clear();
+  await page.locator('[data-slug=murano] [data-step="1"]').click();
+  await expect(page.locator('#cart-alba')).toHaveValue('');
+  await expect(page.locator('#minWarn')).toContainText('Альба');
+  await page.locator('[type=submit]').click();
+  await expect(page.locator('#orderResult')).toBeHidden();
+  await page.locator('#cart-alba').fill('9');
+  await page.locator('[type=submit]').click();
+  await expect(page.locator('#orderText')).toHaveValue(/Альба: 9 шт.*Мурано: 6 шт/s);
+});
+
+test('picker identifies a short saved line even at the total minimum', async ({page}) => {
+  await seed(page,[['alba','Альба',4,2.5]]);
+  await page.goto('catalog/');
+  await page.locator('#row-murano').fill('11');
+  await page.locator('tr [data-slug=murano]').click();
+  await expect(page.getByRole('dialog')).toContainText('«Альба». Добавьте ещё 1 шт.');
 });

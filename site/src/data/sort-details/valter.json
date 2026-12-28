@@ -4,13 +4,22 @@
   ],
   "photos": [
     {
+      "credit": "Ферма.Эксперт",
+      "source_page": "https://ferma.expert/rasteniya/kustarniki/klubnika/valter/",
+      "what": "спелые ягоды",
+      "file": "spring.jpg",
+      "license": "unverified"
+    }
+  ],
+  "summary": "У Вальтера особенно крупные ягоды в первом сборе. Вкус напоминает землянику.",
+  "berry": "С сильным ароматом и сладким послевкусием.",
+  "archivedPhotos": [
+    {
       "file": "catalog-1.jpg",
       "credit": "Agro-Shop",
       "source_page": "https://www.agro-shop.com.ua/sadzhanci-plodovo-yagidnyh-dekoratyvnyh-hvojnyh-kultur/sadzhanci-yagidnyh-kushiv-kupyty/sadzhanci-polunyci-kupyty/sagentsy-klubniki-valter-sredne-pozdnego-sroka-sozrevaniya-uk",
       "what": "ягоды",
       "license": "unverified"
     }
-  ],
-  "summary": "У Вальтера особенно крупные ягоды в первом сборе. Вкус напоминает землянику.",
-  "berry": "С сильным ароматом и сладким послевкусием."
+  ]
 }

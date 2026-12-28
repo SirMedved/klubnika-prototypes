@@ -1,13 +1,13 @@
 // Общее поведение всех страниц: меню, бейдж корзины, кнопки «В корзину», матрица ягод.
-import { isDelivery, type Delivery } from '../lib/delivery';
-import { availableItems, showDeficits, getDelivery, rememberDelivery, total, fmt, add, count, onCartChange, qtyOf } from './cart';
+import { MIN_VARIETY, isDelivery, type Delivery } from '../lib/delivery';
+import { availableItems, checkOrder, getCart, showDeficits, getDelivery, rememberDelivery, total, fmt, add, count, onCartChange, qtyOf } from './cart';
 
-// ---------- бургер ----------
-const burger = document.querySelector<HTMLButtonElement>('.burger');
-const nav = document.getElementById('mainnav');
-burger?.addEventListener('click', () => {
-  const open = nav?.classList.toggle('open') ?? false;
-  burger.setAttribute('aria-expanded', String(open));
+const pause = document.querySelector<HTMLButtonElement>('#pause-motion');
+pause?.addEventListener('click', () => {
+  const paused = document.body.classList.toggle('motion-paused');
+  pause.setAttribute('aria-pressed', String(paused));
+  document.dispatchEvent(new Event('motionchange'));
+  pause.textContent = paused ? 'Продолжить' : 'Пауза';
 });
 
 // ---------- бейдж корзины и «в корзине: N шт» ----------
@@ -17,6 +17,10 @@ function renderCartMarks(): void {
   document.querySelectorAll<HTMLElement>('[data-cart-count]').forEach((el) => {
     el.textContent = String(n);
     el.hidden = n === 0;
+  });
+  document.querySelectorAll<HTMLElement>('[data-add]').forEach(btn => {
+    const input = document.getElementById(btn.dataset.qtyFrom!) as HTMLInputElement;
+    input.min = String(Math.max(1, MIN_VARIETY - qtyOf(btn.dataset.slug!, items)));
   });
   document.querySelectorAll<HTMLElement>('[data-incart-for]').forEach((el) => {
     const q = qtyOf(el.dataset.incartFor ?? '', items);
@@ -89,19 +93,26 @@ document.addEventListener('click', (e) => {
   const qty = input.valueAsNumber;
   const commit = (method?: Delivery) => {
     const result = add({ slug, name, type, href, price: Number(price) }, qty);
-    if (result === 'invalid') return toast('Слишком большое количество.');
+    if (result === 'invalid') return toast('Проверьте количество и наличие сорта.');
     if (result === 'storage') return toast('Не удалось сохранить корзину. Проверьте настройки браузера и свободное место.');
     const warning = method && !rememberDelivery(method) ? ' Выберите способ получения в корзине.' : '';
     toast(`Добавлено: ${name}, ${qty} шт.${warning}`, true);
   };
   if (getDelivery()) return commit();
 
-  const amount = total(availableItems()) + qty * Number(price);
+  const items = getCart();
+  const existing = items.find(item => item.slug === slug);
+  if (existing) existing.qty += qty;
+  else items.push({ slug, name, type, href, price: Number(price), qty });
+  const available = availableItems(items);
   const form = picker.querySelector('form')!;
   form.reset();
   picker.returnValue = '';
-  picker.querySelector('#pendingItem')!.textContent = `${name}, ${qty} шт. В корзине будет на ${fmt(amount)} руб.`;
-  showDeficits(picker, amount);
+  picker.querySelector('#pendingItem')!.textContent = `${name}, ${qty} шт. В корзине будет ${count(available)} шт. на ${fmt(total(available))} руб.`;
+  const warning = picker.querySelector<HTMLElement>('#pendingWarning')!;
+  warning.textContent = checkOrder(null, items).lineWarning;
+  warning.hidden = !warning.textContent;
+  showDeficits(picker, items);
   picker.addEventListener('close', () => {
     const method = new FormData(form).get('delivery');
     if (picker.returnValue !== 'add' || !isDelivery(method)) return;
@@ -142,12 +153,13 @@ function berryField(): void {
     }
     raf = requestAnimationFrame(loop);
   };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const resize = () => {
     cancelAnimationFrame(raf);
     width = document.documentElement.clientWidth;
     const rect = page.getBoundingClientRect();
     margin = Math.min(rect.left, width - rect.right);
-    c.hidden = margin < 50;
+    c.hidden = margin < 50 || reduce.matches || document.body.classList.contains('motion-paused');
     if (c.hidden || document.hidden) return;
     const dpr = Math.min(devicePixelRatio, 2);
     c.width = width * dpr;
@@ -158,6 +170,8 @@ function berryField(): void {
     last = 0;
     raf = requestAnimationFrame(loop);
   };
+  reduce.addEventListener('change', resize);
+  document.addEventListener('motionchange', resize);
   window.addEventListener('resize', resize, { passive: true });
   document.addEventListener('visibilitychange', resize);
   resize();

@@ -125,5 +125,13 @@ const fruit = [
     pause(paused);
     try { sessionStorage.setItem('bear.paused', String(paused)); } catch { /* page only */ }
   };
-  try { pause(sessionStorage.getItem('bear.paused') === 'true'); } catch { /* page only */ }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  function syncMotion() {
+    let saved = false;
+    try { saved = sessionStorage.getItem('bear.paused') === 'true'; } catch { /* page only */ }
+    pause(reduce.matches || saved || document.body.classList.contains('motion-paused'));
+  }
+  reduce.addEventListener('change', syncMotion);
+  document.addEventListener('motionchange', syncMotion);
+  syncMotion();
 </script>

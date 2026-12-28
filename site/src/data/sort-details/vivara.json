@@ -6,16 +6,16 @@
   "photos": [
     {
       "credit": "CIV",
-      "source_page": "https://civ.it/wp-content/uploads/2025/02/Vivara_ITA.pdf",
-      "what": "спелые ягоды среди листьев",
-      "file": "reviewed-1.jpg",
+      "source_page": "https://civ.it/fragola/vivara/",
+      "what": "одна спелая ягода",
+      "file": "reviewed-2.jpg",
       "license": "unverified"
     },
     {
       "credit": "CIV",
-      "source_page": "https://civ.it/fragola/vivara/",
-      "what": "одна спелая ягода",
-      "file": "reviewed-2.jpg",
+      "source_page": "https://civ.it/wp-content/uploads/2025/02/Vivara_ITA.pdf",
+      "what": "спелые ягоды среди листьев",
+      "file": "reviewed-1.jpg",
       "license": "unverified"
     }
   ],

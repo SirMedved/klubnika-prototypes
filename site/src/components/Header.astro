@@ -2,13 +2,14 @@
 import { Image } from 'astro:assets';
 import Help from './Help.astro';
 import Social from './Social.astro';
-import Icon from './Icon.astro';
 import { CONTACTS, NAV, url, type NavId } from '../lib/site';
 import headPhoto from '../assets/brand/head-berries.jpg';
 import Bear from './Bear.astro';
 
+const spring = 'Открыли предзаказ на весну! Выбирайте сорта клубники для своей грядки.';
 interface Props { active?: NavId }
 const { active } = Astro.props;
+const blueberry = Astro.url.pathname.startsWith(url('catalog/golubika/'));
 ---
 <header class="site-header">
   <!-- мобильная шапка по схеме SK: крупные слова, фото, номера -->
@@ -31,7 +32,7 @@ const { active } = Astro.props;
   <!-- десктопная шапка -->
   <div class="bighead">
     <div class="bh-row">
-      <Image class="bh-photo" src={headPhoto} alt="Ягоды клубники на нашей плантации" widths={[300, 600]} sizes="300px" loading="eager" />
+      <Image class="bh-photo" src={headPhoto} alt="Ягоды клубники на нашей плантации" widths={[360, 720]} sizes="360px" loading="eager" />
       <div class="bh-titles">
         <div class="bh-domain">ПИТОМНИК</div>
         <a class="bh-name" href={url()}>КЛУБНИКА-МИНСК</a>
@@ -50,13 +51,23 @@ const { active } = Astro.props;
 </header>
 
 <div class="navribbon">
-  <button class="burger" type="button" aria-expanded="false" aria-controls="mainnav"><Icon name="menu" /> Меню</button>
   <nav class="main" id="mainnav" aria-label="Главное меню">
-    {NAV.map((n) => (
-      <a href={url(n.path)} aria-current={n.id === active ? 'page' : undefined}>
+    {NAV.map((n, i) => (
+      <a style={`--position:${i}`} href={url(n.path)} aria-current={n.id === active ? 'page' : undefined}>
         {n.label}{n.id === 'cart' && <span class="cart-badge" data-cart-count hidden></span>}
       </a>
     ))}
   </nav>
   <Help />
+</div>
+
+<div class="spring">
+  <div class="preorder">
+    <div class="track"><span>{spring}</span><span aria-hidden="true">{spring}</span></div>
+    <button type="button" id="pause-motion" aria-pressed="false">Пауза</button>
+  </div>
+  <nav class="crop-links" aria-label="Наши сорта">
+    <a href={url('catalog/')} aria-current={active === 'catalog' && !blueberry ? 'page' : undefined}>Клубника</a>
+    <a href={url('catalog/golubika/')} aria-current={blueberry ? 'page' : undefined}>Голубика</a>
+  </nav>
 </div>
