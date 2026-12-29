@@ -43,9 +43,10 @@ function pointToCart(link: HTMLAnchorElement) {
   } catch { /* page only */ }
   const navCart = document.querySelector<HTMLAnchorElement>('nav.main a[href$="cart/"]');
   const box = navCart?.getBoundingClientRect();
-  const next = navCart?.nextElementSibling?.getBoundingClientRect();
-  const spaceBelow = !next || (box && next.top < box.bottom);
-  const target = spaceBelow && navCart && box && box.width && box.top >= 0 && box.bottom < innerHeight - 55 ? navCart : link;
+  // A callout below a wrapped menu can cover the next row or the pause button.
+  const first = navCart?.parentElement?.firstElementChild?.getBoundingClientRect();
+  const singleRow = box && first && Math.abs(first.top - box.top) < 5;
+  const target = singleRow && navCart && box && box.width && box.top >= 0 && box.bottom < innerHeight - 55 ? navCart : link;
   target.classList.add('cart-point');
   setTimeout(() => target.classList.remove('cart-point'), 3500);
 }
@@ -123,7 +124,7 @@ document.addEventListener('click', (e) => {
   picker.showModal();
 });
 
-// Draw only in the spare margins. Stop the loop entirely on narrow screens.
+// Layout reserves gutters on both sides, even on a phone. Keep rotation inside them.
 function berryField(): void {
   const c = document.querySelector<HTMLCanvasElement>('#berryField');
   const page = document.querySelector<HTMLElement>('.page');
@@ -131,8 +132,8 @@ function berryField(): void {
   if (!c || !page || !ctx) return;
   const img = new Image();
   img.src = c.dataset.sprite ?? '';
-  const berries = Array.from({length: 24}, (_, i) => ({
-    right: i % 2, x: Math.random(), y: Math.random() * innerHeight,
+  const berries = Array.from({length: 14}, (_, i) => ({
+    right: i % 2, x: Math.random(), y: (i + Math.random()) / 14 * innerHeight,
     size: 16 + Math.random() * 18, speed: 12 + Math.random() * 22, angle: Math.random() * 6,
   }));
   let raf = 0, last = 0, margin = 0, width = 0;
@@ -144,12 +145,14 @@ function berryField(): void {
       b.y += b.speed * dt;
       if (b.y > innerHeight + 30) b.y = -30;
       b.angle += dt * 0.3;
-      const x = 25 + b.x * (margin - 50);
+      const size = Math.min(b.size, margin / Math.SQRT2);
+      const radius = size / Math.SQRT2;
+      const x = radius + b.x * (margin - 2 * radius);
       if (img.complete && img.naturalWidth) {
         ctx.save();
         ctx.translate(b.right ? width - x : x, b.y);
         ctx.rotate(b.angle);
-        ctx.drawImage(img, -b.size / 2, -b.size / 2, b.size, b.size);
+        ctx.drawImage(img, -size / 2, -size / 2, size, size);
         ctx.restore();
       }
     }
@@ -161,7 +164,7 @@ function berryField(): void {
     width = document.documentElement.clientWidth;
     const rect = page.getBoundingClientRect();
     margin = Math.min(rect.left, width - rect.right);
-    c.hidden = margin < 50 || reduce.matches || document.body.classList.contains('motion-paused');
+    c.hidden = margin <= 0 || reduce.matches || document.body.classList.contains('motion-paused');
     if (c.hidden || document.hidden) return;
     const dpr = Math.min(devicePixelRatio, 2);
     c.width = width * dpr;

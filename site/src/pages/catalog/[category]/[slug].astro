@@ -5,7 +5,7 @@ import Layout from '../../../layouts/Layout.astro';
 import Description from '../../../components/Description.astro';
 import AddButton from '../../../components/AddButton.astro';
 import SortCard from '../../../components/SortCard.astro';
-import { CATEGORIES, sortsIn, categoryById, detailsFor, fmtPrice, isOrderable, statusLabel, typeLabel, type Sort } from '../../../lib/sorts';
+import { CATEGORIES, sortsIn, sortBySlug, categoryById, detailsFor, fmtPrice, isOrderable, statusLabel, typeLabel, type Sort } from '../../../lib/sorts';
 import { CONTACTS, url } from '../../../lib/site';
 
 export const getStaticPaths = (() => CATEGORIES.flatMap(cat => sortsIn(cat.id).map((sort) => ({
@@ -16,6 +16,7 @@ export const getStaticPaths = (() => CATEGORIES.flatMap(cat => sortsIn(cat.id).m
 interface Props { sort: Sort }
 const { sort: s } = Astro.props;
 const cat = categoryById(s.category);
+const variety = sortBySlug(s.slug);
 const d = detailsFor(s);
 const { photos } = d;
 const siblings = sortsIn(s.category);
@@ -29,6 +30,7 @@ const traits = ([
   ['🗓', 'Созревание', s.type === 'НСД' ? 'несколько сборов за сезон' : s.term],
   ['🍓', 'Ягода', d.berry],
   ['🌿', 'Куст', d.plant],
+  ['📝', 'Наблюдения нашего питомника', d.nursery],
   ['🧬', 'Селекция', [d.breeder, d.origin].filter(Boolean).join(', ') || undefined],
   ['🪴', 'Рассада', 'стаканчик 0,4 л, закрытая корневая система'],
 ] satisfies [string, string, string | undefined][])
@@ -41,7 +43,7 @@ const jsonLd = {
   '@type': 'Product',
   name: `Рассада клубники ${s.name}`,
   description: d.summary,
-  category: cat.title,
+  category: categoryById(variety.category).title,
   image: new URL(cover.src, Astro.site).href,
   offers: showPrice ? {
     '@type': 'Offer',
@@ -53,7 +55,7 @@ const jsonLd = {
 ---
 <Layout title={`Клубника ${s.name}: рассада ЗКС, ${showPrice ? fmtPrice(s.priceByn) + " руб" : statusLabel(s)}`} description={d.summary} active="catalog" activeCategory={s.category}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
-  <nav class="crumbs" aria-label="Хлебные крошки"><a href={url()}>Главная</a> / <a href={url('catalog/')}>Каталог</a> / <a href={url(`catalog/${cat.path}/`)}>{cat.short}</a> / {s.name}</nav>
+  <nav class="crumbs" aria-label="Хлебные крошки"><a href={url()}>Главная</a> / <a href={url('catalog/')}>Каталог</a> / <a href={url(`catalog/${cat.path}/`)}>{s.category === variety.category ? cat.short : `Подборка «${cat.short}»`}</a> / {s.name}</nav>
 
   <div class="sortcard">
     <div class="gallery">
@@ -83,7 +85,7 @@ const jsonLd = {
       <h1>{s.name}</h1>
       {d.nameOrig && <div class="orig">{d.nameOrig}</div>}
       <div class="badges">
-        <span class="st st-type">{cat.short.toLowerCase()}</span>
+        <span class="st st-type">{variety.term}</span>
         <span class="st st-type">{typeLabel(s)}</span>
         <span class={`st st-${s.status}`}>{statusLabel(s)}</span>
       </div>

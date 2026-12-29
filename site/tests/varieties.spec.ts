@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import sharp from 'sharp';
+import blueberries from '../src/data/blueberries.json' with { type: 'json' };
 import { test, expect, type Locator, type Page } from '@playwright/test';
 
 async function decoded(images: Locator, count: number) {
@@ -41,10 +43,32 @@ for (const [path, count] of [['catalog/', 99], ['catalog/golubika/', 15]] as con
       summaries.add(text);
       await expect(card.locator('[data-add]')).toHaveCount(orderable ? 1 : 0);
       if (status) await expect(card.locator('.badges')).toContainText(status);
-      await decoded(card.locator('.main-ph img:visible'),1);
-      const credit = card.locator('.credit:visible a').first();
-      await expect(credit).toHaveAttribute('href',/^https?:\/\//);
-      await expect(credit).toHaveText(/\S+/);
+      const slug = href.split('/').at(-2)!;
+      const photos: { file:string; source_page:string; credit:string }[] = path === 'catalog/'
+        ? JSON.parse(readFileSync('src/data/sort-details/' + slug + '.json', 'utf8')).photos
+        : blueberries.filter(b => b.slug === slug).map(b => ({file:slug+'.webp',source_page:b.photoPage,credit:b.credit}));
+      expect(photos.length).toBeGreaterThan(0);
+      await expect(card.locator('.main-ph a')).toHaveCount(photos.length);
+      const displayed = new Set<string>();
+      for (const [index, photo] of photos.entries()) {
+        if (photos.length > 1) {
+          const thumb = card.getByRole('button',{name:'Фото ' + (index + 1),exact:true});
+          await decoded(thumb.locator('img'),1);
+          await thumb.click();
+          await expect(thumb).toHaveAttribute('aria-current','true');
+        }
+        const image = card.locator('.main-ph img:visible');
+        await decoded(image,1);
+        displayed.add(await image.evaluate((img:HTMLImageElement) => img.currentSrc));
+        const credit = card.locator('.credit:visible a').first();
+        await expect(credit).toHaveAttribute('href',photo.source_page);
+        await expect(credit).toHaveText(photo.credit);
+        const zoom = await card.locator('.main-ph a:visible').getAttribute('href');
+        const original = readFileSync(path === 'catalog/' ? 'src/assets/sorts/'+slug+'/'+photo.file : 'public/blueberry/'+photo.file);
+        const enlarged = await page.request.get(zoom!);
+        expect((await enlarged.body()).equals(original),href+' frame '+index).toBe(true);
+      }
+      expect(displayed.size,href).toBe(photos.length);
       await expect(card.locator('.traits')).toBeHidden();
       await fits(page);
       await card.getByText('Подробнее о сорте').press('Enter');
@@ -81,6 +105,10 @@ test('both Flair routes use one basket line, including old saved items', async (
     await row.locator('.product').click();
     expect(page.url()).toContain(route);
     await expect(page.locator('.orig')).toHaveText('Flair');
+    await expect(page.locator('.badges .st-type').first()).toHaveText('ультраранняя');
+    if (route === alias) await expect(page.locator('.crumbs')).toContainText('Подборка «Ранние»');
+    await page.locator('.variety-details summary').click();
+    await expect(page.locator('.trait').filter({hasText:'Созревание'})).toContainText('Ультраранняя');
     await expect(page.locator('.desc')).toContainText('одной из первых');
   }
   await page.evaluate(({alias,canonical}) => {
@@ -141,5 +169,37 @@ test('Alba uses the basket photo in every layout', async ({page}) => {
     const actual = await sample(await (await page.request.get(src)).body());
     const difference = actual.reduce((sum, pixel, i) => sum + Math.abs(pixel - expected[i]!), 0);
     expect(difference / expected.length, src).toBeLessThan(8);
+  }
+});
+
+test('updated galleries only offer the reviewed ripe cover and its original credit', async ({page}) => {
+  for (const [route, credit] of [
+    ['rannie/elli', 'Цветы для жизни'],
+    ['rannie/kimberli', 'Алекс и Н'],
+    ['pozdnie/genri', 'ВАСХНИЛ'],
+    ['remontantnye/vivara', 'CIV'],
+    ['rannie/molling-stoletie', 'NIAB / Malling Fruits'],
+    ['srednie/valter', 'Ферма.Эксперт'],
+  ] as const) {
+    await page.goto('catalog/' + route + '/');
+    await expect(page.locator('.credit a')).toHaveText(credit);
+    if (route === 'rannie/molling-stoletie') await expect(page.locator('.credit a')).toHaveAttribute('href', /Malling_Centenary_grower_guidelines_final_Jan_23\.pdf#page=11$/);
+    await decoded(page.locator('.main-ph img'),1);
+    await page.locator('.main-ph a').click();
+    await decoded(page.locator('body > img'),1);
+  }
+});
+
+test('nursery observations and trial results stay inside the expanded description', async ({page}) => {
+  for (const [path, fact] of [
+    ['ultrarannie/alba', 'цветоносы у нас обычно сгибаются'],
+    ['ultrarannie/sandra', 'в Италии в 2024 году'],
+    ['golubika/denise-blue', 'на неделю позже Блюкропа'],
+  ] as const) {
+    await page.goto('catalog/'+path+'/');
+    const detail = page.locator('.traits').getByText(fact);
+    await expect(detail).toBeHidden();
+    await page.locator('summary').filter({hasText:'Подробнее о сорте'}).click();
+    await expect(detail).toBeVisible();
   }
 });

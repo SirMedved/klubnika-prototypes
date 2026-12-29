@@ -9,13 +9,6 @@
       "what": "спелые ягоды в миске",
       "file": "reviewed-2.jpg",
       "license": "unverified"
-    },
-    {
-      "credit": "NIAB / Malling Fruits",
-      "source_page": "https://berryplantsltd.co.uk/files/3016/7508/4701/Malling_Centenary_grower_guidelines_final_Jan_23.pdf#page=4",
-      "what": "спелая ягода на кусте",
-      "file": "reviewed-1.jpg",
-      "license": "unverified"
     }
   ],
   "facts_sources": [
@@ -23,5 +16,14 @@
   ],
   "summary": "У Моллинг Столетия крупные сладкие ягоды. Плотная мякоть помогает им сохранить форму после сбора.",
   "plant": "На прямостоячем кусте ягоды хорошо видны, их удобно собирать.",
-  "berry": "Ровные, в форме конуса, с прочной кожицей."
+  "berry": "Ровные, в форме конуса, с прочной кожицей.",
+  "archivedPhotos": [
+    {
+      "credit": "NIAB / Malling Fruits",
+      "source_page": "https://berryplantsltd.co.uk/files/3016/7508/4701/Malling_Centenary_grower_guidelines_final_Jan_23.pdf#page=4",
+      "what": "спелая ягода на кусте",
+      "file": "archive/reviewed-1.jpg",
+      "license": "unverified"
+    }
+  ]
 }

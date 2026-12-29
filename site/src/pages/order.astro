@@ -4,7 +4,6 @@ import Layout from '../layouts/Layout.astro';
 import { CONTACTS, DELIVERY, POST_PAYMENT, VARIETY_RULE, url } from '../lib/site';
 import pickup from '../assets/photos/pickup.jpg';
 import boxes from '../assets/photos/boxes.jpg';
-import box from '../assets/photos/main-box.jpg';
 ---
 <Layout title="Доставка и как заказать" description="Как заказать рассаду клубники: корзина на сайте, текст заявки в Telegram или Viber. Выдача в Минске у метро Каменная Горка, самовывоз в Дзержинске, почта по Беларуси." active="order">
   <nav class="crumbs" aria-label="Хлебные крошки"><a href={url()}>Главная</a> / Доставка</nav>
@@ -15,33 +14,30 @@ import box from '../assets/photos/main-box.jpg';
     <div class="s"><span class="num">1</span><div><b>Соберите заказ в корзине</b><p>Откройте <a href={url('catalog/')}>каталог</a> и добавьте нужные сорта. Цена и наличие видны сразу.</p></div></div>
     <div class="s"><span class="num">2</span><div><b>Подготовьте черновик</b><p>Укажите способ получения и контакты. Сайт подготовит сообщение. Чтобы мы получили заявку, отправьте её сами.</p></div></div>
     <div class="s"><span class="num">3</span><div><b>Отправьте нам в Telegram или Viber</b><p>Скопируйте текст и отправьте одним сообщением. Мы ответим и согласуем время.</p></div></div>
-    <div class="s"><span class="num">4</span><div><b>Заберите или получите почтой</b><p>В Минске и Дзержинске принимаем заказы {DELIVERY.pickup.quantity}. Белпочтой отправляем только {DELIVERY.post.quantity}.</p></div></div>
-    <div class="s"><span class="num">5</span><div><b>Нет Telegram или Viber?</b><p>Закажите по телефону. <strong><a href={`tel:${CONTACTS.orders.tel}`}>{CONTACTS.orders.who}, {CONTACTS.orders.phone}</a></strong></p></div></div>
+    <div class="s"><span class="num">4</span><div><b>Заберите или получите почтой</b><p>В Минске и Дзержинске принимаем заказы {DELIVERY.pickup.quantity}. Белпочтой отправляем только <strong>{DELIVERY.post.quantity}</strong>.</p></div></div>
+    <div class="s"><span class="num">5</span><div><b>Нет Telegram или Viber?</b><p><strong>Приём заказов</strong><br /><a href={`tel:${CONTACTS.orders.tel}`}>{CONTACTS.orders.who}, {CONTACTS.orders.phone}</a></p></div></div>
   </div>
 
   <h2 class="sec">Способы получения</h2>
   <div class="cards3">
     <div class="c">
-      <figure class="photo"><Image src={pickup} alt="Коробки с рассадой в пункте выдачи" widths={[300, 600]} sizes="(max-width:800px) 100vw, 290px" /><figcaption>Коробки с рассадой в пункте выдачи</figcaption></figure>
       <div class="in"><b>{DELIVERY.minsk.title}</b><p>Выдача у метро. Подходит для Минска и окрестностей.</p>
         <dl><dt>Когда</dt><dd>{DELIVERY.minsk.when}</dd><dt>Заказ</dt><dd>{DELIVERY.minsk.quantity}</dd></dl></div>
     </div>
     <div class="c">
-      <figure class="photo"><Image src={boxes} alt="Коробки с рассадой, собранные к отправке почтой" widths={[300, 600]} sizes="(max-width:800px) 100vw, 290px" /><figcaption>Коробки с рассадой, собранные к отправке почтой</figcaption></figure>
-      <div class="in"><b>{DELIVERY.post.title}</b><p>Фирменная коробка с ячейками: каждый стаканчик зафиксирован, корни во влажной земле.</p>
-        <dl><dt>Куда</dt><dd>любой город и посёлок Беларуси</dd><dt>Заказ</dt><dd>{DELIVERY.post.quantity}</dd><dt>Оплата</dt><dd>{POST_PAYMENT}</dd></dl></div>
+      <div class="in"><b>{DELIVERY.post.title}</b><p>Корни остаются во влажной земле.</p>
+        <dl><dt>Куда</dt><dd>любой город и посёлок Беларуси</dd><dt>Заказ</dt><dd><strong>({DELIVERY.post.quantity})</strong></dd><dt>Оплата</dt><dd><strong>({POST_PAYMENT})</strong></dd></dl></div>
     </div>
     <div class="c">
       <div class="in"><b>{DELIVERY.pickup.title}</b><p>{DELIVERY.pickup.when}.</p><p>Заказ {DELIVERY.pickup.quantity}.</p></div>
     </div>
   </div>
 
-  <div class="split rev" style="margin-top:30px">
-    <figure class="photo"><Image src={box} alt="Ящик рассады клубники в стаканчиках" widths={[400, 800]} sizes="(max-width:800px) 100vw, 440px" /><figcaption>Ящик рассады клубники в стаканчиках</figcaption></figure>
-    <div class="panel">
-      <h2 style="font-size:23px;margin-bottom:8px">Как упаковываем рассаду</h2>
-      <p>Мы разработали коробку с ячейками. Перед отправкой закрепляем каждый стаканчик в своей ячейке.</p>
-    </div>
+  <h2 class="sec">Как упаковываем рассаду</h2>
+  <p class="lead">Мы разработали коробку с ячейками. Перед отправкой закрепляем каждый стаканчик в своей ячейке.</p>
+  <div class="split">
+    <figure class="photo"><Image src={boxes} alt="Коробки с рассадой, собранные к отправке почтой" widths={[400, 800]} sizes="(max-width:800px) 100vw, 440px" /><figcaption>Коробки с рассадой, собранные к отправке почтой</figcaption></figure>
+    <figure class="photo"><Image src={pickup} alt="Посылки с рассадой у окна почтового отделения" widths={[400, 800]} sizes="(max-width:800px) 100vw, 440px" /><figcaption>Привезли коробки с рассадой на почту</figcaption></figure>
   </div>
 
   <div class="cta">

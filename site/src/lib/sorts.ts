@@ -84,6 +84,9 @@ export const SORTS: readonly Sort[] = (() => {
     if (slugs.has(s.slug)) throw new Error(`duplicate slug ${s.slug}`);
     slugs.add(s.slug);
   }
+  const flair = list.find(s => s.slug === FLAIR.slug);
+  if (!flair || flair.category !== 'ultra' || flair.name !== FLAIR.name || slugs.has(FLAIR.alias))
+    throw new Error('Expected one canonical Flair variety and a free early alias');
   return list;
 })();
 
@@ -136,6 +139,7 @@ export interface SortDetails {
   origin?: string;
   berry?: string;
   plant?: string;
+  nursery?: string;
   summary: string;
   cover: SortPhoto;
   photos: SortPhoto[];
@@ -147,6 +151,7 @@ interface DetailsJson {
   origin_country?: string;
   berry?: string;
   plant?: string;
+  nursery?: string;
   summary: string;
   facts_sources: string[];
   photos: { file: string; credit: string; source_page: string; license: string; what?: string }[];
@@ -171,7 +176,7 @@ function loadDetails(s: Sort): SortDetails {
   if (!cover) throw new Error(`${s.slug}: missing cover`);
   return {
     nameOrig: d.name_orig, breeder: d.breeder?.replace(/\s*\([^)]*\)/g, ''), origin: d.origin_country,
-    berry: d.berry, plant: d.plant,
+    berry: d.berry, plant: d.plant, nursery: d.nursery,
     summary: d.summary, cover, photos,
   };
 }

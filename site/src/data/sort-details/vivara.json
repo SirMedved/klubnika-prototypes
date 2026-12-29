@@ -10,15 +10,18 @@
       "what": "одна спелая ягода",
       "file": "reviewed-2.jpg",
       "license": "unverified"
-    },
+    }
+  ],
+  "summary": "Вивара даёт несколько урожаев ягод в форме сердца.",
+  "berry": "Ярко-красные, ровные по размеру, хорошо хранятся.",
+  "archivedPhotos": [
     {
       "credit": "CIV",
       "source_page": "https://civ.it/wp-content/uploads/2025/02/Vivara_ITA.pdf",
       "what": "спелые ягоды среди листьев",
-      "file": "reviewed-1.jpg",
+      "file": "archive/reviewed-1.jpg",
       "license": "unverified"
     }
   ],
-  "summary": "Вивара даёт несколько урожаев ягод в форме сердца.",
-  "berry": "Ярко-красные, ровные по размеру, хорошо хранятся."
+  "plant": "Кусты от средних до сильнорослых."
 }

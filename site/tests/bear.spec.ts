@@ -43,3 +43,19 @@ test('phone help is opt-in and only the first addition points to the cart', asyn
   await expect(page.locator('#toast')).toBeVisible();
   await expect(page.locator('.cart-point')).toHaveCount(0);
 });
+
+test('global pause and reduced motion take priority over clicking the bear', async ({page}) => {
+  await page.goto('');
+  const bear = page.locator('.bh-logo');
+  for (const mode of ['pause','reduce']) {
+    if (mode === 'pause') await page.locator('#pause-motion').click();
+    else await page.emulateMedia({reducedMotion:'reduce'});
+    await bear.scrollIntoViewIfNeeded();
+    const box = (await bear.boundingBox())!;
+    await page.mouse.click(box.x+box.width/2, box.y+box.height/2);
+    await expect(bear.locator('.tree')).toHaveCSS('animation-name','none');
+    if (mode === 'pause') await page.locator('#pause-motion').click();
+    else await page.emulateMedia({reducedMotion:'no-preference'});
+    await expect(bear.locator('.tree')).not.toHaveCSS('animation-name','none');
+  }
+});

@@ -2,109 +2,219 @@
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import { url } from '../lib/site';
-import { detailsFor, sortBySlug } from '../lib/sorts';
+import { categoryById, detailsFor, sortBySlug } from '../lib/sorts';
+import '../styles/prototypes.css';
 
 const media = (file: string) => url('prototypes/' + file);
-const questions = [
-  { id: 'logo', title: 'Какой логотип выбрать?', options: ['Чёрный с красным', 'Синяя буква К', 'Зелёная буква К', 'Малиновая буква К'] },
-  { id: 'medal', title: 'Какой знак поставить рядом?', options: ['Со звёздами', 'С галочкой', 'Знак качества', 'КМ на ленте'] },
-  { id: 'text', title: 'Что написать в бегущей строке?', options: [
-    'Открыли предзаказ на весну! Выбирайте сорта клубники для своей грядки.',
-    'Хотите собирать клубнику всё лето? Закажите на весну ранние, поздние и ремонтантные сорта.',
-    'Любимый сорт уже выбрали? Оставьте заявку на весеннюю рассаду клубники.',
-    'От первой ягоды до осени. Соберите свою подборку сортов клубники на весну!',
-    'Планируете весеннюю посадку? Закажите рассаду сейчас. Привезём в Минск или отправим почтой.',
-  ] },
+const logos = [
+  ['1В','Зелёная К, «Минск» справа', 'logo2.svg'],
+  ['1Г','Малиновая К, «Минск» снизу', 'logo3.svg'],
+  ['1Д','Красная К, зелёные буквы, ягода под К'],
+  ['1Е','Красное название, ягода на линии'],
+  ['1Ж','Знак КМ слева, объёмные зелёные буквы'],
 ];
-const videos = [['07-motion','Кнопки и бегущая строка'], ['08-coins','Поворот и блеск медалей']] as const;
-const examples = [['04-catalog','Корни рассады в каталоге'], ['05-order','Количество кустов и доставка'], ['06-send','Как отправить заявку']] as const;
+const medals = [['2А','Со звёздами'], ['2Б','С галочкой']];
+const turns = [['15А','Блик по краю'], ['15Б','Полуоборот']];
+const alba = sortBySlug('alba');
+const albaPhoto = detailsFor(alba).cover;
 const varieties = ['elli','molling-stoletie','kimberli','genri','vivara','valter'].map(sortBySlug);
+const examples: [string,string,string[]][] = [
+  ['16','Как выделить голубику?', ['Синим', 'Зелёным']],
+  ['17','Каким цветом писать названия сортов?', ['Красным', 'Синим', 'Зелёным']],
+  ['18','Как оформить низ страницы?', ['Тёмно-синий фон', 'Песочный фон']],
+  ['19','Куда падают ягоды с дерева?', ['Остаются под деревом', 'Летят до низа экрана']],
+  ['20','Показывать подсказку при первом посещении?', ['Без подсказки', 'У входа в каталог', 'У фото сорта']],
+];
+const extra = [
+  ['10', 'Как подписать снимок со стендом?', ['На ярмарке', 'На «Дожинках», если это именно тот праздник']],
+  ['11', 'Подходит ли фото Вальтера выше?', ['Оставить', 'Нужна замена']],
+  ['12', 'Нужен ли код для сверки заявки по телефону?', ['Без кода', 'Добавить четыре цифры, например 4821']],
+  ['13', 'Где принимать заявки?', ['Telegram и Viber', 'Добавить WhatsApp. Укажите номер для заявок']],
+  ['14', 'Как показывать цены на клубнику?', ['В белорусских и российских рублях', 'Только в белорусских рублях']],
+] as const;
 ---
-<Layout title="Прототипы" description="Варианты логотипа, золотого знака и объявления о предзаказе." active="prototypes">
+<Layout title="Прототипы" description="Примерка названия и золотого знака, выбор оформления каталога." active="prototypes">
   <h1 class="ptitle">Прототипы</h1>
-  <p>Выберите по одному варианту в каждом разделе. В голосовом сообщении назовите коды, например «1Б, 2Г, 3В». Если ничего не подходит, расскажите, что изменить.</p>
+  <p>Выберите варианты и назовите коды голосом. Можно пропустить любой вопрос или описать свой вариант. Выбор виден только на этом экране.</p>
+  <details class="changes">
+    <summary>Что изменилось на сайте</summary>
+    <ul>
+      <li>«Клубника» и «Голубика» открываются прямо из меню. По краям снова падают клубнички.</li>
+      <li>В строке под меню объявлен предзаказ на весну 2027 года. При включённой анимации нажмите «Пауза», чтобы прочитать всё сразу.</li>
+      <li>В <a href={url('catalog/#content')}>каталоге</a> нажмите на корни рядом с названием сорта, чтобы рассмотреть их крупнее.</li>
+      <li>В <a href={url('order/#content')}>доставке</a> выделены условия оплаты и телефон для заказов.</li>
+      <li>В <a href={url('cart/#content')}>корзине</a> заявку можно скопировать и вставить в переписку.</li>
+    </ul>
+  </details>
   <div id="choices">
-    <a class="summary" href="#combination" hidden>Посмотреть вместе <output></output></a>
-    {questions.map(({id,title,options}, group) => (
-      <section class={id} aria-labelledby={id}>
-        <h2 class="sec" id={id}>{group+1}. {title}</h2>
-        <div class="grid">{options.map((option,i) => {
-          const code = (group+1) + 'АБВГД'[i]!;
-          return <label>
-            <b><input type="radio" name={id} value={code} /> {code}</b>
-            {id === 'text' ? <span>{option}</span> : <img src={media(id+i+'.svg')} alt={option} />}
-          </label>
-        })}</div>
-      </section>
-    ))}
-    <section class="panel" id="combination" hidden>
-      <h2 class="sec">Ваш выбор</h2>
-      <div></div>
+    <div class="pickbar" hidden>
+      <a href="#fitting">В шапке ↑</a>
+      <a href="#combination">Мой выбор ↓</a>
+    </div>
+    <section>
+      <h2 class="sec" id="logo">1. Как написать название?</h2>
+      <label class="green-option">
+        <b><input type="checkbox" name="green" value="21А" /> 21А</b>
+        Зелёные слова «Клубника» и «Минск» на песочном фоне для вариантов 1Д, 1Е и 1Ж
+      </label>
+      <div class="options logos">{logos.map(([code, title, svg]) =>
+        <label>
+          <b><input type="radio" name="logo" value={code}/> {code}</b>
+          <span class="sample">
+            {svg ? <img src={media(svg)} alt={title}/> :
+              <span class="mark" data-design={code} aria-label={title}>
+                {code === '1Ж' && <strong>КМ</strong>}
+                <span class="word"><em>К</em>лубника</span>
+                <span class="under"><img src={url('berry.svg')} alt=""/>Минск</span>
+              </span>}
+          </span>
+          <small>{title}</small>
+        </label>
+      )}</div>
+    </section>
+    {[medals,turns].map((options,i) => <section>
+      <h2 class="sec">{i ? '15. Как движется монета?' : '2. Какой золотой знак поставить рядом?'}</h2>
+      {!i && <p>В обоих вариантах монета золотая, без ягоды.</p>}
+      <div class="options coins">{options.map(([code,title],j) =>
+        <label>
+          <b><input type="radio" name={i ? 'turn' : 'medal'} value={code}/> {code}</b>
+          <span class="coin" data-turn={i ? code : ''}>
+            {[0,1].map(() => <img src={media('medal'+(i ? 0 : j)+'.svg')} alt="" />)}
+          </span>
+          <small>{title}</small>
+        </label>
+      )}</div>
+    </section>)}
+    <p>Выберите название и знак, затем нажмите «В шапке». Для сравнения вернитесь к вариантам по кнопке под названием.</p>
+    {examples.map(([n,question,options]) => <section id={'choice-'+n}>
+      <h2 class="sec">{n}. {question}</h2>
+      <div class="options">{options.map((text,i) => {
+        const code = n+'АБВ'[i];
+        return <label>
+          <b><input type="radio" name={'q'+n} value={code}/> {code}</b>
+          {n === '16' && <span class="blue-sample" style={i ? 'background:#187343' : ''}>Голубика</span>}
+          {n === '17' && <span class="name-sample" style={'color:'+['var(--red)','var(--blue-d)','#16643c'][i]}>Альба</span>}
+          {n === '18' && <span class="end-sample" style={i ? 'background:var(--yellow);color:var(--navy)' : ''}>Клубника-Минск<br/>Выдача заказов</span>}
+          <span>{text}</span>
+        </label>
+      })}</div>
+      {n === '16' && <a href="#sample-blueberry">Посмотреть кнопку «Голубика»</a>}
+      {n === '17' && <a href="#sample-alba">Посмотреть название у фото Альбы</a>}
+      {n === '18' && <a href="#sample-footer">Посмотреть низ страницы</a>}
+      {n === '19' && <button class="btn btn-blue try-tree" type="button" aria-haspopup="dialog">Посмотреть на дереве</button>}
+      {n === '20' && <div id="sample-alba">
+        <a href={url('catalog/')}>Каталог клубники</a>
+        <span class="hint-sample catalog-hint">Откройте каталог, чтобы выбрать сорт.</span>
+        <a class="product" href={url(`catalog/${categoryById(alba.category).path}/${alba.routeSlug}/`)}>
+          <Image src={albaPhoto.src} alt={albaPhoto.alt} width={160} height={160} loading="lazy" />
+          <span>{alba.name}</span>
+        </a>
+        <span class="hint-sample photo-hint">Нажмите на фото, чтобы узнать о сорте.</span>
+        <small>Фото: <a href={albaPhoto.sourcePage}>{albaPhoto.credit}</a></small>
+        <a href="#choice-17">К цветам названия ↑</a>
+      </div>}
+    </section>)}
+    <dialog id="tree-preview" aria-label="Как падают ягоды">
+      <form method="dialog"><button class="btn btn-blue">Закрыть</button></form>
+    </dialog>
+    <h2 class="sec">Фотографии сортов</h2>
+    <div class="photos">{varieties.map(s => {
+      const { src, alt, sourcePage, credit } = detailsFor(s).cover;
+      return <figure><a href={src.src}><Image src={src} alt={alt} width={460} loading="lazy" /></a>
+        <figcaption>{s.name}<br/><small><a href={sourcePage}>{credit}</a></small></figcaption>
+      </figure>
+    })}</div>
+    {extra.map(([n,question,options]) => <section>
+      <h2 class="sec">{n}. {question}</h2>
+      {n === '10' && <img class="fair" src={url('nursery/fair.webp')} loading="lazy" alt="Стенд питомника"/>}
+      <div class="options">{options.map((text,i) => {
+        const code = n+'АБ'[i];
+        return <label><b><input type="radio" name={'q'+n} value={code}/> {code}</b>{text}</label>
+      })}</div>
+    </section>)}
+    <section id="combination" aria-live="polite">
+      <h2 class="sec">Мой выбор</h2>
+      <output>Пока ничего не выбрано</output>
+      <p><a href="#content">Вернуться к вариантам ↑</a></p>
+      <button class="btn btn-ghost" type="button" id="clear-choices">Сбросить выбор</button>
     </section>
   </div>
-  <h2 class="sec">Как это выглядит в движении</h2>
-  <div class="grid films">{videos.map(([file,title]) => <figure>
-    <figcaption>{title}</figcaption>
-    <video controls playsinline preload="none" aria-label={title} poster={media(file+'.webp')} src={media(file+'.mp4')}></video>
-  </figure>)}</div>
-  <h2 class="sec">Каталог и заказ</h2>
-  <div class="grid samples">{examples.map(([file,title]) => <a href={media(file+'.webp')}>
-    <img loading="lazy" src={media(file+'.webp')} alt={title} width="1080" height="1848" />
-  </a>)}</div>
-  <h2 class="sec">Новые фото сортов</h2>
-  <div class="grid berries">{varieties.map(s => {
-    const { src, alt, sourcePage, credit } = detailsFor(s).cover;
-    return <figure><Image src={src} alt={alt} width={460} loading="lazy" />
-      <figcaption>{s.name}<br/><small><a href={sourcePage}>{credit}</a></small></figcaption>
-    </figure>
-  })}</div>
 </Layout>
 
 <script>
   const choices = document.querySelector('#choices')!;
-  const result = choices.querySelector<HTMLElement>('#combination')!;
-  const summary = choices.querySelector<HTMLAnchorElement>('.summary')!;
+  const bar = choices.querySelector<HTMLElement>('.pickbar')!;
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  header.id = 'fitting';
+  const desktop = header.querySelector('.bh-name')!;
+  const mobile = header.querySelector('.mh-word')!;
+  const back = document.createElement('a');
+  back.href = '#content';
+  back.className = 'back-to-choices';
+  back.textContent = 'К вариантам ↓';
+  const preview = document.createElement('span');
+  preview.className = 'brand-preview';
+  desktop.after(preview, back);
+  const mobilePreview = preview.cloneNode() as HTMLElement;
+  const mobileBack = back.cloneNode(true) as HTMLElement;
+  mobile.closest('a')!.after(mobilePreview, mobileBack);
+
+  for (const [selector, id, question] of [
+    ['.cats .blueberry', 'sample-blueberry', '16'],
+    ['.site-footer', 'sample-footer', '18'],
+  ] as const) {
+    const target = document.querySelector<HTMLElement>(selector)!;
+    target.id = id;
+    const link = back.cloneNode() as HTMLAnchorElement;
+    link.href = '#choice-' + question;
+    link.textContent = 'К вопросу ' + question;
+    if (question === '16') target.after(link);
+    else target.prepend(link);
+  }
+
+  const tree = choices.querySelector<HTMLDialogElement>('#tree-preview')!;
+  const bear = header.querySelector<HTMLButtonElement>('.bh-logo')!;
+  const placeholder = document.createElement('span');
+  choices.querySelector('.try-tree')!.addEventListener('click', () => {
+    placeholder.style.height = bear.offsetHeight + 'px';
+    placeholder.className = 'bh-logo';
+    bear.replaceWith(placeholder);
+    tree.append(bear);
+    tree.showModal();
+  });
+  tree.addEventListener('close', () => placeholder.replaceWith(bear));
+
   function combine() {
     const picked = [...choices.querySelectorAll<HTMLInputElement>('input:checked')];
+    const get = (name:string) => picked.find(input => input.name === name);
     const codes = picked.map(input => input.value).join(', ');
-    summary.querySelector('output')!.value = codes;
-    result.querySelector('h2')!.textContent = 'Ваш выбор · ' + codes;
-    result.querySelector('div')!.replaceChildren(...picked.map(input => input.closest('label')!.lastElementChild!.cloneNode(true)));
-    result.hidden = summary.hidden = !codes;
+    choices.querySelector('output')!.value = codes || 'Пока ничего не выбрано';
+    bar.hidden = !codes;
+    for (const link of [back, mobileBack]) link.hidden = !codes;
+    bar.querySelector<HTMLElement>('a')!.hidden = !['logo', 'medal', 'turn'].some(get);
+    const logo = get('logo')?.closest('label')?.querySelector('.sample');
+    const design = get('medal')?.closest('label')?.querySelector('.coin') ?? document.querySelector('.coins .coin')!;
+    const medal = get('turn') || get('medal') ? design : null;
+    for (const box of [preview,mobilePreview]) {
+      box.replaceChildren();
+      if (medal) {
+        const coin = medal.cloneNode(true) as HTMLElement;
+        coin.dataset.turn = get('turn')?.value ?? '15А';
+        box.append(coin);
+      }
+      if (logo) box.append(logo.cloneNode(true));
+    }
+    header.classList.toggle('has-brand',!!logo);
+    tree.classList.toggle('long-fall',get('q19')?.value === '19Б');
+    for (const img of choices.querySelectorAll<HTMLImageElement>('[data-turn^="15"] img'))
+      img.src = design.querySelector('img')!.src;
   }
   choices.addEventListener('change', combine);
+  choices.querySelector('#clear-choices')!.addEventListener('click', () => {
+    for (const input of choices.querySelectorAll<HTMLInputElement>('input:checked')) input.checked = false;
+    combine();
+    document.querySelector('#content')!.scrollIntoView();
+  });
   window.addEventListener('pageshow', combine);
+  combine();
 </script>
-
-<style>
-  #choices{margin-top:20px}
-  .summary{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px;position:sticky;top:0;z-index:1;background:var(--navy);color:white;padding:10px;border-radius:10px;font-weight:700}
-  output{color:var(--gold)}
-  section{margin-bottom:26px;scroll-margin-top:90px}
-  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .medal .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .text .grid{grid-template-columns:1fr}
-  label,figure{background:white;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
-  label{display:flex;align-items:center;gap:12px;padding:12px;border:3px solid transparent;cursor:pointer;scroll-margin-top:90px}
-  label:has(:checked){border-color:var(--blue-d);background:var(--paper)}
-  label b{display:flex;gap:6px;align-items:center;color:var(--navy)}
-  input{width:20px;height:20px;accent-color:var(--blue-d)}
-  .medal label{flex-direction:column;gap:0}
-  .medal img{width:130px}
-  .logo img{min-width:0;width:100%}
-  #combination div{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;text-align:center}
-  #combination img[src*="medal"]{width:22%;max-width:130px;order:-1}
-  #combination img[src*="logo"]{width:72%}
-  #combination span{width:100%;padding:10px;background:var(--gold);border-radius:8px}
-  video,.samples img{width:100%;display:block;aspect-ratio:1080/1848}
-  .samples,.berries{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .berries img{aspect-ratio:4/3;width:100%;object-fit:cover}
-  figcaption{font-size:18px;font-weight:700;text-align:center}
-  @media(max-width:700px){
-    .grid,.samples,.films{grid-template-columns:1fr}
-    .medal .grid,.berries{grid-template-columns:repeat(2,minmax(0,1fr))}
-    label{padding:9px;gap:8px}
-    .text label{align-items:flex-start}
-    .summary{font-size:16px}
-  }
-</style>

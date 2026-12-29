@@ -19,7 +19,7 @@ const traits = [
   ['🫐','Ягода',b.berry],
   ['🧪','Наблюдения в Беларуси',b.observation],
   ['🌿','Куст',b.plant],
-  ['🧺','Сбор урожая',b.harvest],
+  ['🧺','Что учесть',b.note],
   ['🪴','Размножение',b.method === 'vitro' ? 'In vitro, из части растения в лаборатории' : 'Черенкование'],
 ];
 const catalog = url('catalog/golubika/');
@@ -28,7 +28,7 @@ const product = {
   description:b.summary, image:new URL(b.photo, Astro.site).href, category:'Саженцы голубики',
 };
 ---
-<Layout title={`Голубика ${b.name} (${b.original})`} description={b.summary} active="catalog">
+<Layout title={`Голубика ${b.name} (${b.original})`} description={b.summary} active="blueberry">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(product)} />
   <nav class="crumbs" aria-label="Хлебные крошки"><a href={url()}>Главная</a> / <a href={catalog}>Голубика</a> / {b.name}</nav>
   <div class="sortcard">

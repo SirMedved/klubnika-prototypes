@@ -8,3 +8,24 @@ import { url } from '../lib/site';
     <image href={url('nursery/roots.webp')} width="960" height="1280" clip-path="url(#root-clip)" />
   </symbol>
 </svg>
+<dialog id="root-detail" aria-labelledby="root-title">
+  <form method="dialog"><button class="btn btn-blue">Закрыть</button></form>
+  <h2 id="root-title">Рассада клубники</h2>
+  <svg role="img" aria-label="Корни рассады оплели ком земли"><use href="#nursery-root" /></svg>
+  <p>Пример саженца из стаканчика объёмом 0,4 л.</p>
+</dialog>
+
+<style>
+  dialog{margin:auto;padding:16px;width:min(94vw,480px);max-height:94dvh;border:0;border-radius:var(--radius);background:var(--paper);color:var(--tx)}
+  dialog::backdrop{background:#101a29aa}
+  dialog form{text-align:right}
+  dialog h2{font-size:22px}
+  dialog svg{display:block;width:100%;height:min(110vw,575px,58dvh);margin:8px auto}
+</style>
+
+<script>
+  const detail = document.querySelector<HTMLDialogElement>('#root-detail');
+  document.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.closest('.root-button')) detail?.showModal();
+  });
+</script>

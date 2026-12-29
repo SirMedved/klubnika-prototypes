@@ -121,6 +121,7 @@ const fruit = [
     logo.setAttribute('aria-label', logo.title);
   }
   logo.onclick = () => {
+    if (logo.disabled) return;
     const paused = !logo.classList.contains('paused');
     pause(paused);
     try { sessionStorage.setItem('bear.paused', String(paused)); } catch { /* page only */ }
@@ -129,7 +130,10 @@ const fruit = [
   function syncMotion() {
     let saved = false;
     try { saved = sessionStorage.getItem('bear.paused') === 'true'; } catch { /* page only */ }
-    pause(reduce.matches || saved || document.body.classList.contains('motion-paused'));
+    logo.disabled = reduce.matches || document.body.classList.contains('motion-paused');
+    pause(logo.disabled || saved);
+    if (logo.disabled) logo.title = 'Анимация отключена';
+    logo.setAttribute('aria-label', logo.title);
   }
   reduce.addEventListener('change', syncMotion);
   document.addEventListener('motionchange', syncMotion);

@@ -83,17 +83,25 @@ test('help fits a phone and decoration stays outside the reading area after resi
   await page.keyboard.press('Escape');
   await page.locator('.sortcard').scrollIntoViewIfNeeded();
   expect((await help.boundingBox())!.y + box.height).toBeLessThanOrEqual((await page.locator('main').boundingBox())!.y);
-  await expect(page.locator('#berryField')).toBeHidden();
-  await page.setViewportSize({width:1600,height:900});
-  await expect(page.locator('#berryField')).toBeVisible();
-  await expect.poll(() => page.evaluate(() => {
-    const c = document.querySelector<HTMLCanvasElement>('#berryField')!;
-    const ctx = c.getContext('2d')!;
-    const rect = document.querySelector('.page')!.getBoundingClientRect();
-    const x = Math.ceil(rect.left * c.width / innerWidth);
-    const w = Math.floor(rect.width * c.width / innerWidth);
-    return [ctx.getImageData(x,0,w,c.height).data.some(Boolean), ctx.getImageData(0,0,x,c.height).data.some(Boolean)];
-  })).toEqual([false,true]);
+  const field = page.locator('#berryField');
+  for (const width of [320,390,1280,1440]) {
+    await page.setViewportSize({width,height:800});
+    await page.locator('.sortcard').scrollIntoViewIfNeeded();
+    await expect(field).toBeVisible();
+    await expect.poll(() => field.evaluate((c: HTMLCanvasElement) => {
+      const ctx = c.getContext('2d')!;
+      const rect = document.querySelector('.page')!.getBoundingClientRect();
+      const scale = c.width / document.documentElement.clientWidth;
+      const start = Math.ceil(rect.left * scale), end = Math.floor(rect.right * scale);
+      if (!start) return false;
+      const visible = (x:number, w:number) => ctx.getImageData(x,0,w,c.height).data.some(Boolean);
+      return [visible(0,start), visible(start,end-start), visible(end,c.width-end)];
+    })).toEqual([true,false,true]);
+    const snapshot = () => field.evaluate((c:HTMLCanvasElement) => c.toDataURL());
+    const before = await snapshot();
+    await expect.poll(async () => await snapshot() !== before).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
 });
 
 test('Aprica can be ordered, unknown saved varieties cannot contribute', async ({page}) => {

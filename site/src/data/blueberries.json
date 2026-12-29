@@ -15,8 +15,10 @@
     "license": "unverified",
     "observation": "В Ганцевичах в разные годы средняя масса ягоды составляла от 1,4 до 2,2 г.",
     "additionalSources": [
-      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499"
-    ]
+      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499",
+      "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777"
+    ],
+    "note": "Ягоды легко снимать с веток. Сорт подходит и для заготовок."
   },
   {
     "name": "Река",
@@ -29,12 +31,14 @@
     "source": "https://extension.psu.edu/blueberry-variety-selection-in-the-home-fruit-planting",
     "photoPage": "https://www.matysiak.com.pl/p782,borowka-amerykanska-reka-sadzonka-1-roczna.html",
     "credit": "Szkółka Matysiak",
-    "summary": "У Реки некрупные ягоды с пряным привкусом.",
+    "summary": "У Реки некрупные ягоды с пряным привкусом и кислинкой.",
     "license": "unverified",
     "observation": "В Ганцевичах в разные годы средняя масса ягоды составляла от 1,6 до 2,1 г.",
     "additionalSources": [
-      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499"
-    ]
+      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499",
+      "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777"
+    ],
+    "note": "Из этих ягод удобно делать заготовки."
   },
   {
     "name": "Патриот",
@@ -47,14 +51,16 @@
     "additionalSources": [
       "https://extension.psu.edu/blueberry-variety-selection-in-the-home-fruit-planting",
       "https://www.sadzonkiborowki.pl/en",
-      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499"
+      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499",
+      "https://extension.rutgers.edu/fs419"
     ],
     "source": "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777",
     "photoPage": "https://www.matysiak.com.pl/k98,rosliny-owocowe-borowka-amerykanska-patriot.html",
     "credit": "Szkółka Matysiak",
     "summary": "У Патриота крупные плотные ягоды. Самые крупные обычно снимают в начале сбора.",
     "license": "unverified",
-    "observation": "В Ганцевичах в разные годы средняя масса ягоды составляла от 1,8 до 3,0 г."
+    "observation": "В Ганцевичах в разные годы средняя масса ягоды составляла от 1,8 до 3,0 г.",
+    "note": "У спелых ягод выраженный аромат. Их особенно приятно есть прямо с куста."
   },
   {
     "name": "Ханна Чойс",
@@ -71,7 +77,8 @@
     "photoPage": "https://www.matysiak.com.pl/p93,borowka-amerykanska-hannah-s-choice.html",
     "credit": "Szkółka Matysiak",
     "summary": "У Ханны Чойс очень сладкие ягоды с выраженным ароматом.",
-    "license": "unverified"
+    "license": "unverified",
+    "note": "Сорт подходит для домашнего сада. Урожай умеренный, ягоды особенно хороши свежими."
   },
   {
     "name": "Блюкроп",
@@ -87,11 +94,13 @@
     "credit": "Haley Sater, University of Maryland",
     "summary": "Плотные ягоды Блюкропа приобретают насыщенный вкус, когда полностью созреют на кусте.",
     "license": "unverified",
-    "harvest": "Ягоды созревают постепенно.",
     "observation": "В Ганцевичах в разные годы средняя масса ягоды составляла от 1,5 до 2,6 г.",
     "additionalSources": [
-      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499"
-    ]
+      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499",
+      "https://extension.rutgers.edu/fs419",
+      "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777"
+    ],
+    "note": "Собирайте в несколько приёмов. Кусты плодоносят стабильно, у спелых ягод лёгкий аромат."
   },
   {
     "name": "Блюголд",
@@ -104,13 +113,15 @@
     "priceByn": 13,
     "additionalSources": [
       "https://www.sadzonkiborowki.pl/en",
-      "https://superborowka.pl/pobierz/superborowka-catalogue-en.pdf#page=4"
+      "https://superborowka.pl/pobierz/superborowka-catalogue-en.pdf#page=4",
+      "https://extension.rutgers.edu/fs419"
     ],
     "source": "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777",
     "photoPage": "https://www.matysiak.com.pl/k96,rosliny-owocowe-borowka-amerykanska-bluegold.html",
     "credit": "Szkółka Matysiak",
-    "summary": "У Блюголда при сборе на ягодах иногда остаются плодоножки.",
-    "license": "unverified"
+    "summary": "Блюголд хорошо переносит зиму. Куст разрастается в стороны.",
+    "license": "unverified",
+    "note": "При сборе ягоды иногда отрываются вместе с плодоножкой."
   },
   {
     "name": "Дениз Блю",
@@ -127,9 +138,11 @@
     "observation": "В Ганцевичах в разные годы средняя масса ягоды составляла от 1,2 до 3,0 г.",
     "additionalSources": [
       "https://doi.org/10.29235/1029-8940-2018-63-4-486-499",
-      "https://www.blueberry.by/blueberry/%D0%B3%D0%BE%D0%BB%D1%83%D0%B1%D0%B8%D0%BA%D0%B0-denise-blue-%28%D0%B4%D0%B5%D0%BD%D0%B8%D1%81-%D0%B1%D0%BB%D1%8E%29"
+      "https://www.blueberry.by/blueberry/%D0%B3%D0%BE%D0%BB%D1%83%D0%B1%D0%B8%D0%BA%D0%B0-denise-blue-%28%D0%B4%D0%B5%D0%BD%D0%B8%D1%81-%D0%B1%D0%BB%D1%8E%29",
+      "https://superborowka.pl/borowka-amerykanska/denise-blue/"
     ],
-    "plant": "Куст компактный."
+    "plant": "Куст компактный.",
+    "note": "В польском питомнике Superborówka ягоды поспевают примерно на неделю позже Блюкропа."
   },
   {
     "name": "Нортланд",
@@ -147,7 +160,8 @@
     "observation": "В Ганцевичах в разные годы средняя масса ягоды составляла от 0,9 до 1,7 г.",
     "additionalSources": [
       "https://doi.org/10.29235/1029-8940-2018-63-4-486-499"
-    ]
+    ],
+    "note": "У взрослого куста высота около метра. Гибкие ветви хорошо выдерживают тяжесть снега."
   },
   {
     "name": "Блюджей",
@@ -162,7 +176,11 @@
     "photoPage": "https://www.matysiak.com.pl/k102,rosliny-owocowe-borowka-amerykanska-bluejay.html",
     "credit": "Szkółka Matysiak",
     "summary": "Первые спелые ягоды Блюджея долго держатся на кусте. Со сбором можно подождать, пока поспеют остальные.",
-    "license": "unverified"
+    "license": "unverified",
+    "note": "Вкус мягкий. Ягоды едят свежими и используют для заготовок.",
+    "additionalSources": [
+      "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777"
+    ]
   },
   {
     "name": "Норт Блю",
@@ -179,8 +197,10 @@
     "license": "unverified",
     "observation": "В Ганцевичах в разные годы средняя масса ягоды составляла от 1,6 до 2,5 г.",
     "additionalSources": [
-      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499"
-    ]
+      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499",
+      "https://extension.umn.edu/fruit/growing-blueberries-home-garden"
+    ],
+    "note": "Ягоды тёмно-синие и плотные. Куст шире своей высоты, примерно 90 см в высоту и 120 см в ширину."
   },
   {
     "name": "Элизабет",
@@ -198,7 +218,8 @@
     "observation": "В Ганцевичах в разные годы средняя масса ягоды составляла от 1,4 до 2,5 г.",
     "additionalSources": [
       "https://doi.org/10.29235/1029-8940-2018-63-4-486-499"
-    ]
+    ],
+    "note": "Ягоды особенно хороши свежими. Куст сильно разрастается в стороны, при посадке ему стоит оставить побольше места."
   },
   {
     "name": "Нельсон",
@@ -217,7 +238,8 @@
     "observation": "В Ганцевичах в разные годы средняя масса ягоды составляла от 1,5 до 2,4 г.",
     "additionalSources": [
       "https://doi.org/10.29235/1029-8940-2018-63-4-486-499"
-    ]
+    ],
+    "note": "Сорт хорошо переносит холода. Ягоды особенно хороши свежими."
   },
   {
     "name": "Джерси",
@@ -235,8 +257,11 @@
     "license": "unverified",
     "observation": "В Ганцевичах в разные годы средняя масса ягоды составляла от 0,6 до 1,6 г.",
     "additionalSources": [
-      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499"
-    ]
+      "https://doi.org/10.29235/1029-8940-2018-63-4-486-499",
+      "https://extension.rutgers.edu/fs419",
+      "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777"
+    ],
+    "note": "Спелые ягоды хорошо хранятся и подходят для заготовок."
   },
   {
     "name": "Цукер Траубе",
@@ -251,7 +276,8 @@
     "photoPage": "https://www.zahradnictvi-spomysl.cz/kanadska-boruvka-zuckertraube/",
     "credit": "Zahradnictví Spomyšl",
     "summary": "У Цукер Траубе сладкие сочные ягоды с лёгким привкусом винограда.",
-    "license": "unverified"
+    "license": "unverified",
+    "note": "Куст вырастает примерно до 1,2–1,5 м и занимает столько же места в ширину. Весной на нём появляются белые или розоватые цветки."
   },
   {
     "name": "Легаси",
@@ -264,12 +290,14 @@
     "priceByn": 13,
     "additionalSources": [
       "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777",
-      "https://www.polskaborowka.eu/en/pb-varieties-en/"
+      "https://www.polskaborowka.eu/en/pb-varieties-en/",
+      "https://extension.rutgers.edu/fs419"
     ],
     "source": "https://extension.psu.edu/blueberry-variety-selection-in-the-home-fruit-planting",
     "photoPage": "https://extension.umd.edu/resource/blueberry-cultivars-maryland-and-greater-mid-atlantic-region-fs-2025-0777",
     "credit": "Haley Sater, University of Maryland",
     "summary": "У Легаси ягоды поспевают постепенно. Собирать их можно долго.",
-    "license": "unverified"
+    "license": "unverified",
+    "note": "Сладкие ароматные ягоды с плотной мякотью хорошо хранятся после сбора."
   }
 ]

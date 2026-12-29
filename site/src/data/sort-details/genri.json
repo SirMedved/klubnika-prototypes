@@ -9,15 +9,17 @@
       "what": "спелые ягоды",
       "file": "spring.jpg",
       "license": "unverified"
-    },
+    }
+  ],
+  "summary": "У Генри крупные кисло-сладкие ягоды. По мере созревания они становятся красными или малиново-красными.",
+  "plant": "Куст компактный, с тёмно-зелёными листьями.",
+  "archivedPhotos": [
     {
-      "file": "fruit.jpg",
+      "file": "archive/fruit.jpg",
       "credit": "agronomvip.ru",
       "source_page": "https://agronomvip.ru/sazhency/plodovye-kustarniki/klubnika/klubnika-genri/",
       "what": "спелые ягоды",
       "license": "unverified"
     }
-  ],
-  "summary": "У Генри крупные кисло-сладкие ягоды. По мере созревания они становятся красными или малиново-красными.",
-  "plant": "Куст компактный, с тёмно-зелёными листьями."
+  ]
 }

@@ -52,7 +52,7 @@ const fullTitle = title.includes('Клубника-Минск') ? title : `${tit
   </dialog>}
   {(active === 'home' || active === 'catalog') && <Roots />}
   <Header active={active} />
-  <div class="page">
+  <div class="page" data-browse={active === "catalog" || active === "blueberry" ? "true" : undefined}>
     <main id="content">
       <slot />
     </main>
@@ -67,6 +67,6 @@ const fullTitle = title.includes('Клубника-Минск') ? title : `${tit
 </html>
 
 <style is:global>
-  /* колонка идёт в разметке после main (контент важнее для читалок и мобилы), на десктопе слева */
+  @media (max-width:1000px){ .page[data-browse] > .cats{grid-row:1} }
   @media (min-width:1001px){ .page > .cats{grid-column:1;grid-row:1} .page > main{grid-column:2;grid-row:1} }
 </style>

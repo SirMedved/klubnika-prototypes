@@ -10,16 +10,18 @@
       "what": "спелые ягоды",
       "file": "spring.jpg",
       "license": "unverified"
-    },
-    {
-      "credit": "Vissers Aardbeiplanten",
-      "source_page": "https://netetrade.com/app/media/vissers-aardbeiplanten/files/V65V03_GB.pdf#page=24",
-      "what": "куст с ягодами",
-      "file": "reviewed-1.jpg",
-      "license": "unverified"
     }
   ],
   "summary": "У Элли рано поспевают плотные красные ягоды.",
   "berry": "Зелёные листочки у плодоножки заметно приподняты.",
-  "plant": "Листья светло-зелёные."
+  "plant": "Листья светло-зелёные.",
+  "archivedPhotos": [
+    {
+      "credit": "Vissers Aardbeiplanten",
+      "source_page": "https://netetrade.com/app/media/vissers-aardbeiplanten/files/V65V03_GB.pdf#page=24",
+      "what": "куст с ягодами",
+      "file": "archive/reviewed-1.jpg",
+      "license": "unverified"
+    }
+  ]
 }

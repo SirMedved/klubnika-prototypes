@@ -16,11 +16,12 @@ export const CONTACTS = {
 
 export { DELIVERY, VARIETY_RULE, POST_PAYMENT } from './delivery';
 
-export type NavId = 'home' | 'catalog' | 'order' | 'faq' | 'about' | 'cart' | 'prototypes';
+export type NavId = 'home' | 'catalog' | 'blueberry' | 'order' | 'faq' | 'about' | 'cart' | 'prototypes';
 
 export const NAV: readonly { id: NavId; label: string; path: string }[] = [
   { id: 'home', label: 'Главная', path: '' },
-  { id: 'catalog', label: 'Каталог', path: 'catalog/' },
+  { id: 'catalog', label: 'КЛУБНИКА', path: 'catalog/' },
+  { id: 'blueberry', label: 'ГОЛУБИКА', path: 'catalog/golubika/' },
   { id: 'order', label: 'Доставка', path: 'order/' },
   { id: 'faq', label: 'Вопросы', path: 'faq/' },
   { id: 'about', label: 'О нас', path: 'about/' },

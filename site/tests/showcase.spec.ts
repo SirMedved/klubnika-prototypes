@@ -58,6 +58,7 @@ test('manual nursery gallery, playback and pause', async ({page}) => {
   const buttons = page.locator('#heroDots button');
   const current = page.locator('#heroAcc figure:visible');
   await expect(buttons).toHaveCount(6);
+  expect(await buttons.last().evaluate(b => Math.round(b.getBoundingClientRect().right - b.parentElement!.getBoundingClientRect().right))).toBe(0);
   const photos = [
     [/\/nursery\/fair\.webp$/, 'Наш питомник на ярмарке. Знакомим покупателей с сортами клубники и помогаем выбрать рассаду.'],
     [/\/_astro\/plant\./, 'Наша плантация под Минском'],
@@ -120,7 +121,7 @@ test('spring controls, real roots and reduced motion', async ({page}) => {
   const root = page.locator('tr[data-name="априка"] .roots');
   await expect(root).toBeVisible();
   expect(await root.evaluate(el => (el as SVGGraphicsElement).getBBox().height)).toBeGreaterThan(30);
-  await expect(page.locator('tr[data-item] .product span + .roots')).toHaveCount(99);
+  await expect(page.locator('tr[data-item] .product + button .roots')).toHaveCount(99);
   await page.emulateMedia({ reducedMotion:'reduce' });
   await expect(pause).toBeHidden();
   await expect(page.locator('.bh-logo .tree')).toHaveCSS('animation-name','none');
@@ -128,5 +129,95 @@ test('spring controls, real roots and reduced motion', async ({page}) => {
   await expect(ticker).toHaveCSS('animation-name','none');
   await expect(page.locator('nav.main a').first()).toHaveCSS('animation-name','none');
   await page.goto('cart/');
-  await expect(page.locator('.crop-links [aria-current]')).toHaveCount(0);
+  await expect(page.locator('nav.main [aria-current]')).toHaveText('Корзина', {useInnerText:true});
+});
+
+test('root ball opens large enough to inspect, without following the variety link', async ({page}) => {
+  await page.goto('catalog/?q=Априка');
+  for (const selector of ['tr[data-item]', 'article.pcard']) {
+    const trigger = page.locator(selector+':visible').getByRole('button',{name:/корни/i});
+    const name = page.locator(selector+':visible').locator('.product span, .name');
+    const label = (await name.boundingBox())!, button = (await trigger.boundingBox())!;
+    expect(button.x).toBeGreaterThan(label.x + label.width);
+    expect(Math.abs(button.y + button.height/2 - label.y - label.height/2)).toBeLessThan(2);
+    await trigger.click();
+    const modal = page.getByRole('dialog',{name:/рассада/i});
+    await expect(modal).toBeVisible();
+    expect((await modal.locator('svg').boundingBox())!.width).toBeGreaterThan(220);
+    await modal.getByRole('button',{name:'Закрыть'}).click();
+    await expect(trigger).toBeFocused();
+    await page.getByRole('button',{name:'Фото'}).click();
+  }
+});
+
+test('both catalogs identify the active crop on details without duplicate navigation', async ({page}) => {
+  for (const [path, name] of [['golubika/duke', 'ГОЛУБИКА'],['rannie/fler','КЛУБНИКА']] as const) {
+    await page.goto('catalog/' + path + '/');
+    await expect(page.locator('nav.main [aria-current]')).toHaveText(name);
+    await expect(page.locator('.spring a')).toHaveCount(0);
+    await expect(page.locator('nav.main a')).toHaveCount(8);
+  }
+});
+
+test('the category outlines move and the announcement can be read in full on pause', async ({page}) => {
+  await page.goto('catalog/');
+  const cats = page.locator('.cats .cat');
+  const outlines = () => cats.evaluateAll(nodes => nodes.map(n => getComputedStyle(n,'::before').offsetDistance));
+  const before = await outlines();
+  expect(before).toHaveLength(6);
+  await expect.poll(async () => (await outlines()).every((v,i) => v !== before[i])).toBe(true);
+  await expect(cats.first()).toHaveCSS('background-color','rgb(236, 203, 96)');
+  await expect(cats.nth(1)).toHaveCSS('background-color','rgb(67, 133, 190)');
+  expect((await cats.last().boundingBox())!.y).toBeLessThan((await page.locator('main').boundingBox())!.y + 800);
+  const pause = page.locator('#pause-motion');
+  await pause.click();
+  const track = page.locator('.track');
+  await expect(track.locator('span:visible')).toHaveText('Уважаемые друзья! Мы начинаем приём предзаказов на рассаду клубники и голубики на весну 2027 года. Выбирайте сорта для своей грядки.');
+  expect(await track.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  for (const mode of ['pause','reduce']) {
+    if (mode === 'reduce') {
+      await pause.click();
+      await page.emulateMedia({reducedMotion:'reduce'});
+    }
+    await expect(page.locator('#berryField')).toBeHidden();
+    expect(await cats.evaluateAll(nodes => nodes.map(n => n.getAnimations({subtree:true}).length))).toEqual([0,0,0,0,0,0]);
+  }
+});
+
+test('postal terms and the telephone order line are easy to find', async ({page}) => {
+  await page.goto('order/');
+  const fifth = page.locator('.steps .s').nth(4);
+  await expect(fifth.locator('strong')).toHaveText('Приём заказов');
+  await expect(fifth.locator('a')).toHaveAttribute('href','tel:+375291803282');
+  const post = page.locator('.cards3 .c',{hasText:'Белпочта'}).locator('dd strong');
+  await expect(post).toHaveText(['(полные коробки по 30 кустов)', '(Одна коробка на 30 кустов оплачивается наложенным платежом. От двух коробок об оплате договоримся по телефону.)']);
+  for (const el of [fifth.locator('strong'), post.first(), post.last()]) {
+    await expect(el).toHaveCSS('font-weight','800');
+    await expect(el).toHaveCSS('color','rgb(28, 27, 26)');
+  }
+  await expect(page.locator('figure:has(img[src*="pickup"]) figcaption')).toHaveText('Привезли коробки с рассадой на почту');
+  await fits(page);
+});
+
+test('nursery story opens the same photo and the ticker completes a seamless cycle', async ({page}) => {
+  await page.goto('');
+  await page.locator('.intro .root-button').click();
+  await expect(page.locator('#root-detail')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.evaluate(() => document.fonts.ready);
+  const positions = await page.locator('.track').evaluate(track => {
+    const [first, next] = [...track.querySelectorAll('span')];
+    const animations = track.getAnimations({subtree:true});
+    const at = (fraction:number) => {
+      for (const a of animations) {
+        a.pause();
+        a.currentTime = Number(a.effect!.getTiming().duration) * fraction;
+      }
+      return [first!.getBoundingClientRect().left, next!.getBoundingClientRect().left];
+    };
+    return [at(0),at(.5),at(.99999)];
+  });
+  const [start,middle,end] = positions;
+  expect(middle![0]).toBeLessThan(start![0]! - 500);
+  expect(Math.abs(end![1]! - start![0]!)).toBeLessThan(1);
 });
