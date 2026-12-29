@@ -57,10 +57,9 @@ test('manual nursery gallery, playback and pause', async ({page}) => {
   await page.goto('');
   const buttons = page.locator('#heroDots button');
   const current = page.locator('#heroAcc figure:visible');
-  await expect(buttons).toHaveCount(6);
-  expect(await buttons.last().evaluate(b => Math.round(b.getBoundingClientRect().right - b.parentElement!.getBoundingClientRect().right))).toBe(0);
+  await expect(buttons).toHaveCount(5);
+  expect(await buttons.last().evaluate(b => Math.abs(b.getBoundingClientRect().right - b.parentElement!.getBoundingClientRect().right))).toBeLessThan(.5);
   const photos = [
-    [/\/nursery\/fair\.webp$/, 'Наш питомник на ярмарке. Знакомим покупателей с сортами клубники и помогаем выбрать рассаду.'],
     [/\/_astro\/plant\./, 'Наша плантация под Минском'],
     [/\/nursery\/pots\.webp$/, 'Рассада Мурано в стаканчиках по 0,4 л. Видно, как корни оплели ком земли.'],
     [/\/_astro\/boxes\./, 'Коробки с рассадой перед отправкой'],
@@ -71,6 +70,15 @@ test('manual nursery gallery, playback and pause', async ({page}) => {
     await expect(current.locator('figcaption')).toHaveText(caption);
     await expect.poll(() => current.locator('img').evaluate((img: HTMLImageElement) => img.currentSrc)).toMatch(source);
     await expect.poll(() => current.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await current.locator('button').click();
+    const zoom = page.locator('#gallery-view');
+    await expect(zoom).toBeVisible();
+    await expect(zoom.locator('img')).toHaveAttribute('src', source);
+    await expect(zoom.locator('.caption')).toHaveText(caption);
+    await zoom.locator('img').evaluate((img:HTMLImageElement)=>img.decode());
+    const renderedWidth = (img:HTMLImageElement) => Math.min(img.clientWidth,img.clientHeight*img.naturalWidth/img.naturalHeight);
+    expect(await zoom.locator('img').evaluate(renderedWidth)).toBeGreaterThan(await current.locator('img').evaluate(renderedWidth));
+    await page.keyboard.press('Escape');
     await fits(page);
   }
   await buttons.last().click();
@@ -93,7 +101,7 @@ test('manual nursery gallery, playback and pause', async ({page}) => {
   await expect(video).toHaveJSProperty('paused',false);
   await buttons.first().click();
   await expect(video).toHaveJSProperty('paused',true);
-  await expect(current).toContainText('Наш питомник на ярмарке');
+  await expect(current).toContainText('Наша плантация под Минском');
 });
 
 test('legacy cart uses current fruiting labels and excludes newly retired plants', async ({page}) => {
@@ -123,11 +131,11 @@ test('spring controls, real roots and reduced motion', async ({page}) => {
   expect(await root.evaluate(el => (el as SVGGraphicsElement).getBBox().height)).toBeGreaterThan(30);
   await expect(page.locator('tr[data-item] .product + button .roots')).toHaveCount(99);
   await page.emulateMedia({ reducedMotion:'reduce' });
-  await expect(pause).toBeHidden();
-  await expect(page.locator('.bh-logo .tree')).toHaveCSS('animation-name','none');
-  await expect(page.locator('#berryField')).toBeHidden();
-  await expect(ticker).toHaveCSS('animation-name','none');
-  await expect(page.locator('nav.main a').first()).toHaveCSS('animation-name','none');
+  await expect(pause).toBeVisible();
+  await expect(page.locator('.bh-logo .tree')).toHaveCSS('animation-name','shake');
+  await expect(page.locator('#berryField')).toBeVisible();
+  await expect(ticker).toHaveCSS('animation-name','spring-scroll');
+  await expect(page.locator('nav.main a').first()).toHaveCSS('animation-name','spring-press');
   await page.goto('cart/');
   await expect(page.locator('nav.main [aria-current]')).toHaveText('Корзина', {useInnerText:true});
 });
@@ -151,7 +159,7 @@ test('root ball opens large enough to inspect, without following the variety lin
 });
 
 test('both catalogs identify the active crop on details without duplicate navigation', async ({page}) => {
-  for (const [path, name] of [['golubika/duke', 'ГОЛУБИКА'],['rannie/fler','КЛУБНИКА']] as const) {
+  for (const [path, name] of [['golubika/duke', 'Голубика'],['rannie/fler','Клубника']] as const) {
     await page.goto('catalog/' + path + '/');
     await expect(page.locator('nav.main [aria-current]')).toHaveText(name);
     await expect(page.locator('.spring a')).toHaveCount(0);
@@ -174,14 +182,13 @@ test('the category outlines move and the announcement can be read in full on pau
   const track = page.locator('.track');
   await expect(track.locator('span:visible')).toHaveText('Уважаемые друзья! Мы начинаем приём предзаказов на рассаду клубники и голубики на весну 2027 года. Выбирайте сорта для своей грядки.');
   expect(await track.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
-  for (const mode of ['pause','reduce']) {
-    if (mode === 'reduce') {
-      await pause.click();
-      await page.emulateMedia({reducedMotion:'reduce'});
-    }
-    await expect(page.locator('#berryField')).toBeHidden();
-    expect(await cats.evaluateAll(nodes => nodes.map(n => n.getAnimations({subtree:true}).length))).toEqual([0,0,0,0,0,0]);
-  }
+  await expect(page.locator('#berryField')).toBeHidden();
+  expect(await cats.evaluateAll(nodes => nodes.map(n => n.getAnimations({subtree:true}).length))).toEqual([0,0,0,0,0,0]);
+  await pause.click();
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(page.locator('#berryField')).toBeVisible();
+  const resumed = await outlines();
+  await expect.poll(async () => (await outlines()).every((v,i) => v !== resumed[i])).toBe(true);
 });
 
 test('postal terms and the telephone order line are easy to find', async ({page}) => {

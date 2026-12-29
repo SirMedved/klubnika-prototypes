@@ -63,7 +63,7 @@ test.describe('собранный сайт', () => {
   test('обзор показывает цены без технических меток и рекламы рынка', () => {
     const html = fs.readFileSync(path.join(DIST, 'catalog/index.html'), 'utf8');
     expect(html).toContain('Альба');
-    expect(html).toContain('2,50 руб');
+    expect(html).toContain('2,50 бел. руб');
     expect(html.replace(/<[^>]*>/g, ' ')).not.toMatch(/КСД|НСД|новинка|Показано сортов/);
     for (const f of pages) expect(fs.readFileSync(f, 'utf8'), f).not.toMatch(/КСД|НСД|>\s*О сорте\s*<|рынке в Дзержинске|рынок в Дзержинске/i);
   });
@@ -77,4 +77,13 @@ test.describe('собранный сайт', () => {
     expect(ld.offers.priceCurrency).toBe('BYN');
     expect(ld.offers.price).toBe('3.00');
   });
+});
+
+test('both strawberry price groups are shown in the catalogue and FAQ', () => {
+  for (const file of ['catalog/index.html','faq/index.html']) {
+    const html = fs.readFileSync(path.join(DIST, file), 'utf8');
+    for (const text of ['2,50 бел. руб. / 125 рос. руб.', '3,00 бел. руб. / 150 рос. руб.']) {
+      expect(html.replace(/<script[^>]*>.*?<\/script>/gs,'')).toContain(text);
+    }
+  }
 });

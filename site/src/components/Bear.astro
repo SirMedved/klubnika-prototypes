@@ -1,12 +1,12 @@
 ---
 import { url } from '../lib/site';
-// Colour, position on the tree, size, landing position.
+// Colour, position on the tree, size.
 const fruit = [
-  ['blue',169,50,16,146,135], ['red',198,23,21,188,140],
-  ['blue',228,19,15,222,145], ['red',250,30,22,266,138],
-  ['blue',215,56,17,206,128], ['red',189,66,21,180,123],
-  ['red',164,72,19,163,138], ['blue',231,83,16,238,131],
-  ['red',252,66,21,249,142], ['blue',273,54,15,286,132],
+  ['blue',169,50,16], ['red',198,23,21],
+  ['blue',228,19,15], ['red',250,30,22],
+  ['blue',215,56,17], ['red',189,66,21],
+  ['red',164,72,19], ['blue',231,83,16],
+  ['red',252,66,21], ['blue',273,54,15],
 ] as const;
 ---
 <button type="button" class="bh-logo" aria-label="Остановить анимацию медведя" title="Остановить анимацию медведя">
@@ -59,8 +59,8 @@ const fruit = [
       [186,84,-75]].map(([x,y,angle]) =>
       <use href="#sprig" transform={`translate(${x} ${y}) rotate(${angle})`}/>
     )}
-    {fruit.map(([kind,x,y,size,left,ground]) => (
-      <g class="fall" style={`--dx:${left-x}px;--dy:${ground-y}px`}>
+    {fruit.map(([kind,x,y,size]) => (
+      <g class="fall" data-x={x} data-y={y} data-size={size * 1.15}>
         {kind === 'red'
           ? <image href={url('berry.svg')} x={x} y={y} width={size * 1.15} height={size * 1.15}/>
           : <use href="#blueberry" x={x} y={y} width={size * 1.15} height={size * 1.15}/>}
@@ -88,9 +88,8 @@ const fruit = [
 </svg>
 </button>
 <style>
-  .scene {display:block;width:100%}
-  /* One 10 s clock. The branch settles at 1.5 s, then all fruit detach. */
-  .tree,.paw,.fall {animation:shake 10s ease-in-out infinite;transform-origin:221px 133px}
+  .scene {display:block;width:100%;overflow:visible;pointer-events:none}
+  .tree,.paw,.fall {animation:shake 5s ease-in-out infinite;transform-origin:221px 133px}
   .paw {animation-name:pull;transform-origin:122px 110px}
   .fall {animation-name:fall;transform-origin:0 0}
   .paused :is(.tree,.paw,.fall) {animation:none}
@@ -106,36 +105,54 @@ const fruit = [
   }
   @keyframes fall {
     0%,15% {transform:none;opacity:1;animation-timing-function:ease-in}
-    22.8%,25.8%,39% {transform:translate(var(--dx),var(--dy));opacity:1}
-    24% {transform:translate(var(--dx),calc(var(--dy) - 4px))}
-    45% {transform:translate(var(--dx),var(--dy));opacity:0}
-    45.3% {transform:none;opacity:0}
-    54%,100% {transform:none;opacity:1}
+    31% {transform:translate(var(--dx),var(--arc));opacity:1;animation-timing-function:ease-in}
+    72% {transform:translate(var(--dx),var(--dy));opacity:1}
+    74% {transform:translate(var(--dx),var(--dy));opacity:0}
+    75% {transform:none;opacity:0}
+    84%,100% {transform:none;opacity:1}
   }
 </style>
 <script>
   const logo = document.querySelector<HTMLButtonElement>('.bh-logo')!;
-  function pause(paused: boolean) {
+  const scene = logo.querySelector<SVGSVGElement>('.scene')!;
+  const fruit = scene.querySelectorAll<SVGGElement>('.fall');
+  // The keyframes run in viewBox coordinates. Keep landing points inside the screen gutters.
+  function setFlight() {
+    const rect = scene.getBoundingClientRect();
+    if (!rect.width || rect.bottom < 0) return;
+    const unit = rect.width / scene.viewBox.baseVal.width;
+    const width = document.documentElement.clientWidth;
+    const gutter = document.querySelector('.page')!.getBoundingClientRect().left;
+    let left = 0, right = 0;
+    fruit.forEach((berry, i) => {
+      const {x,y,size} = berry.dataset;
+      const index = Number(x) < 225 ? left++ : right++;
+      const lane = Math.min(80, gutter) * (.42 + index * .04);
+      // Spread the five arrivals per side, leaving time to return before the next shake.
+      berry.style.animationDelay = (index * 175) + 'ms';
+      const side = Number(x) < 225 ? lane : width - lane;
+      const dx = (side - rect.left) / unit + scene.viewBox.baseVal.x - Number(x) - Number(size)/2;
+      const dy = (innerHeight - rect.top) / unit - Number(y) - Number(size);
+      berry.style.setProperty('--dx', dx + 'px');
+      berry.style.setProperty('--dy', dy + 'px');
+      berry.style.setProperty('--arc', (105 - Number(y) + i * 6) + 'px');
+    });
+  }
+  new ResizeObserver(setFlight).observe(scene);
+  window.addEventListener('resize', setFlight);
+  window.addEventListener('scroll', setFlight, { passive: true });
+  document.fonts.ready.then(setFlight);
+  setFlight();
+
+  let stopped = false;
+  function syncBear() {
+    logo.disabled = document.body.classList.contains('motion-paused');
+    const paused = stopped || logo.disabled;
     logo.classList.toggle('paused', paused);
     logo.title = paused ? 'Включить анимацию медведя' : 'Остановить анимацию медведя';
     logo.setAttribute('aria-label', logo.title);
   }
-  logo.onclick = () => {
-    if (logo.disabled) return;
-    const paused = !logo.classList.contains('paused');
-    pause(paused);
-    try { sessionStorage.setItem('bear.paused', String(paused)); } catch { /* page only */ }
-  };
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  function syncMotion() {
-    let saved = false;
-    try { saved = sessionStorage.getItem('bear.paused') === 'true'; } catch { /* page only */ }
-    logo.disabled = reduce.matches || document.body.classList.contains('motion-paused');
-    pause(logo.disabled || saved);
-    if (logo.disabled) logo.title = 'Анимация отключена';
-    logo.setAttribute('aria-label', logo.title);
-  }
-  reduce.addEventListener('change', syncMotion);
-  document.addEventListener('motionchange', syncMotion);
-  syncMotion();
+  logo.onclick = () => { stopped = !stopped; syncBear(); };
+  document.addEventListener('motionchange', syncBear);
+  syncBear();
 </script>

@@ -9,7 +9,6 @@ import pickup from '../assets/photos/pickup.jpg';
 import boxes from '../assets/photos/boxes.jpg';
 
 const slides = [
-  { src: url('nursery/fair.webp'), cap: 'Наш питомник на ярмарке. Знакомим покупателей с сортами клубники и помогаем выбрать рассаду.', alt: 'Стенд питомника на ярмарке' },
   { src: plant, cap: 'Наша плантация под Минском', alt: 'Ряды рассады клубники на плантации' },
   { src: url('nursery/pots.webp'), cap: 'Рассада Мурано в стаканчиках по 0,4 л. Видно, как корни оплели ком земли.', alt: 'Саженцы в стаканчиках и с открытым земляным комом' },
   { src: boxes, cap: 'Коробки с рассадой перед отправкой', alt: 'Рассада в коробках с ячейками' },
@@ -28,13 +27,21 @@ const featured = FEATURED_SLUGS.map(sortBySlug);
               <source src={url('nursery/fair.webm')} type="video/webm" />
               <source src={url('nursery/fair.mp4')} type="video/mp4" />
             </video>
-          : typeof s.src === 'string'
+          : <button class="zoom-photo" type="button" aria-haspopup="dialog" aria-label={'Увеличить фото. ' + s.alt}>
+            {typeof s.src === 'string'
             ? <img src={s.src} alt={s.alt} loading={i === 0 ? 'eager' : 'lazy'} />
-            : <Image src={s.src} alt={s.alt} widths={[480, 900, 1400]} sizes="(max-width:1000px) 100vw, 880px" />}
+            : <Image src={s.src} alt={s.alt} widths={[480, 900, 1400]} sizes="(max-width:1000px) 100vw, 880px" loading={i === 0 ? 'eager' : 'lazy'} />}
+          </button>}
         <figcaption>{s.cap}</figcaption>
       </figure>
     ))}
   </div>
+  <dialog id="gallery-view" aria-label="Фото питомника">
+    <form method="dialog"><button class="btn btn-blue">Закрыть</button></form>
+    <p class="pan-tip">Сдвигайте фото в стороны, чтобы рассмотреть детали.</p>
+    <div class="enlarged" tabindex="0"><img alt="" /></div>
+    <p class="caption"></p>
+  </dialog>
   <div class="hero-dots" id="heroDots">
     {slides.map((s, i) => (
       <button type="button" aria-label={s.alt} aria-current={i === 0 ? 'true' : 'false'}>
@@ -73,7 +80,32 @@ const featured = FEATURED_SLUGS.map(sortBySlug);
   </div>
 </Layout>
 
+<style>
+  .zoom-photo{display:block;width:100%;border:0;cursor:zoom-in}
+  #gallery-view{margin:auto;border:0;border-radius:12px;padding:12px;background:var(--paper);width:min(96vw,1400px);max-height:96dvh}
+  #gallery-view form{text-align:right}
+  #gallery-view img{width:100%;height:68dvh;object-fit:contain;margin-block:8px}
+  .pan-tip{display:none}
+  @media(max-width:900px){
+    .pan-tip{display:block;font-size:15px;margin-top:8px}
+    .enlarged{overflow:auto;max-height:62dvh}
+    #gallery-view img{width:150vw;max-width:none;height:auto}
+  }
+  #gallery-view::backdrop{background:#101a29aa}
+</style>
 <script>
+  const zoom = document.querySelector<HTMLDialogElement>('#gallery-view')!;
+  document.querySelectorAll('.zoom-photo').forEach(button => button.addEventListener('click', () => {
+    const source = button.querySelector('img')!;
+    const image = zoom.querySelector('img')!;
+    image.alt = source.alt;
+    image.src = source.currentSrc || source.src;
+    image.srcset = source.srcset;
+    zoom.querySelector('.caption')!.textContent = button.nextElementSibling!.textContent;
+    zoom.showModal();
+    const view = zoom.querySelector('.enlarged')!;
+    view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2;
+  }));
   const slides = [...document.querySelectorAll<HTMLElement>('#heroAcc .slide')];
   const dots = [...document.querySelectorAll<HTMLButtonElement>('#heroDots button')];
   let cur = 0;

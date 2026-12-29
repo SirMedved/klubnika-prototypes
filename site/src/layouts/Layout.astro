@@ -36,7 +36,8 @@ const fullTitle = title.includes('Клубника-Минск') ? title : `${tit
   <slot name="head" />
 </head>
 <body
-  data-prices={JSON.stringify(SORTS.filter(s => s.status !== 'retired').map(s => [s.slug, s.priceByn]))}
+  data-demo={import.meta.env.PUBLIC_SITE_MODE !== 'production' ? 'true' : undefined}
+  data-prices={JSON.stringify(SORTS.filter(s => s.status !== 'retired').map(s => [s.slug, [s.priceByn, s.priceRub]]))}
   data-unavailable={JSON.stringify(Object.fromEntries(SORTS.filter(s => !isOrderable(s)).map(s => [s.slug, statusLabel(s)])))}>
   {active !== "cart" && <dialog id="deliveryPicker" aria-labelledby="pickerTitle">
     <form method="dialog">
@@ -50,7 +51,7 @@ const fullTitle = title.includes('Клубника-Минск') ? title : `${tit
       </div>
     </form>
   </dialog>}
-  {(active === 'home' || active === 'catalog') && <Roots />}
+  {(active === 'home' || active === 'catalog' || active === 'prototypes') && <Roots />}
   <Header active={active} />
   <div class="page" data-browse={active === "catalog" || active === "blueberry" ? "true" : undefined}>
     <main id="content">

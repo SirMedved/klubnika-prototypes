@@ -1,13 +1,13 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import CatalogView from '../../components/CatalogView.astro';
-import { SORTS } from '../../lib/sorts';
+import { SORTS, groupPrice } from '../../lib/sorts';
 import { url } from '../../lib/site';
 
 ---
-<Layout title="Каталог сортов клубники: цены и наличие" description={`Все сорта клубники питомника Клубника-Минск: цены от 2,50 руб за стаканчик ЗКС 0,4 л.`} active="catalog">
+<Layout title="Каталог сортов клубники: цены и наличие" description={`Все сорта клубники питомника Клубника-Минск. Цены в белорусских и российских рублях за стаканчик ЗКС 0,4 л.`} active="catalog">
   <nav class="crumbs" aria-label="Хлебные крошки"><a href={url()}>Главная</a> / Каталог</nav>
   <h1 class="ptitle">Каталог сортов</h1>
-  <p class="lead">Рассада в стаканчиках 0,4 л: 2,50 руб за сорта однократного плодоношения и 3,00 руб за ремонтантные.</p>
+  <p class="lead">Рассада в стаканчиках по 0,4 л. Сорта однократного плодоношения стоят {groupPrice('КСД')} Ремонтантные сорта стоят {groupPrice('НСД')}</p>
   <CatalogView sorts={SORTS} />
 </Layout>

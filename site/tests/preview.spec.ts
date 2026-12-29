@@ -44,7 +44,7 @@ test('независимые строки, отмена, смена способ
   await expect(page.locator('[value=post]')).toBeChecked();
   await expect(page.locator('label:has(:checked) [data-short]')).toContainText('ещё 23 шт.');
   await page.locator('#fName').fill('Тест');
-  await page.locator('#fPhone').fill('1234567');
+  await page.locator('#fPhone').fill('+375291234567');
   const submit = page.locator('[type=submit]');
   await submit.click();
   await expect(page.locator('#orderResult')).toBeHidden();
@@ -122,7 +122,7 @@ test('фокус количества и нажатие плюса сразу п
   await page.keyboard.press('Space');
   await expect(plus).toBeFocused();
   await expect(input).toHaveValue('10');
-  await expect(page.locator('.cart-row .sum')).toHaveText('25,00 руб');
+  await expect(page.locator('.cart-row .sum')).toHaveText('25,00 бел. руб. 1250 рос. руб.');
   await page.reload();
   await expect(input).toHaveValue('10');
 });

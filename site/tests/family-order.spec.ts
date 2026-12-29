@@ -25,9 +25,9 @@ test('returning customer gets current prices, eligibility, notice and draft even
   await expect(page.locator('#minWarn')).toBeHidden();
   await expect(page.locator('[data-short=post]')).toBeEmpty();
   await page.locator('#fName').fill('Тест');
-  await page.locator('#fPhone').fill('0000000');
+  await page.locator('#fPhone').fill('+79991234567');
   await page.locator('#orderForm [type=submit]').click();
-  await expect(page.locator('#orderText')).toHaveValue(/Альба: 30 шт × 2,50 = 75,00 руб\n\nВсего: 30 шт на 75,00 руб/);
+  await expect(page.locator('#orderText')).toHaveValue(/Альба: 30 шт × 2,50 = 75,00 руб.*3750 рос\. руб\.\n\nВсего: 30 шт на 75,00 руб.*3750 рос\. руб/);
 });
 
 test('picker and cart use current prices for both Flair spellings', async ({page}) => {
@@ -108,7 +108,7 @@ test('Aprica can be ordered, unknown saved varieties cannot contribute', async (
   await seed(page, [['aprika','Априка',1,2],['unknown','Старый сорт',40,3],['alba','Альба',1,2.5]]);
   await page.goto('cart/');
   await expect(page.locator('[data-slug=aprika] .tp')).toHaveText('однократного плодоношения');
-  await expect(page.locator('[data-slug=aprika] .pr')).toHaveText('2,50 руб');
+  await expect(page.locator('[data-slug=aprika] .pr')).toHaveText('2,50 бел. руб. 125 рос. руб.');
   await expect(page.locator('[data-slug=unknown] .tp')).toHaveText('Нет в каталоге');
   await expect(page.locator('[data-slug=unknown] .pr')).toBeEmpty();
   await expect(page.locator('#cartTotal')).toHaveText('5,00');
@@ -136,7 +136,7 @@ test('one basket switches from collection to full postal boxes, with payment and
   const draft = page.locator('#orderText');
   const submit = page.locator('[type=submit]');
   await page.locator('#fName').fill('Ирина');
-  await page.locator('#fPhone').fill('1234567');
+  await page.locator('#fPhone').fill('+375291234567');
   for (const method of ['minsk','pickup']) {
     await page.locator('[value=' + method + ']').check();
     await quantity.fill('14');
@@ -190,7 +190,7 @@ test('saved short and unavailable lines stay visible until the buyer corrects th
   await page.goto('cart/');
   await page.locator('[value=pickup]').check();
   await page.locator('#fName').fill('Ирина');
-  await page.locator('#fPhone').fill('1234567');
+  await page.locator('#fPhone').fill('+375291234567');
   await expect(page.locator('#cart-alba')).toHaveValue('4');
   await expect(page.locator('#cartCount')).toHaveText('15 шт.');
   await expect(page.locator('#minWarn')).toContainText('Ания');
@@ -209,7 +209,7 @@ test('editing another row keeps invalid input visible and blocks a draft', async
   await page.goto('cart/');
   await page.locator('[value=pickup]').check();
   await page.locator('#fName').fill('Ирина');
-  await page.locator('#fPhone').fill('1234567');
+  await page.locator('#fPhone').fill('+375291234567');
   await page.locator('#cart-alba').clear();
   await page.locator('[data-slug=murano] [data-step="1"]').click();
   await expect(page.locator('#cart-alba')).toHaveValue('');
@@ -227,4 +227,42 @@ test('picker identifies a short saved line even at the total minimum', async ({p
   await page.locator('#row-murano').fill('11');
   await page.locator('tr [data-slug=murano]').click();
   await expect(page.getByRole('dialog')).toContainText('«Альба». Добавьте ещё 1 шт.');
+});
+
+test('only +375 and +7 produce a valid draft with current BYN and RUB prices', async ({page}) => {
+  await seed(page, [['alba','Альба',15,2]]);
+  await page.goto('cart/');
+  await page.locator('[value=minsk]').check();
+  await page.locator('#fName').fill('Тест');
+  const phone = page.locator('#fPhone'), draft = page.locator('#orderText');
+  const submit = page.locator('#orderForm [type=submit]');
+  for (const number of ['+375 29 123-45-67', '+7 (999) 123-45-67']) {
+    await phone.fill(number);
+    await submit.click();
+    await expect(draft).toHaveValue(/37,50 руб.*1875 рос\. руб/);
+    await expect(draft).toHaveValue(/125 × 15 = 1875/);
+    expect(await draft.inputValue()).toContain(number);
+  }
+  for (const number of ['', '+7', '+375', '89111234567','+48 1234567','3+751234567','+7+3751234567']) {
+    await phone.fill(number);
+    await expect(draft).toHaveValue('');
+    await submit.click();
+    await expect(page.locator('#orderResult')).toBeHidden();
+    await expect(phone).toBeFocused();
+  }
+});
+
+test('amounts in both currencies follow edits and removals at the narrowest width', async ({page}) => {
+  await page.setViewportSize({width:320,height:820});
+  await seed(page,[['alba','Альба',6,2.50],['murano','Мурано',9,3]]);
+  await page.goto('cart/');
+  await expect(page.locator('#cartTotal')).toHaveText('42,00');
+  await expect(page.locator('#cartRub')).toHaveText('2100');
+  await page.locator('#cart-alba').fill('7');
+  await page.locator('#cart-alba').blur();
+  await expect(page.locator('#cartRub')).toHaveText('2225');
+  await page.locator('[data-slug=murano] .del').click();
+  await expect(page.locator('#cartTotal')).toHaveText('17,50');
+  await expect(page.locator('#cartRub')).toHaveText('875');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
 });

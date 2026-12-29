@@ -1,14 +1,24 @@
 // Общее поведение всех страниц: меню, бейдж корзины, кнопки «В корзину», матрица ягод.
 import { MIN_VARIETY, isDelivery, type Delivery } from '../lib/delivery';
-import { availableItems, checkOrder, getCart, showDeficits, getDelivery, rememberDelivery, total, fmt, add, count, onCartChange, qtyOf } from './cart';
+import { availableItems, checkOrder, getCart, showDeficits, getDelivery, rememberDelivery, totalRub, total, fmt, add, count, onCartChange, qtyOf } from './cart';
 
+// Pages is a demo even when Astro is built with production optimizations.
+const system = matchMedia('(prefers-reduced-motion: reduce)');
 const pause = document.querySelector<HTMLButtonElement>('#pause-motion');
-pause?.addEventListener('click', () => {
-  const paused = document.body.classList.toggle('motion-paused');
-  pause.setAttribute('aria-pressed', String(paused));
+let userPaused = false;
+function syncMotion() {
+  const restricted = !document.body.dataset.demo && system.matches;
+  const paused = userPaused || restricted;
+  document.body.classList.toggle('motion-paused', paused);
   document.dispatchEvent(new Event('motionchange'));
+  if (!pause) return;
+  pause.hidden = restricted;
+  pause.setAttribute('aria-pressed', String(paused));
   pause.textContent = paused ? 'Продолжить' : 'Пауза';
-});
+}
+pause?.addEventListener('click', () => { userPaused = !userPaused; syncMotion(); });
+system.addEventListener('change', syncMotion);
+syncMotion();
 
 // ---------- бейдж корзины и «в корзине: N шт» ----------
 function renderCartMarks(): void {
@@ -111,7 +121,7 @@ document.addEventListener('click', (e) => {
   const form = picker.querySelector('form')!;
   form.reset();
   picker.returnValue = '';
-  picker.querySelector('#pendingItem')!.textContent = `${name}, ${qty} шт. В корзине будет ${count(available)} шт. на ${fmt(total(available))} руб.`;
+  picker.querySelector('#pendingItem')!.textContent = `${name}, ${qty} шт. В корзине будет ${count(available)} шт. на ${fmt(total(available))} руб. (Беларусь) / ${totalRub(available)} рос. руб.`;
   const warning = picker.querySelector<HTMLElement>('#pendingWarning')!;
   warning.textContent = checkOrder(null, items).lineWarning;
   warning.hidden = !warning.textContent;
@@ -158,13 +168,12 @@ function berryField(): void {
     }
     raf = requestAnimationFrame(loop);
   };
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const resize = () => {
     cancelAnimationFrame(raf);
     width = document.documentElement.clientWidth;
     const rect = page.getBoundingClientRect();
     margin = Math.min(rect.left, width - rect.right);
-    c.hidden = margin <= 0 || reduce.matches || document.body.classList.contains('motion-paused');
+    c.hidden = margin <= 0 || document.body.classList.contains('motion-paused');
     if (c.hidden || document.hidden) return;
     const dpr = Math.min(devicePixelRatio, 2);
     c.width = width * dpr;
@@ -175,7 +184,6 @@ function berryField(): void {
     last = 0;
     raf = requestAnimationFrame(loop);
   };
-  reduce.addEventListener('change', resize);
   document.addEventListener('motionchange', resize);
   window.addEventListener('resize', resize, { passive: true });
   document.addEventListener('visibilitychange', resize);

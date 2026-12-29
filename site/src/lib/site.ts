@@ -20,8 +20,8 @@ export type NavId = 'home' | 'catalog' | 'blueberry' | 'order' | 'faq' | 'about'
 
 export const NAV: readonly { id: NavId; label: string; path: string }[] = [
   { id: 'home', label: 'Главная', path: '' },
-  { id: 'catalog', label: 'КЛУБНИКА', path: 'catalog/' },
-  { id: 'blueberry', label: 'ГОЛУБИКА', path: 'catalog/golubika/' },
+  { id: 'catalog', label: 'Клубника', path: 'catalog/' },
+  { id: 'blueberry', label: 'Голубика', path: 'catalog/golubika/' },
   { id: 'order', label: 'Доставка', path: 'order/' },
   { id: 'faq', label: 'Вопросы', path: 'faq/' },
   { id: 'about', label: 'О нас', path: 'about/' },

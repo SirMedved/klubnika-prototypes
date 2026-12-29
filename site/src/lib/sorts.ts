@@ -195,3 +195,10 @@ export const FEATURED_SLUGS = [
   'molling-stoletie', 'genri', 'chamora-turusi', 'vivaldi', 'rozariya',
   'rabunda', 'kimberli', 'eliane', 'sandra', 'roksana',
 ] as const;
+
+// Never mix two cultivars' amounts or assume one price when the group has several.
+export function groupPrice(type: Sort['type']): string {
+  const amounts = SORTS.filter(s => s.type === type && isOrderable(s))
+    .map(s => `${fmtPrice(s.priceByn)} бел. руб. / ${s.priceRub} рос. руб.`);
+  return [...new Set(amounts)].join(' или ') || 'уточняйте в питомнике';
+}

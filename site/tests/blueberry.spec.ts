@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('blueberry search, propagation filters and order survive switching views', async ({page}) => {
   await page.goto('');
-  await page.locator('nav.main').getByRole('link',{name:'ГОЛУБИКА'}).click();
+  await page.locator('nav.main').getByRole('link',{name:'Голубика'}).click();
   const rows = page.locator('.ptable tbody tr:visible');
   await expect(rows).toHaveCount(15);
   await expect(rows.locator('.pr')).toHaveText(Array(15).fill('13,00 руб'));

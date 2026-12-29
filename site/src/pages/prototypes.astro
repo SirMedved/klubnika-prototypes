@@ -1,220 +1,84 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import Brand from '../components/Brand.astro';
+import RootButton from '../components/RootButton.astro';
 import { url } from '../lib/site';
-import { categoryById, detailsFor, sortBySlug } from '../lib/sorts';
+import { detailsFor, fmtPrice, sortBySlug } from '../lib/sorts';
 import '../styles/prototypes.css';
 
-const media = (file: string) => url('prototypes/' + file);
-const logos = [
-  ['1В','Зелёная К, «Минск» справа', 'logo2.svg'],
-  ['1Г','Малиновая К, «Минск» снизу', 'logo3.svg'],
-  ['1Д','Красная К, зелёные буквы, ягода под К'],
-  ['1Е','Красное название, ягода на линии'],
-  ['1Ж','Знак КМ слева, объёмные зелёные буквы'],
-];
-const medals = [['2А','Со звёздами'], ['2Б','С галочкой']];
-const turns = [['15А','Блик по краю'], ['15Б','Полуоборот']];
 const alba = sortBySlug('alba');
-const albaPhoto = detailsFor(alba).cover;
-const varieties = ['elli','molling-stoletie','kimberli','genri','vivara','valter'].map(sortBySlug);
-const examples: [string,string,string[]][] = [
-  ['16','Как выделить голубику?', ['Синим', 'Зелёным']],
-  ['17','Каким цветом писать названия сортов?', ['Красным', 'Синим', 'Зелёным']],
-  ['18','Как оформить низ страницы?', ['Тёмно-синий фон', 'Песочный фон']],
-  ['19','Куда падают ягоды с дерева?', ['Остаются под деревом', 'Летят до низа экрана']],
-  ['20','Показывать подсказку при первом посещении?', ['Без подсказки', 'У входа в каталог', 'У фото сорта']],
+const photo = detailsFor(alba).cover;
+const variants = [
+  ['22А', 'Прямо'],
+  ['22Б', 'Под углом'],
+  ['22В', 'Вид снизу'],
+  ['22Г', 'С ягодой'],
 ];
-const extra = [
-  ['10', 'Как подписать снимок со стендом?', ['На ярмарке', 'На «Дожинках», если это именно тот праздник']],
-  ['11', 'Подходит ли фото Вальтера выше?', ['Оставить', 'Нужна замена']],
-  ['12', 'Нужен ли код для сверки заявки по телефону?', ['Без кода', 'Добавить четыре цифры, например 4821']],
-  ['13', 'Где принимать заявки?', ['Telegram и Viber', 'Добавить WhatsApp. Укажите номер для заявок']],
-  ['14', 'Как показывать цены на клубнику?', ['В белорусских и российских рублях', 'Только в белорусских рублях']],
-] as const;
 ---
-<Layout title="Прототипы" description="Примерка названия и золотого знака, выбор оформления каталога." active="prototypes">
+<Layout title="Прототипы" description="Сравните четыре изображения корней рассады в каталоге." active="prototypes">
   <h1 class="ptitle">Прототипы</h1>
-  <p>Выберите варианты и назовите коды голосом. Можно пропустить любой вопрос или описать свой вариант. Выбор виден только на этом экране.</p>
-  <details class="changes">
-    <summary>Что изменилось на сайте</summary>
-    <ul>
-      <li>«Клубника» и «Голубика» открываются прямо из меню. По краям снова падают клубнички.</li>
-      <li>В строке под меню объявлен предзаказ на весну 2027 года. При включённой анимации нажмите «Пауза», чтобы прочитать всё сразу.</li>
-      <li>В <a href={url('catalog/#content')}>каталоге</a> нажмите на корни рядом с названием сорта, чтобы рассмотреть их крупнее.</li>
-      <li>В <a href={url('order/#content')}>доставке</a> выделены условия оплаты и телефон для заказов.</li>
-      <li>В <a href={url('cart/#content')}>корзине</a> заявку можно скопировать и вставить в переписку.</li>
-    </ul>
-  </details>
-  <div id="choices">
-    <div class="pickbar" hidden>
-      <a href="#fitting">В шапке ↑</a>
-      <a href="#combination">Мой выбор ↓</a>
+  <div class="examples">
+    <details class="changes">
+      <summary>Что изменилось на сайте</summary>
+      <ul>
+        <li>Монета поворачивается на ребро, медведь трясёт дерево каждые пять секунд. Ягоды долетают до низа экрана.</li>
+        <li>В меню «Клубника» выделена зелёным, «Голубика» синим. По краям боковых кнопок бежит огонёк.</li>
+        <li>Цены на клубнику и суммы в корзине указаны в белорусских и российских рублях. В заявке телефон начинается с +375 или +7.</li>
+        <li>На главной галерея открывается снимком плантации. Видео с ярмарки осталось.</li>
+      </ul>
+    </details>
+    <h2>Как показать корни рассады?</h2>
+    <p>Назовите код голосом или опишите, что изменить. Нажмите на саженец, чтобы рассмотреть корни крупно.</p>
+    <div class="current-root">
+      <RootButton />
+      <div><strong>Сейчас в каталоге</strong><br/>Фотография из питомника</div>
     </div>
-    <section>
-      <h2 class="sec" id="logo">1. Как написать название?</h2>
-      <label class="green-option">
-        <b><input type="checkbox" name="green" value="21А" /> 21А</b>
-        Зелёные слова «Клубника» и «Минск» на песочном фоне для вариантов 1Д, 1Е и 1Ж
-      </label>
-      <div class="options logos">{logos.map(([code, title, svg]) =>
-        <label>
-          <b><input type="radio" name="logo" value={code}/> {code}</b>
-          <span class="sample">
-            {svg ? <img src={media(svg)} alt={title}/> :
-              <span class="mark" data-design={code} aria-label={title}>
-                {code === '1Ж' && <strong>КМ</strong>}
-                <span class="word"><em>К</em>лубника</span>
-                <span class="under"><img src={url('berry.svg')} alt=""/>Минск</span>
-              </span>}
-          </span>
-          <small>{title}</small>
-        </label>
-      )}</div>
-    </section>
-    {[medals,turns].map((options,i) => <section>
-      <h2 class="sec">{i ? '15. Как движется монета?' : '2. Какой золотой знак поставить рядом?'}</h2>
-      {!i && <p>В обоих вариантах монета золотая, без ягоды.</p>}
-      <div class="options coins">{options.map(([code,title],j) =>
-        <label>
-          <b><input type="radio" name={i ? 'turn' : 'medal'} value={code}/> {code}</b>
-          <span class="coin" data-turn={i ? code : ''}>
-            {[0,1].map(() => <img src={media('medal'+(i ? 0 : j)+'.svg')} alt="" />)}
-          </span>
-          <small>{title}</small>
-        </label>
-      )}</div>
-    </section>)}
-    <p>Выберите название и знак, затем нажмите «В шапке». Для сравнения вернитесь к вариантам по кнопке под названием.</p>
-    {examples.map(([n,question,options]) => <section id={'choice-'+n}>
-      <h2 class="sec">{n}. {question}</h2>
-      <div class="options">{options.map((text,i) => {
-        const code = n+'АБВ'[i];
-        return <label>
-          <b><input type="radio" name={'q'+n} value={code}/> {code}</b>
-          {n === '16' && <span class="blue-sample" style={i ? 'background:#187343' : ''}>Голубика</span>}
-          {n === '17' && <span class="name-sample" style={'color:'+['var(--red)','var(--blue-d)','#16643c'][i]}>Альба</span>}
-          {n === '18' && <span class="end-sample" style={i ? 'background:var(--yellow);color:var(--navy)' : ''}>Клубника-Минск<br/>Выдача заказов</span>}
-          <span>{text}</span>
-        </label>
-      })}</div>
-      {n === '16' && <a href="#sample-blueberry">Посмотреть кнопку «Голубика»</a>}
-      {n === '17' && <a href="#sample-alba">Посмотреть название у фото Альбы</a>}
-      {n === '18' && <a href="#sample-footer">Посмотреть низ страницы</a>}
-      {n === '19' && <button class="btn btn-blue try-tree" type="button" aria-haspopup="dialog">Посмотреть на дереве</button>}
-      {n === '20' && <div id="sample-alba">
-        <a href={url('catalog/')}>Каталог клубники</a>
-        <span class="hint-sample catalog-hint">Откройте каталог, чтобы выбрать сорт.</span>
-        <a class="product" href={url(`catalog/${categoryById(alba.category).path}/${alba.routeSlug}/`)}>
-          <Image src={albaPhoto.src} alt={albaPhoto.alt} width={160} height={160} loading="lazy" />
-          <span>{alba.name}</span>
-        </a>
-        <span class="hint-sample photo-hint">Нажмите на фото, чтобы узнать о сорте.</span>
-        <small>Фото: <a href={albaPhoto.sourcePage}>{albaPhoto.credit}</a></small>
-        <a href="#choice-17">К цветам названия ↑</a>
-      </div>}
-    </section>)}
-    <dialog id="tree-preview" aria-label="Как падают ягоды">
-      <form method="dialog"><button class="btn btn-blue">Закрыть</button></form>
-    </dialog>
-    <h2 class="sec">Фотографии сортов</h2>
-    <div class="photos">{varieties.map(s => {
-      const { src, alt, sourcePage, credit } = detailsFor(s).cover;
-      return <figure><a href={src.src}><Image src={src} alt={alt} width={460} loading="lazy" /></a>
-        <figcaption>{s.name}<br/><small><a href={sourcePage}>{credit}</a></small></figcaption>
-      </figure>
-    })}</div>
-    {extra.map(([n,question,options]) => <section>
-      <h2 class="sec">{n}. {question}</h2>
-      {n === '10' && <img class="fair" src={url('nursery/fair.webp')} loading="lazy" alt="Стенд питомника"/>}
-      <div class="options">{options.map((text,i) => {
-        const code = n+'АБ'[i];
-        return <label><b><input type="radio" name={'q'+n} value={code}/> {code}</b>{text}</label>
-      })}</div>
-    </section>)}
-    <section id="combination" aria-live="polite">
-      <h2 class="sec">Мой выбор</h2>
-      <output>Пока ничего не выбрано</output>
-      <p><a href="#content">Вернуться к вариантам ↑</a></p>
-      <button class="btn btn-ghost" type="button" id="clear-choices">Сбросить выбор</button>
-    </section>
+    <p>Четыре примера ниже созданы нейросетью. В каждом можно сравнить вид в списке и в карточке сорта.</p>
+    <div class="root-grid">
+      {variants.map(([code, title], index) => {
+        const src = url('prototypes/roots-' + (index + 1) + '.webp');
+        return <section class="sample" id={'root-' + (index + 1)}>
+          <h3><span>{code}</span> {title}</h3>
+          <button type="button" class="plant" data-enlarge={code} aria-label={'Увеличить ' + code} aria-haspopup="dialog">
+            <img src={src} alt={title} loading="lazy" />
+          </button>
+          <div class="row-example">
+            <Image src={photo.src} alt="" width={100} height={100} loading="lazy"/>
+            <strong>{alba.name}</strong>
+            <button type="button" class="root-icon" data-enlarge={code} aria-label={'Корни в списке ' + code} aria-haspopup="dialog"><img src={src} alt="" loading="lazy"/></button>
+            <div class="quote">{fmtPrice(alba.priceByn)} бел. руб.<br/>{alba.priceRub} рос. руб.</div>
+          </div>
+          <div class="pcard">
+            <div class="ph"><Image src={photo.src} alt={alba.name} width={280} height={280} loading="lazy"/></div>
+            <div class="body">
+              <div class="sort-heading"><span class="name">{alba.name}</span>
+                <button type="button" class="root-icon" data-enlarge={code} aria-label={'Корни в карточке ' + code} aria-haspopup="dialog"><img src={src} alt="" loading="lazy"/></button>
+              </div>
+              <div class="price">{fmtPrice(alba.priceByn)} бел. руб.<small>{alba.priceRub} рос. руб.</small></div>
+            </div>
+          </div>
+        </section>;
+      })}
+    </div>
+    <h2>Название и золотой знак</h2>
+    <div class="brand-example"><Brand /></div>
+    <p>1В · Надпись «Минск» заходит на последние буквы «КА».</p>
+    <p>2А · В центре QUALITY, внизу «КАЧЕСТВО». 15Б · Полуоборот через ребро.</p>
+    <img class="medal-detail" src={url('prototypes/medal0.svg')} width="280" height="280" alt="Надписи на монете крупно. Клубника-Минск, QUALITY, КМ, КАЧЕСТВО" />
   </div>
+  <dialog id="sample-view" aria-labelledby="sample-label">
+    <form method="dialog"><strong id="sample-label"></strong><button class="btn btn-blue">Закрыть</button></form>
+    <img alt="Закрытая корневая система рассады клубники"/>
+  </dialog>
 </Layout>
-
 <script>
-  const choices = document.querySelector('#choices')!;
-  const bar = choices.querySelector<HTMLElement>('.pickbar')!;
-  const header = document.querySelector<HTMLElement>('.site-header')!;
-  header.id = 'fitting';
-  const desktop = header.querySelector('.bh-name')!;
-  const mobile = header.querySelector('.mh-word')!;
-  const back = document.createElement('a');
-  back.href = '#content';
-  back.className = 'back-to-choices';
-  back.textContent = 'К вариантам ↓';
-  const preview = document.createElement('span');
-  preview.className = 'brand-preview';
-  desktop.after(preview, back);
-  const mobilePreview = preview.cloneNode() as HTMLElement;
-  const mobileBack = back.cloneNode(true) as HTMLElement;
-  mobile.closest('a')!.after(mobilePreview, mobileBack);
-
-  for (const [selector, id, question] of [
-    ['.cats .blueberry', 'sample-blueberry', '16'],
-    ['.site-footer', 'sample-footer', '18'],
-  ] as const) {
-    const target = document.querySelector<HTMLElement>(selector)!;
-    target.id = id;
-    const link = back.cloneNode() as HTMLAnchorElement;
-    link.href = '#choice-' + question;
-    link.textContent = 'К вопросу ' + question;
-    if (question === '16') target.after(link);
-    else target.prepend(link);
-  }
-
-  const tree = choices.querySelector<HTMLDialogElement>('#tree-preview')!;
-  const bear = header.querySelector<HTMLButtonElement>('.bh-logo')!;
-  const placeholder = document.createElement('span');
-  choices.querySelector('.try-tree')!.addEventListener('click', () => {
-    placeholder.style.height = bear.offsetHeight + 'px';
-    placeholder.className = 'bh-logo';
-    bear.replaceWith(placeholder);
-    tree.append(bear);
-    tree.showModal();
+  const modal = document.querySelector<HTMLDialogElement>('#sample-view')!;
+  document.querySelectorAll<HTMLButtonElement>('[data-enlarge]').forEach(button => {
+    button.addEventListener('click', () => {
+      modal.querySelector('img')!.src = button.querySelector('img')!.src;
+      modal.querySelector('strong')!.textContent = button.closest('section')!.querySelector('h3')!.textContent;
+      modal.showModal();
+    });
   });
-  tree.addEventListener('close', () => placeholder.replaceWith(bear));
-
-  function combine() {
-    const picked = [...choices.querySelectorAll<HTMLInputElement>('input:checked')];
-    const get = (name:string) => picked.find(input => input.name === name);
-    const codes = picked.map(input => input.value).join(', ');
-    choices.querySelector('output')!.value = codes || 'Пока ничего не выбрано';
-    bar.hidden = !codes;
-    for (const link of [back, mobileBack]) link.hidden = !codes;
-    bar.querySelector<HTMLElement>('a')!.hidden = !['logo', 'medal', 'turn'].some(get);
-    const logo = get('logo')?.closest('label')?.querySelector('.sample');
-    const design = get('medal')?.closest('label')?.querySelector('.coin') ?? document.querySelector('.coins .coin')!;
-    const medal = get('turn') || get('medal') ? design : null;
-    for (const box of [preview,mobilePreview]) {
-      box.replaceChildren();
-      if (medal) {
-        const coin = medal.cloneNode(true) as HTMLElement;
-        coin.dataset.turn = get('turn')?.value ?? '15А';
-        box.append(coin);
-      }
-      if (logo) box.append(logo.cloneNode(true));
-    }
-    header.classList.toggle('has-brand',!!logo);
-    tree.classList.toggle('long-fall',get('q19')?.value === '19Б');
-    for (const img of choices.querySelectorAll<HTMLImageElement>('[data-turn^="15"] img'))
-      img.src = design.querySelector('img')!.src;
-  }
-  choices.addEventListener('change', combine);
-  choices.querySelector('#clear-choices')!.addEventListener('click', () => {
-    for (const input of choices.querySelectorAll<HTMLInputElement>('input:checked')) input.checked = false;
-    combine();
-    document.querySelector('#content')!.scrollIntoView();
-  });
-  window.addEventListener('pageshow', combine);
-  combine();
 </script>

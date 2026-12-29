@@ -22,7 +22,7 @@ import { CONTACTS, url } from '../lib/site';
     <p class="warn" id="priceNotice" role="status" hidden></p>
     <div class="cart-head"><span>Сорт</span><span>Цена</span><span>Количество</span><span>Сумма</span><span></span></div>
     <div id="cartRows" data-types={JSON.stringify(SORTS.map(s => [s.slug, typeLabel(s)]))}></div>
-    <div class="cart-total"><small id="cartCount"></small><span>Итого: <span id="cartTotal">0,00</span> руб</span></div>
+    <div class="cart-total"><small id="cartCount"></small><span>Итого: <span id="cartTotal">0,00</span> бел. руб. / <span id="cartRub">0</span> рос. руб.</span></div>
     <p style="text-align:right"><button type="button" class="btn btn-ghost btn-sm" id="cartClear">Очистить корзину</button></p>
 
     <form id="orderForm" class="panel" style="margin-top:22px" novalidate>
@@ -37,7 +37,7 @@ import { CONTACTS, url } from '../lib/site';
         <p>Укажите имя и телефон. Для Белпочты добавьте индекс, населённый пункт, адрес и ФИО получателя.</p>
         <div class="form-grid">
           <div class="field"><label for="fName">Имя</label><input id="fName" autocomplete="name" placeholder="Как к вам обращаться" required /><div class="err" hidden>Напишите, как к вам обращаться</div></div>
-          <div class="field"><label for="fPhone">Телефон</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="+375 29 123-45-67" required /><div class="err" hidden>Введите номер телефона, минимум 7 цифр</div></div>
+          <div class="field"><label for="fPhone">Телефон</label><small>Начните с +375 или +7</small><input id="fPhone" type="tel" autocomplete="tel" placeholder="+375 29 123-45-67" required /><div class="err" hidden>Введите номер с кодом +375 или +7, минимум 7 цифр</div></div>
           <div class="field" data-for="post" hidden><label for="fIndex">Индекс</label><input id="fIndex" inputmode="numeric" placeholder="220000" /></div>
           <div class="field" data-for="post" hidden><label for="fCity">Город, посёлок</label><input id="fCity" placeholder="Минск" /></div>
           <div class="field" data-for="post" hidden><label for="fAddress">Улица, дом, квартира</label><input id="fAddress" placeholder="ул. Ленина 1, кв. 2" /></div>
@@ -69,7 +69,7 @@ import { CONTACTS, url } from '../lib/site';
   </section>
 </Layout>
 <script>
-  import { availableItems, checkOrder, catalogPrice, unavailable, showDeficits, getDelivery, rememberDelivery, clear, count, fmt, getCart, onCartChange, setQty, total, type CartItem } from '../scripts/cart';
+  import { availableItems, checkOrder, catalogPrice, priceRub, totalRub, unavailable, showDeficits, getDelivery, rememberDelivery, clear, count, fmt, getCart, onCartChange, setQty, total, type CartItem } from '../scripts/cart';
   import { isDelivery } from '../lib/delivery';
   import { buildOrder } from '../scripts/order';
 
@@ -113,7 +113,7 @@ import { CONTACTS, url } from '../lib/site';
     if (a) { a.textContent = i.name; a.href = i.href; }
     el.querySelector('.tp')!.textContent = types.get(i.slug) ?? '';
     const price = catalogPrice(i.slug);
-    if (price !== undefined) el.querySelector('.pr')!.textContent = `${fmt(price)} руб`;
+    if (price !== undefined) el.querySelector('.pr')!.textContent = `${fmt(price)} бел. руб.\n${priceRub(i.slug)} рос. руб.`;
     el.querySelector('.qt')!.append($<HTMLTemplateElement>('quantity')!.content.cloneNode(true));
     const input = el.querySelector('input');
     if (input) {
@@ -174,7 +174,7 @@ import { CONTACTS, url } from '../lib/site';
     const offered = availableItems(items).filter(item => Number.isSafeInteger(item.qty) && item.qty > 0);
     items.forEach((item, index) => {
       if (unavailable(item.slug)) return;
-      rows!.children[index]!.querySelector('.sum')!.textContent = offered.includes(item) ? fmt(item.qty * item.price) + ' руб' : '';
+      rows!.children[index]!.querySelector('.sum')!.textContent = offered.includes(item) ? `${fmt(item.qty * item.price)} бел. руб.\n${priceRub(item.slug)*item.qty} рос. руб.` : '';
     });
     const changes = offered.flatMap(i => i.previousPrice === undefined ? [] :
       [`${i.name}: было ${fmt(i.previousPrice)} руб., теперь ${fmt(i.price)} руб.`]);
@@ -182,6 +182,7 @@ import { CONTACTS, url } from '../lib/site';
     notice.hidden = !changes.length;
     notice.textContent = changes.length ? 'Цены изменились. Мы пересчитали корзину. ' + changes.join(' ') : '';
     const amount = total(offered);
+    $('cartRub')!.textContent = String(totalRub(offered));
     $('cartTotal')!.textContent = fmt(amount);
     $('cartCount')!.textContent = String(count(offered)) + ' шт.';
     const d = delivery();
@@ -233,7 +234,7 @@ import { CONTACTS, url } from '../lib/site';
     const phone = val('fPhone');
     const nameErr = $('fName')?.parentElement?.querySelector<HTMLElement>('.err');
     const phoneErr = $('fPhone')?.parentElement?.querySelector<HTMLElement>('.err');
-    const phoneOk = phone.replace(/\D/g, '').length >= 7;
+    const phoneOk = /^\+(375|7)[\d ()\-]+$/.test(phone) && phone.replace(/\D/g, '').length >= 7;
     if (nameErr) nameErr.hidden = name.length > 0;
     if (phoneErr) phoneErr.hidden = phoneOk;
     if (!name) { $('fName')?.focus(); return; }

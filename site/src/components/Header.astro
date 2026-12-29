@@ -4,6 +4,7 @@ import Help from './Help.astro';
 import Social from './Social.astro';
 import { CONTACTS, NAV, url, type NavId } from '../lib/site';
 import headPhoto from '../assets/brand/head-berries.jpg';
+import Brand from './Brand.astro';
 import Bear from './Bear.astro';
 
 const spring = 'Уважаемые друзья! Мы начинаем приём предзаказов на рассаду клубники и голубики на весну 2027 года. Выбирайте сорта для своей грядки.';
@@ -15,8 +16,7 @@ const { active } = Astro.props;
   <div class="mhead">
     <a href={url()} style="text-decoration:none;color:inherit">
       <div class="mh-small">ПИТОМНИК</div>
-      <div class="mh-word">КЛУБНИКА</div>
-      <div class="mh-word">МИНСК</div>
+      <Brand />
     </a>
     <div class="mh-site">klubnika-minsk.by</div>
     <div class="mh-sub">РАССАДА КЛУБНИКИ</div>
@@ -34,7 +34,7 @@ const { active } = Astro.props;
       <Image class="bh-photo" src={headPhoto} alt="Ягоды клубники на нашей плантации" widths={[360, 720]} sizes="360px" loading="eager" />
       <div class="bh-titles">
         <div class="bh-domain">ПИТОМНИК</div>
-        <a class="bh-name" href={url()}>КЛУБНИКА-МИНСК</a>
+        <a class="bh-name" href={url()}><Brand /></a>
         <div class="bh-domain">klubnika-minsk.by</div>
         <div class="bh-sub">РАССАДА КЛУБНИКИ В МИНСКЕ</div>
       </div>
@@ -52,7 +52,7 @@ const { active } = Astro.props;
 <div class="navribbon">
   <nav class="main" id="mainnav" aria-label="Главное меню">
     {NAV.map((n, i) => (
-      <a style={`--position:${i}`} href={url(n.path)} aria-current={n.id === active ? 'page' : undefined}>
+      <a data-nav={n.id} style={`--position:${i}`} href={url(n.path)} aria-current={n.id === active ? 'page' : undefined}>
         {n.label}{n.id === 'cart' && <span class="cart-badge" data-cart-count hidden></span>}
       </a>
     ))}
