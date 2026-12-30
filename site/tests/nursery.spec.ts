@@ -34,7 +34,9 @@ test('pickup, planting season and manual sending instructions agree', async ({pa
   await expect(page.locator('.cards3 dd').first()).toHaveText('четверг, 18:00-19:00');
   await expect(page.locator('meta[name=description]')).toHaveAttribute('content', /Материк.*Садового мира/);
   await expect(page.locator('.steps')).toContainText('Telegram, Viber или WhatsApp');
-  await expect(page.locator('footer')).toContainText('Цены указаны для справки. Наличие и итоговую стоимость подтвердим по телефону или в переписке.');
+  await expect(page.locator('footer')).toContainText('Любители Клубники! Все цены, указанные на сайте, имеют информационный характер. Сайт не является интернет-магазином.');
+  await expect(page.locator('footer')).toContainText('Сайт https://klubnika-minsk.by/ является ИНТЕРНЕТ-ВИТРИНОЙ, носит рекламно-информационный характер.');
+  await expect(page.locator('footer')).toContainText('Наличие и итоговую стоимость подтвердим по телефону или в переписке.');
   await expect(page.locator('.foot-bottom')).toContainText('Согласуем заказ по телефону или в переписке.');
   await page.goto('faq/');
   const faq = page.locator('.faq');
@@ -126,4 +128,30 @@ test('the original wordmark stays still while the new lettering cycles and pause
   }
   await expect(phones.first().locator('strong').first()).toHaveCSS('color','rgb(219, 16, 22)');
   await expect(phones.last().locator('strong').first()).toHaveCSS('color','rgb(0, 166, 51)');
+});
+
+test('the header line fits the logo and every navigation rim moves until paused', async ({page})=>{
+  await page.goto('');
+  const subtitle=page.locator('.bh-sub');
+  await expect(subtitle).toHaveText('РАССАДА КЛУБНИКИ В БЕЛАРУСИ');
+  await expect(subtitle).toHaveCSS('color',await page.locator('nav.main a').first().evaluate(n=>getComputedStyle(n).backgroundColor));
+  await page.evaluate(()=>document.fonts.ready);
+  for(const width of [320,390,661,768,1024,1111,1440]){
+    await page.setViewportSize({width,height:844});
+    const ratio=await subtitle.evaluate(n=>{
+      const r=document.createRange();
+      r.selectNodeContents(n);
+      return r.getBoundingClientRect().width/n.clientWidth;
+    });
+    expect(ratio).toBeGreaterThan(.88);
+    expect(ratio).toBeLessThanOrEqual(1);
+  }
+  const rims=()=>page.locator('nav.main a').evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n,'::before').backgroundImage));
+  const before=await rims();
+  expect(before.filter(s=>s.includes('conic-gradient'))).toHaveLength(8);
+  await expect.poll(async()=>(await rims()).filter((r,i)=>r!==before[i]).length).toBe(8);
+  await page.locator('#pause-motion').click();
+  const stopped=await rims();
+  await page.waitForTimeout(150);
+  expect(await rims()).toEqual(stopped);
 });

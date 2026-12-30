@@ -161,6 +161,9 @@ test('one basket switches from collection to full postal boxes, with payment and
   await page.locator('#fIndex').fill('220000');
   await page.locator('#fCity').fill('Минск');
   await page.locator('#fAddress').fill('Тест 7');
+  const form = page.locator('#orderForm');
+  await expect(form.getByText('Имя и телефон нужны, чтобы уточнить заказ. Для отправки Белпочтой укажите также индекс, населённый пункт, адрес и ФИО получателя.')).toBeVisible();
+  await expect(form.getByText('Сайт подготовит текст на вашем устройстве. Мы получим заявку, когда вы сами отправите её в Telegram, Viber или WhatsApp.')).toBeVisible();
   await page.locator('#fReceiver').fill('Ирина');
   for (const [qty, gap] of [[29,1],[30,0],[35,25],[60,0],[90,0]] as const) {
     await quantity.fill(String(qty));

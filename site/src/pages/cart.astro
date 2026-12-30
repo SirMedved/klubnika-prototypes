@@ -43,7 +43,7 @@ import { CONTACTS, SEND_REQUEST, url } from '../lib/site';
 
       <fieldset style="margin-top:20px">
         <legend>Ваши данные</legend>
-        <p>Укажите имя и телефон. Для Белпочты добавьте индекс, населённый пункт, адрес и ФИО получателя.</p>
+        <p>Имя и телефон нужны, чтобы уточнить заказ. Для отправки Белпочтой укажите также индекс, населённый пункт, адрес и ФИО получателя.</p>
         <div class="form-grid">
           <div class="field"><label for="fName">Имя</label><input id="fName" autocomplete="name" placeholder="Как к вам обращаться" required /><div class="err" hidden>Напишите, как к вам обращаться</div></div>
           <div class="field"><label for="fPhone">Телефон</label><input id="fPhone" aria-describedby="phoneCode" type="tel" autocomplete="tel" placeholder="+375 29 123-45-67" required /><small id="phoneCode">Начните с +375 или +7</small><div class="err" hidden>Введите номер с кодом +375 или +7, минимум 7 цифр</div></div>
@@ -57,7 +57,7 @@ import { CONTACTS, SEND_REQUEST, url } from '../lib/site';
       </fieldset>
       <p class="warn" id="postalWarn" role="alert" hidden></p>
 
-      <p>Сайт подготовит черновик. Проверьте его и отправьте нам в Telegram, Viber или WhatsApp.</p>
+      <p>Сайт подготовит текст на вашем устройстве. Мы получим заявку, когда вы сами отправите её в Telegram, Viber или WhatsApp.</p>
       <p>Можно заказать по телефону. <strong><a href={`tel:${CONTACTS.orders.tel}`}>{CONTACTS.orders.who}, {CONTACTS.orders.phone}</a></strong></p>
       <div style="margin-top:18px"><button class="btn btn-red btn-lg" type="submit">Сформировать текст заявки</button></div>
     </form>

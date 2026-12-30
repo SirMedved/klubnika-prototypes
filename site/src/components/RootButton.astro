@@ -1,13 +1,12 @@
 ---
-import { ROOT_IMAGE } from '../lib/site';
+import RootPlant from './RootPlant.astro';
 ---
 <button type="button" class="root-button" aria-label="Рассмотреть корни рассады" aria-haspopup="dialog" aria-controls="root-detail">
-  <img class="roots" src={ROOT_IMAGE} alt="" width="46" height="60" />
+  <RootPlant />
 </button>
 
 <style>
-  .root-button{position:relative;flex:none;min-width:44px;background:var(--paper);border:1px solid var(--line);border-radius:8px;cursor:zoom-in}
+  .root-button{--plant-width:46px;position:relative;flex:none;min-width:44px;background:var(--paper);border:1px solid var(--line);border-radius:8px;cursor:zoom-in}
   .root-button::after{content:'+';position:absolute;bottom:0;right:0;width:18px;height:18px;border-radius:50%;background:var(--blue-d);color:white;line-height:1;font-weight:700}
-  .roots{display:block;object-fit:contain;width:46px;height:60px;margin:auto}
-  @media(max-width:700px){.roots{width:40px;height:54px}}
+  @media(max-width:700px){.root-button{--plant-width:40px}}
 </style>

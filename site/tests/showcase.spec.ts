@@ -57,19 +57,27 @@ test('manual nursery gallery, playback and pause', async ({page}) => {
   await page.goto('');
   const buttons = page.locator('#heroDots button');
   const current = page.locator('#heroAcc figure:visible');
-  await expect(buttons).toHaveCount(5);
+  await expect(buttons).toHaveCount(6);
+  await expect(current.locator("img")).toHaveAttribute("src",/fair\.webp$/);
   expect(await buttons.last().evaluate(b => Math.abs(b.getBoundingClientRect().right - b.parentElement!.getBoundingClientRect().right))).toBeLessThan(.5);
   const photos = [
-    [/\/_astro\/plant\./, 'Наша плантация под Минском'],
+    [/\/nursery\/fair\.webp$/, 'Дожинки 2026'],
+    [/\/_astro\/plant\./, 'Часть нашей плантации'],
     [/\/nursery\/pots\.webp$/, 'Рассада Мурано в стаканчиках по 0,4 л. Видно, как корни оплели ком земли.'],
     [/\/_astro\/boxes\./, 'Коробки с рассадой перед отправкой'],
-    [/\/_astro\/pickup\./, 'Привезли коробки с рассадой на почту'],
+    [/\/_astro\/pickup\./, 'Отправка по почте'],
   ] as const;
   for (const [i, [source, caption]] of photos.entries()) {
     await buttons.nth(i).click();
     await expect(current.locator('figcaption')).toHaveText(caption);
     await expect.poll(() => current.locator('img').evaluate((img: HTMLImageElement) => img.currentSrc)).toMatch(source);
     await expect.poll(() => current.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    if ([0,1,4].includes(i)) {
+      const label = (await current.locator('figcaption').boundingBox())!;
+      const photo = (await current.locator('img').boundingBox())!;
+      expect(label.y).toBeGreaterThan(photo.y);
+      expect(label.y+label.height).toBeLessThan(photo.y+photo.height);
+    }
     await current.locator('button').click();
     const zoom = page.locator('#gallery-view');
     await expect(zoom).toBeVisible();
@@ -101,7 +109,23 @@ test('manual nursery gallery, playback and pause', async ({page}) => {
   await expect(video).toHaveJSProperty('paused',false);
   await buttons.first().click();
   await expect(video).toHaveJSProperty('paused',true);
-  await expect(current).toContainText('Наша плантация под Минском');
+  await expect(current).toContainText('Дожинки 2026');
+});
+
+test('the postal label stays inside the portrait photo in a short window', async ({page})=>{
+  await page.setViewportSize({width:1440,height:400});
+  await page.goto('');
+  await page.locator('#heroDots button').nth(4).click();
+  await page.evaluate(()=>document.fonts.ready);
+  for (const selector of ['#heroAcc figure:visible','#gallery-view']) {
+    const view=page.locator(selector);
+    const label=(await view.getByText('Отправка по почте').boundingBox())!;
+    const photo=(await view.locator('img').boundingBox())!;
+    expect(label.x).toBeGreaterThanOrEqual(photo.x);
+    expect(label.x+label.width).toBeLessThanOrEqual(photo.x+photo.width);
+    if (selector.startsWith('#hero')) await view.locator('button').click();
+    await page.locator('#gallery-view img').evaluate((n:HTMLImageElement)=>n.decode());
+  }
 });
 
 test('legacy cart omits fruiting labels and excludes newly retired plants', async ({page}) => {

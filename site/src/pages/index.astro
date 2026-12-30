@@ -9,10 +9,11 @@ import pickup from '../assets/photos/pickup.jpg';
 import boxes from '../assets/photos/boxes.jpg';
 
 const slides = [
-  { src: plant, cap: 'Наша плантация под Минском', alt: 'Ряды рассады клубники на плантации' },
+  { src: url('nursery/fair.webp'), overlay: true, cap: 'Дожинки 2026', alt: 'Палатка нашего питомника на «Дожинках»' },
+  { src: plant, overlay: true, cap: 'Часть нашей плантации', alt: 'Ряды рассады клубники на плантации' },
   { src: url('nursery/pots.webp'), cap: 'Рассада Мурано в стаканчиках по 0,4 л. Видно, как корни оплели ком земли.', alt: 'Саженцы в стаканчиках и с открытым земляным комом' },
   { src: boxes, cap: 'Коробки с рассадой перед отправкой', alt: 'Рассада в коробках с ячейками' },
-  { src: pickup, cap: 'Привезли коробки с рассадой на почту', alt: 'Посылки с рассадой у окна почтового отделения' },
+  { src: pickup, overlay: true, cap: 'Отправка по почте', alt: 'Посылки с рассадой у окна почтового отделения' },
   { src: url('nursery/poster.webp'), video: true, cap: 'Видео с ярмарки. Наши саженцы и плодоносящие кусты клубники.', alt: 'Видео с ярмарки' },
 ];
 const featured = FEATURED_SLUGS.map(sortBySlug);
@@ -21,7 +22,7 @@ const featured = FEATURED_SLUGS.map(sortBySlug);
 
   <div class="hero-acc" id="heroAcc" aria-live="polite">
     {slides.map((s, i) => (
-      <figure class="slide" hidden={i !== 0}>
+      <figure class:list={["slide", { labelled: s.overlay }]} hidden={i !== 0}>
         {s.video
           ? <video controls playsinline preload="none" poster={String(s.src)} aria-label={s.alt}>
               <source src={url('nursery/fair.webm')} type="video/webm" />
@@ -39,8 +40,10 @@ const featured = FEATURED_SLUGS.map(sortBySlug);
   <dialog id="gallery-view" aria-label="Фото питомника">
     <form method="dialog"><button class="btn btn-blue">Закрыть</button></form>
     <p class="pan-tip">Сдвигайте фото в стороны, чтобы рассмотреть детали.</p>
-    <div class="enlarged" tabindex="0"><img alt="" /></div>
-    <p class="caption"></p>
+    <div class="zoom-frame">
+      <div class="enlarged" tabindex="0"><img alt="" /></div>
+      <p class="caption"></p>
+    </div>
   </dialog>
   <div class="hero-dots" id="heroDots">
     {slides.map((s, i) => (
@@ -82,11 +85,22 @@ const featured = FEATURED_SLUGS.map(sortBySlug);
 
 <style>
   .zoom-photo{display:block;width:100%;border:0;cursor:zoom-in}
+  .labelled{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;background:var(--tx)}
+  .labelled>*{grid-area:1/1}
+  .enlarged{width:100%}
+  .labelled .zoom-photo{background:transparent}
+  .labelled .zoom-photo img{width:auto;height:auto;max-height:min(63vh,660px);margin:auto}
+  .labelled :is(figcaption,.caption){position:relative;align-self:end;margin:0 6px 12px;padding:5px 13px;border-radius:8px;
+    max-width:52vh;text-align:center;background:var(--navy);color:white;font-size:clamp(15px,min(2.4vw,4.7vh),25px);font-weight:700;pointer-events:none}
   #gallery-view{margin:auto;border:0;border-radius:12px;padding:12px;background:var(--paper);width:min(96vw,1400px);max-height:96dvh}
   #gallery-view form{text-align:right}
   #gallery-view img{width:100%;height:68dvh;object-fit:contain;margin-block:8px}
+  #gallery-view .labelled img{margin:0 auto}
+  @media(min-width:1001px){
+    #gallery-view .labelled img{width:auto;height:auto;max-height:68dvh}
+  }
   .pan-tip{display:none}
-  @media(max-width:900px){
+  @media(max-width:1000px){
     .pan-tip{display:block;font-size:15px;margin-top:8px}
     .enlarged{overflow:auto;max-height:62dvh}
     #gallery-view img{width:150vw;max-width:none;height:auto}
@@ -102,6 +116,7 @@ const featured = FEATURED_SLUGS.map(sortBySlug);
     image.src = source.currentSrc || source.src;
     image.srcset = source.srcset;
     zoom.querySelector('.caption')!.textContent = button.nextElementSibling!.textContent;
+    zoom.querySelector('.zoom-frame')!.classList.toggle('labelled', button.parentElement!.classList.contains('labelled'));
     zoom.showModal();
     const view = zoom.querySelector('.enlarged')!;
     view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2;

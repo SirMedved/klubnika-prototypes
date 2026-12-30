@@ -1,0 +1,15 @@
+---
+import { ROOT_IMAGE } from '../lib/site';
+interface Props { alt?: string }
+---
+<span class="seedling" style={{'--plant': 'url(' + ROOT_IMAGE + ')'}}>
+  <img class="roots" src={ROOT_IMAGE} alt={Astro.props.alt ?? ''} width="1122" height="1402" />
+</span>
+<style>
+  /* Split 22Г at the crown. The low arch on the right belongs to the berry. */
+  .seedling{display:block;position:relative;width:var(--plant-width);margin:4% auto 0;
+    --crown:0 37%,34% 37%,46% 40%,50% 40%,61% 34.2%,67% 31.7%,72% 31.7%,81% 34%,100% 34%}
+  .roots{width:100%;height:auto;clip-path:polygon(var(--crown),100% 100%,0 100%)}
+  .seedling::before{content:"";position:absolute;inset:0;background:var(--plant) center/contain no-repeat;
+    transform:scale(1.075);transform-origin:47% 39%;clip-path:polygon(0 0,var(--crown),100% 0)}
+</style>

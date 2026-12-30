@@ -1,20 +1,19 @@
 ---
-import { ROOT_IMAGE } from '../lib/site';
+import RootPlant from './RootPlant.astro';
 
 ---
 <dialog id="root-detail" aria-labelledby="root-title">
   <form method="dialog"><button class="btn btn-blue">Закрыть</button></form>
   <h2 id="root-title">Рассада клубники</h2>
-  <img src={ROOT_IMAGE} alt="Саженец клубники с ягодой и комом земли, оплетённым корнями" width="1122" height="1402" />
+  <RootPlant alt="Саженец клубники с ягодой и комом земли, оплетённым корнями" />
   <p>Иллюстрация саженца с закрытой корневой системой.</p>
 </dialog>
 
 <style>
-  dialog{margin:auto;padding:16px;width:min(94vw,480px);max-height:94dvh;border:0;border-radius:var(--radius);background:var(--paper);color:var(--tx)}
+  dialog{--plant-width:min(100%,45dvh);margin:auto;padding:16px;width:min(94vw,480px);max-height:94dvh;border:0;border-radius:var(--radius);background:var(--paper);color:var(--tx)}
   dialog::backdrop{background:#101a29aa}
   dialog form{text-align:right}
   dialog h2{font-size:22px}
-  dialog img{object-fit:contain;display:block;width:100%;height:min(110vw,575px,58dvh);margin:8px auto}
 </style>
 
 <script>

@@ -59,10 +59,10 @@ button{font:inherit}
 .site-header>*{min-width:0}
 .photo-wrap{grid-area:photo;position:relative;width:min(92%,400px);margin:0 auto 8%}
 .bh-photo{width:100%;border-radius:var(--radius);box-shadow:0 3px 12px #44250945}
-.bh-titles{grid-area:titles;font-size:clamp(28px,2.7vw,36px);font-weight:800;line-height:1.15;letter-spacing:.08em}
+.bh-titles{grid-area:titles;container-type:inline-size;font-size:clamp(28px,2.7vw,36px);font-weight:800;line-height:1.15;letter-spacing:.08em}
 .bh-name{display:block;margin:8px 0}
 .bh-name img{width:100%}
-.bh-sub{letter-spacing:-.03em;font-size:.74em;color:var(--red);margin-top:5px}
+.bh-sub{letter-spacing:-.03em;font-size:5.7cqi;white-space:nowrap;color:var(--blue-d);margin-top:5px}
 .bh-logo{grid-area:bear;justify-self:center;width:clamp(180px,16vw,216px);border:none;background:none;cursor:pointer}
 .bh-contacts{grid-area:contacts;line-height:1.08;font-weight:800;color:var(--navy)}
 .bh-contacts a[href^="tel:"]{font-size:clamp(52px,4.2vw,60px);text-decoration:none;color:var(--phone);paint-order:stroke fill;-webkit-text-stroke:5px var(--yellow);letter-spacing:-.055em}
@@ -91,7 +91,7 @@ button{font:inherit}
 /* ---------- лента меню ---------- */
 .navribbon{background:var(--blue);border-radius:10px;margin-block:14px}
 nav.main{display:grid;grid-template-columns:repeat(8,auto);gap:10px 6px;padding:7px 7px 11px}
-nav.main a{color:#fff;text-decoration:none;font-weight:700;font-size:clamp(17px,1.45vw,19px);letter-spacing:.3px;padding:10px 3px;justify-content:center;display:flex;align-items:center;border-radius:8px;background:var(--blue-d);box-shadow:0 4px var(--navy),inset 0 1px #ffffff66}
+nav.main a{position:relative;color:#fff;text-decoration:none;font-weight:700;font-size:clamp(17px,1.45vw,19px);letter-spacing:.3px;padding:10px 3px;justify-content:center;display:flex;align-items:center;border-radius:8px;background:var(--blue-d);box-shadow:0 4px var(--navy),inset 0 1px #ffffff66}
 nav.main a:hover{background:var(--navy)}
 nav.main a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .cart-point{position:relative;outline:3px solid #ffd344;outline-offset:2px}
@@ -464,10 +464,11 @@ summary{cursor:pointer;font-weight:700}
 body:not(.motion-paused){
   .track span{animation:spring-scroll 29s linear infinite}
   nav.main a{animation:spring-press 4s ease-in-out calc(var(--position)*.5s - 4s) infinite}
-  .cats .cat::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;padding:4px;
+  .cats .cat::before,nav.main a::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;padding:4px;
     background:conic-gradient(from var(--rim),#f21e35,#ff8a00,#ffef30,#16ce59,#00dcff,#225bff,#b130ff,#ff1392,#f21e35);
     mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
     animation:spring-orbit 2s linear infinite}
+  nav.main a::before{padding:3px}
 }
 .motion-paused .preorder{flex-wrap:wrap}
 .motion-paused .track span{animation:none;white-space:normal;width:100%;padding:0}
