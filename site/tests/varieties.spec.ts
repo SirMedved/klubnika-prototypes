@@ -19,67 +19,83 @@ async function fits(page: Page) {
 }
 
 for (const [path, count] of [['catalog/', 99], ['catalog/golubika/', 15]] as const) {
-  test(path + ' covers, summaries, traits and photo attribution', async ({page}) => {
-    test.setTimeout(120_000);
+  // Keep the catalogue-wide uniqueness check independent of browser batches.
+  test(path + ' has distinct descriptions across all batches', async ({page}) => {
     await page.goto(path);
-    await decoded(page.locator('tr[data-item] .product img:visible'),count);
-    const entries = await page.locator('tr[data-item]').evaluateAll(rows => rows.map(row => ({
-      href: row.querySelector('a')!.href,
-      orderable: (row as HTMLElement).dataset.avail === 'yes',
-      status: row.querySelector('button:disabled')?.textContent,
-    })));
-    expect(new Set(entries.map(e => e.href)).size).toBe(count);
-    await page.getByRole('button',{name:'Фото'}).click();
-    await decoded(page.locator('article[data-item] .ph img:visible'),count);
-    const summaries = new Set<string>();
-    for (const {href, orderable, status} of entries) {
-      await page.goto(href);
-      const card = page.locator('.sortcard');
-      const lead = card.locator('.desc');
-      await expect(lead).toBeVisible();
-      const text = await lead.innerText();
-      expect(text, href).toMatch(/^[А-ЯЁ].{24,179}\.$/);
-      expect(text, href).not.toMatch(/готовим|КСД|НСД|Brix|кг с куста/i);
-      summaries.add(text);
-      await expect(card.locator('[data-add]')).toHaveCount(orderable ? 1 : 0);
-      if (status) await expect(card.locator('.badges')).toContainText(status);
-      const slug = href.split('/').at(-2)!;
-      const photos: { file:string; source_page:string; credit:string }[] = path === 'catalog/'
-        ? JSON.parse(readFileSync('src/data/sort-details/' + slug + '.json', 'utf8')).photos
-        : blueberries.filter(b => b.slug === slug).map(b => ({file:slug+'.webp',source_page:b.photoPage,credit:b.credit}));
-      expect(photos.length).toBeGreaterThan(0);
-      await expect(card.locator('.main-ph a')).toHaveCount(photos.length);
-      const displayed = new Set<string>();
-      for (const [index, photo] of photos.entries()) {
-        if (photos.length > 1) {
-          const thumb = card.getByRole('button',{name:'Фото ' + (index + 1),exact:true});
-          await decoded(thumb.locator('img'),1);
-          await thumb.click();
-          await expect(thumb).toHaveAttribute('aria-current','true');
-        }
-        const image = card.locator('.main-ph img:visible');
-        await decoded(image,1);
-        displayed.add(await image.evaluate((img:HTMLImageElement) => img.currentSrc));
-        const credit = card.locator('.credit:visible a').first();
-        await expect(credit).toHaveAttribute('href',photo.source_page);
-        await expect(credit).toHaveText(photo.credit);
-        const zoom = await card.locator('.main-ph a:visible').getAttribute('href');
-        const original = readFileSync(path === 'catalog/' ? 'src/assets/sorts/'+slug+'/'+photo.file : 'public/blueberry/'+photo.file);
-        const enlarged = await page.request.get(zoom!);
-        expect((await enlarged.body()).equals(original),href+' frame '+index).toBe(true);
-      }
-      expect(displayed.size,href).toBe(photos.length);
-      await expect(card.locator('.traits')).toBeHidden();
-      await fits(page);
-      await card.getByText('Подробнее о сорте').press('Enter');
-      await expect(card.locator('.traits')).toBeVisible();
-      expect(await card.locator('.trait').count()).toBeGreaterThanOrEqual(3);
-      await expect(card.locator('.traits')).not.toContainText(text);
-      await expect(lead).toBeVisible();
-      await fits(page);
-    }
-    expect(summaries.size).toBe(count);
+    const descriptions = await page.locator('tr[data-item] .product').evaluateAll(async links =>
+      Promise.all(links.map(async link => {
+        const response = await fetch((link as HTMLAnchorElement).href);
+        const template = document.createElement('template');
+        template.innerHTML = await response.text();
+        return template.content.querySelector('.sortcard .desc')!.textContent!.trim();
+      })));
+    expect(descriptions).toHaveLength(count);
+    expect(new Set(descriptions).size).toBe(count);
   });
+
+  const batchSize = 25;
+  for(let start = 0; start < count; start += batchSize) {
+    const end = Math.min(count, start + batchSize);
+    test(`${path} covers, summaries, traits and photo attribution ${start+1}–${end}`, async ({page}) => {
+      test.setTimeout(120_000);
+      await page.goto(path);
+      await decoded(page.locator('tr[data-item] .product img:visible'),count);
+      const entries = await page.locator('tr[data-item]').evaluateAll(rows => rows.map(row => ({
+        href: row.querySelector('a')!.href,
+        orderable: (row as HTMLElement).dataset.avail === 'yes',
+        status: row.querySelector('button:disabled')?.textContent,
+      })));
+      expect(entries).toHaveLength(count);
+      expect(new Set(entries.map(e => e.href)).size).toBe(count);
+      await page.getByRole('button',{name:'Фото'}).click();
+      await decoded(page.locator('article[data-item] .ph img:visible'),count);
+      for (const {href, orderable, status} of entries.slice(start,end)) {
+        await page.goto(href);
+        const card = page.locator('.sortcard');
+        const lead = card.locator('.desc');
+        await expect(lead).toBeVisible();
+        const text = await lead.innerText();
+        expect(text, href).toMatch(/^[А-ЯЁ].{24,179}\.$/);
+        expect(text, href).not.toMatch(/готовим|КСД|НСД|Brix|кг с куста/i);
+        await expect(card.locator('[data-add]')).toHaveCount(orderable ? 1 : 0);
+        if (status) await expect(card.locator('.badges')).toContainText(status);
+        const slug = href.split('/').at(-2)!;
+        const photos: { file:string; source_page:string; credit:string }[] = path === 'catalog/'
+          ? JSON.parse(readFileSync('src/data/sort-details/' + slug + '.json', 'utf8')).photos
+          : blueberries.filter(b => b.slug === slug).map(b => ({file:slug+'.webp',source_page:b.photoPage,credit:b.credit}));
+        expect(photos.length).toBeGreaterThan(0);
+        await expect(card.locator('.main-ph a')).toHaveCount(photos.length);
+        const displayed = new Set<string>();
+        for (const [index, photo] of photos.entries()) {
+          if (photos.length > 1) {
+            const thumb = card.getByRole('button',{name:'Фото ' + (index + 1),exact:true});
+            await decoded(thumb.locator('img'),1);
+            await thumb.click();
+            await expect(thumb).toHaveAttribute('aria-current','true');
+          }
+          const image = card.locator('.main-ph img:visible');
+          await decoded(image,1);
+          displayed.add(await image.evaluate((img:HTMLImageElement) => img.currentSrc));
+          const credit = card.locator('.credit:visible a').first();
+          await expect(credit).toHaveAttribute('href',photo.source_page);
+          await expect(credit).toHaveText(photo.credit);
+          const zoom = await card.locator('.main-ph a:visible').getAttribute('href');
+          const original = readFileSync(path === 'catalog/' ? 'src/assets/sorts/'+slug+'/'+photo.file : 'public/blueberry/'+photo.file);
+          const enlarged = await page.request.get(zoom!);
+          expect((await enlarged.body()).equals(original),href+' frame '+index).toBe(true);
+        }
+        expect(displayed.size,href).toBe(photos.length);
+        await expect(card.locator('.traits')).toBeHidden();
+        await fits(page);
+        await card.getByText('Подробнее о сорте').press('Enter');
+        await expect(card.locator('.traits')).toBeVisible();
+        expect(await card.locator('.trait').count()).toBeGreaterThanOrEqual(3);
+        await expect(card.locator('.traits')).not.toContainText(text);
+        await expect(lead).toBeVisible();
+        await fits(page);
+      }
+    });
+  }
 }
 
 test('photo credit tracks the frame, including the open licence', async ({page}) => {

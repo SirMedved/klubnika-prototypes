@@ -1,3 +1,4 @@
+import sharp from 'sharp';
 import { test, expect, type Page } from '@playwright/test';
 
 async function seed(page: Page, rows: [string, string, number, number][]) {
@@ -97,14 +98,13 @@ test('help fits a phone and decoration spans both margins and the reading area a
       const visible = (x:number, w:number) => ctx.getImageData(x,0,w,c.height).data.some(Boolean);
       return [visible(0,start), visible(start,end-start), visible(end,c.width-end)];
     })).toEqual([true,true,true]);
-    expect(await field.evaluate((c: HTMLCanvasElement) => {
-      const area = document.querySelector('.page')!.getBoundingClientRect();
-      const scale = c.width / document.documentElement.clientWidth;
-      const x = Math.ceil(area.left * scale);
-      const data = c.getContext('2d')!.getImageData(x,0,c.width - 2*x,c.height).data;
-      for (let i=3;i<data.length;i+=4) if (data[i]>55) return false;
-      return true;
-    })).toBe(true);
+    // Check composited pixels, including any bright berry crossing the text column.
+    const area = (await page.locator('.page').boundingBox())!;
+    const frame = await page.screenshot({ scale:'css', style:
+      'html{background:white!important}body>*:not(canvas){visibility:hidden!important}canvas{background:black}' });
+    const left = Math.ceil(area.x);
+    const pixels = await sharp(frame).extract({left, top:0, width:width-2*left, height:800}).removeAlpha().raw().toBuffer();
+    expect(pixels.every(value=>value>=200)).toBe(true);
     const snapshot = () => field.evaluate((c:HTMLCanvasElement) => c.toDataURL());
     const before = await snapshot();
     await expect.poll(async () => await snapshot() !== before).toBe(true);

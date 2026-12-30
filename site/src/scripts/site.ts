@@ -155,8 +155,7 @@ function berryField(): void {
     y: (i * .618034 + Math.random() / density) % 1 * innerHeight,
     size: 24 + Math.random() * 27, speed: 12 + Math.random() * 22, angle: Math.random() * 6,
   }));
-  let raf = 0, last = 0, margin = 0, width = 0;
-  let shade: CanvasGradient;
+  let raf = 0, last = 0, width = 0;
   const loop = (t: number) => {
     const dt = last ? Math.min((t - last) / 1000, 0.05) : 0;
     last = t;
@@ -176,19 +175,13 @@ function berryField(): void {
         ctx.restore();
       }
     }
-    // Fade even the parts of edge berries that cross the reading area.
-    ctx.save();
-    ctx.globalCompositeOperation = 'destination-in';
-    ctx.fillStyle = shade;
-    ctx.fillRect(0, 0, width, innerHeight);
-    ctx.restore();
     raf = requestAnimationFrame(loop);
   };
   const resize = () => {
     cancelAnimationFrame(raf);
     width = document.documentElement.clientWidth;
     const rect = page.getBoundingClientRect();
-    margin = Math.min(rect.left, width - rect.right);
+    const margin = Math.min(rect.left, width - rect.right);
     c.hidden = document.body.classList.contains('motion-paused');
     if (c.hidden || document.hidden) return;
     const dpr = Math.min(devicePixelRatio, 2);
@@ -197,14 +190,11 @@ function berryField(): void {
     c.style.width = `${width}px`;
     c.style.height = `${innerHeight}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    shade = ctx.createLinearGradient(0, 0, width, 0);
-    const edge = Math.max(0, Math.min(.5, margin / width));
+    // Set the mask once per resize instead of shading every canvas pixel on every frame.
     const bright = margin >= 60 ? '#000e' : '#0006';
-    const fade = Math.max(0, edge - 45 / width);
-    shade.addColorStop(fade, bright);
-    shade.addColorStop(edge, '#0003');
-    shade.addColorStop(1 - edge, '#0003');
-    shade.addColorStop(1 - fade, bright);
+    const fade = Math.max(0, margin - 45);
+    c.style.maskImage = `linear-gradient(to right, ${bright} ${fade}px, #0003 ${margin}px,
+      #0003 calc(100% - ${margin}px), ${bright} calc(100% - ${fade}px))`;
     last = 0;
     raf = requestAnimationFrame(loop);
   };

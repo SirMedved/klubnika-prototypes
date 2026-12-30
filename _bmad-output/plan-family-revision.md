@@ -45,3 +45,7 @@ Observed a rapid double purchase with saved delivery. One isolated press of the 
 
 - [x] Astro check and build, 128 pages. Chromium desktop and mobile, 137 passed. Five duplicate mobile static checks skipped.
 - [ ] Replace only the named blueberry photos once the requested varieties have been identified.
+
+## Pages follow-up
+
+The first remote run hit the 120-second limit on both 99-page strawberry walks. Retained the timeout and full checks, partitioned each walk into groups of at most 25 and checked summary uniqueness across each entire catalogue separately. The canvas now applies a CSS mask on resize. The test samples the rendered contrast over the full reading area. Local rerun passed 147 tests with five duplicate static checks skipped.
