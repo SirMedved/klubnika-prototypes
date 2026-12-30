@@ -21,6 +21,7 @@
   --red:#A23029;         /* цены, кнопки заказа, русские названия, «новинка» */
   --red-d:#AF3029;
   --phone:#db1016; /* выбранный вариант 6Б */
+  --spring-green:#008230;
   --gold:#EED16A;        /* шапки таблиц */
   --category-yellow:#ECCB60;
   --card:#EDEECF;        /* карточки сортов */
@@ -61,8 +62,7 @@ button{font:inherit}
 .bh-titles{grid-area:titles;font-size:clamp(28px,2.7vw,36px);font-weight:800;line-height:1.15;letter-spacing:.08em}
 .bh-name{display:block;margin:8px 0}
 .bh-name img{width:100%}
-.bh-domain,.bh-sub{font-size:.86em;letter-spacing:-.03em;color:var(--navy)}
-.bh-sub{font-size:.74em;color:var(--red);margin-top:5px}
+.bh-sub{letter-spacing:-.03em;font-size:.74em;color:var(--red);margin-top:5px}
 .bh-logo{grid-area:bear;justify-self:center;width:clamp(180px,16vw,216px);border:none;background:none;cursor:pointer}
 .bh-contacts{grid-area:contacts;line-height:1.08;font-weight:800;color:var(--navy)}
 .bh-contacts a[href^="tel:"]{font-size:clamp(52px,4.2vw,60px);text-decoration:none;color:var(--phone);letter-spacing:-.055em}
@@ -120,6 +120,16 @@ nav.main .cart-point::after{content:"☝️ Сюда";position:absolute;top:calc
 .cats .help b{display:block;font-size:16px;margin-bottom:4px}
 .cats .help a{display:block;font-weight:700;color:var(--red);text-decoration:none;font-size:18px}
 main{min-width:0}
+/* Keep moving berries visible between blocks, clear of the text itself. */
+.bh-titles,.bh-contacts a:not(.so),.bh-contacts .lbl,.cats .cap,
+main>:is(.crumbs,.ptitle,.lead,.sec),.recommendations h2.sec,
+.cart-head,.cart-total,.examples>:is(h2,p){
+  background-color:var(--yellow);
+  box-shadow:0 0 0 3px var(--yellow);
+}
+.bh-contacts .lbl,.cats .cap,main>:is(.crumbs,.ptitle,.sec){width:fit-content}
+.bh-contacts .lbl{margin-inline:auto}
+
 
 /* ---------- типографика и блоки ---------- */
 .crumbs{font-size:16px;color:var(--tx2);margin:0 0 10px}
@@ -129,6 +139,12 @@ h1.ptitle{font-size:32px;font-weight:700;line-height:1.2;margin:0 0 10px}
 .lead{font-size:19px;color:var(--tx2);max-width:70ch;margin-bottom:18px}
 h2.sec{font-size:25px;font-weight:700;margin:36px 0 14px;line-height:1.25}
 h2.sec:first-child{margin-top:0}
+.catalog-minimum,.recommendations h2.sec{color:var(--spring-green);font-weight:800}
+.recommendations{margin-top:36px}
+.recommendations h2.sec{grid-column:1 / span 2;container-type:inline-size;margin:0;text-align:center}
+.recommendations h2.sec span{display:block;font-size:clamp(21px,8.6cqi,68px);line-height:1.15;letter-spacing:-.025em}
+.recommendations article:first-of-type{grid-column:1}
+@media(max-width:375px){.recommendations h2.sec{grid-column:1/-1}}
 h3{font-weight:600}
 .panel{background:var(--paper);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
 .panel p+p{margin-top:10px}
@@ -433,7 +449,7 @@ summary{cursor:pointer;font-weight:700}
 /* Весенние заказы */
 [data-payment]{display:block;font-weight:700}
 .spring{margin-bottom:18px}
-.preorder{display:flex;gap:8px;align-items:center;margin-bottom:12px;color:var(--red);font-size:clamp(28.5px,3vw,39px);font-weight:800;background:#fff7d9;border-block:2px solid var(--gold);padding:5px 6px}
+.preorder{display:flex;gap:8px;align-items:center;margin-bottom:12px;color:var(--spring-green);font-size:clamp(28.5px,3vw,39px);font-weight:800;background:#fff7d9;border-block:2px solid var(--gold);padding:5px 6px}
 .track{min-width:0;overflow:hidden;flex:1;display:flex}
 .track span{white-space:nowrap;width:max-content;min-width:100%;padding-right:3em;flex-shrink:0;text-align:center}
 #pause-motion{cursor:pointer;background:var(--paper);color:var(--navy);font-size:16px;padding:9px 12px;border:1px solid var(--navy);border-radius:8px}

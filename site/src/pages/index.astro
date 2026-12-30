@@ -68,8 +68,8 @@ const featured = FEATURED_SLUGS.map(sortBySlug);
     </div>
   </section>
 
-  <h2 class="sec">Рекомендуемые сорта</h2>
-  <div class="grid">
+  <div class="grid recommendations">
+    <h2 class="sec"><span>Рекомендуемые сорта</span></h2>
     {featured.map((s) => <SortCard sort={s} />)}
   </div>
   <p style="margin-top:14px"><a class="btn btn-blue" href={url('catalog/')}>Весь каталог</a></p>

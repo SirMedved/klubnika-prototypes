@@ -49,7 +49,7 @@ test('photo, tile body and table lead to blueberry details with photo credit onl
     await expect(page.locator('.traits')).toContainText('Раннее');
     await expect(page.locator('.price').first()).toHaveText('13,00 руб');
     await expect(page.getByRole('link',{name:'Заказать по телефону'})).toHaveAttribute('href','tel:+375291803282');
-    await expect(page.locator('.credit a')).toContainText('Haley Sater');
+    await expect(page.locator('.credit a')).toContainText('Fall Creek Nursery');
     await expect(page.locator('main')).not.toContainText('Источник описания');
     await page.locator('.main-ph img').evaluate((el: HTMLImageElement) => el.decode());
     await page.getByText('Все сорта голубики').click();

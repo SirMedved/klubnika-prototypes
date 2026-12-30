@@ -141,12 +141,11 @@ document.addEventListener('click', (e) => {
   choosing = true;
 });
 
-// Keep a few bright berries at the edges and a softer layer behind the text.
+// The fixed canvas sits below page content, with the same colours across its full width.
 function berryField(): void {
   const c = document.querySelector<HTMLCanvasElement>('#berryField');
-  const page = document.querySelector<HTMLElement>('.page');
   const ctx = c?.getContext('2d');
-  if (!c || !page || !ctx) return;
+  if (!c || !ctx) return;
   const img = new Image();
   img.src = c.dataset.sprite ?? '';
   const density = Math.max(32, Math.min(60, Math.round(innerWidth / 24)));
@@ -180,8 +179,6 @@ function berryField(): void {
   const resize = () => {
     cancelAnimationFrame(raf);
     width = document.documentElement.clientWidth;
-    const rect = page.getBoundingClientRect();
-    const margin = Math.min(rect.left, width - rect.right);
     c.hidden = document.body.classList.contains('motion-paused');
     if (c.hidden || document.hidden) return;
     const dpr = Math.min(devicePixelRatio, 2);
@@ -190,11 +187,6 @@ function berryField(): void {
     c.style.width = `${width}px`;
     c.style.height = `${innerHeight}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    // Set the mask once per resize instead of shading every canvas pixel on every frame.
-    const bright = margin >= 60 ? '#000e' : '#0006';
-    const fade = Math.max(0, margin - 45);
-    c.style.maskImage = `linear-gradient(to right, ${bright} ${fade}px, #0003 ${margin}px,
-      #0003 calc(100% - ${margin}px), ${bright} calc(100% - ${fade}px))`;
     last = 0;
     raf = requestAnimationFrame(loop);
   };

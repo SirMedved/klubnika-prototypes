@@ -98,13 +98,11 @@ test('help fits a phone and decoration spans both margins and the reading area a
       const visible = (x:number, w:number) => ctx.getImageData(x,0,w,c.height).data.some(Boolean);
       return [visible(0,start), visible(start,end-start), visible(end,c.width-end)];
     })).toEqual([true,true,true]);
-    // Check composited pixels, including any bright berry crossing the text column.
-    const area = (await page.locator('.page').boundingBox())!;
+    // Expose the canvas over white and sample the centre, where the old mask faded red to pink.
     const frame = await page.screenshot({ scale:'css', style:
-      'html{background:white!important}body>*:not(canvas){visibility:hidden!important}canvas{background:black}' });
-    const left = Math.ceil(area.x);
-    const pixels = await sharp(frame).extract({left, top:0, width:width-2*left, height:800}).removeAlpha().raw().toBuffer();
-    expect(pixels.every(value=>value>=200)).toBe(true);
+      'html{background:white!important}body>*:not(canvas){visibility:hidden!important}' });
+    const pixels = await sharp(frame).extract({left:width/4|0, top:0, width:width/2|0, height:800}).removeAlpha().raw().toBuffer();
+    expect(pixels.some((red,i)=> i%3===0 && red>190 && pixels[i+1]!<90 && pixels[i+2]!<90)).toBe(true);
     const snapshot = () => field.evaluate((c:HTMLCanvasElement) => c.toDataURL());
     const before = await snapshot();
     await expect.poll(async () => await snapshot() !== before).toBe(true);

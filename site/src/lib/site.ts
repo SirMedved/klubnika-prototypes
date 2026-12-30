@@ -5,6 +5,8 @@ const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 /** Ссылка внутри сайта с учётом base: url('catalog/') -> /klubnika-prototypes/variant2/catalog/ */
 export const url = (path = ''): string => BASE + path.replace(/^\//, '');
 
+export const ROOT_IMAGE = url('prototypes/roots-4.webp');
+
 export const CONTACTS = {
   orders: { phone: '+375 29 180 32 82', tel: '+375291803282', who: 'Рита', role: 'приём заказов' },
   consult: { phone: '+375 29 640 92 98', tel: '+375296409298', who: 'Владимир', role: 'консультация' },

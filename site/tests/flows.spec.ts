@@ -116,7 +116,7 @@ test('подсказка корзины оставляет доступной н
   await expect(page.locator('#toast .cart-point')).toHaveText('Перейти в корзину',{timeout:1500});
 });
 
-test('new prototypes compare four plants in the list and the tile, keeping the real photo', async ({page}) => {
+test('new prototypes compare four plants in the list and the tile, highlighting the chosen seedling', async ({page}) => {
   await page.goto('');
   await page.locator('nav.main').getByText('ПРОТОТИПЫ').click();
   await expect(page.locator('.examples')).not.toContainText(/WhatsApp|Вальтер|стендом|четыре цифры/i);
@@ -125,6 +125,10 @@ test('new prototypes compare four plants in the list and the tile, keeping the r
   await expect(page.locator('#root-detail')).toBeVisible();
   await page.keyboard.press('Escape');
   const dialog = page.locator('#sample-view');
+  await page.getByRole('button',{name:'Увеличить фото из питомника'}).click();
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('img')).toHaveAttribute('src',/nursery\/roots\.webp$/);
+  await dialog.getByText('Закрыть').click();
   for (const [i, code] of ['22А','22Б','22В','22Г'].entries()) {
     const buttons = page.locator('[data-enlarge="'+code+'"]');
     await expect(buttons).toHaveCount(3);

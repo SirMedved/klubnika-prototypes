@@ -115,7 +115,7 @@ test('legacy cart omits fruiting labels and excludes newly retired plants', asyn
   await fits(page);
 });
 
-test('spring controls, real roots and reduced motion', async ({page}) => {
+test('spring controls, selected roots and reduced motion', async ({page}) => {
   await page.goto('catalog/');
   const ticker = page.locator('.track span').first();
   await expect(ticker).toHaveCSS('animation-name','spring-scroll');
@@ -128,7 +128,8 @@ test('spring controls, real roots and reduced motion', async ({page}) => {
   await expect(ticker).toHaveCSS('animation-name','spring-scroll');
   const root = page.locator('tr[data-name="априка"] .roots');
   await expect(root).toBeVisible();
-  expect(await root.evaluate(el => (el as SVGGraphicsElement).getBBox().height)).toBeGreaterThan(30);
+  await expect(root).toHaveAttribute('src',/roots-4\.webp$/);
+  expect(await root.evaluate(async (el:HTMLImageElement) => { await el.decode(); return el.height; })).toBeGreaterThan(30);
   await expect(page.locator('tr[data-item] .product + button .roots')).toHaveCount(99);
   await page.emulateMedia({ reducedMotion:'reduce' });
   await expect(pause).toBeVisible();
@@ -151,7 +152,7 @@ test('root ball opens large enough to inspect, without following the variety lin
     await trigger.click();
     const modal = page.getByRole('dialog',{name:/рассада/i});
     await expect(modal).toBeVisible();
-    expect((await modal.locator('svg').boundingBox())!.width).toBeGreaterThan(220);
+    expect((await modal.locator('img').boundingBox())!.width).toBeGreaterThan(220);
     await modal.getByRole('button',{name:'Закрыть'}).click();
     await expect(trigger).toBeFocused();
     await page.getByRole('button',{name:'Фото'}).click();
