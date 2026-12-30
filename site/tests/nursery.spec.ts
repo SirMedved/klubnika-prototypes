@@ -108,6 +108,9 @@ test('both tree examples follow the demo and stop on request', async ({page}) =>
 test('the original wordmark stays still while the new lettering cycles and pauses', async ({page}) => {
   await page.goto('prototypes/');
   await page.emulateMedia({reducedMotion:'reduce'});
+  const current = page.locator('#wordmark + p');
+  await expect(current).toContainText('В шапке сейчас логотип 26А и ярко-зелёные номера 27Б.');
+  await expect(current.getByRole('link')).toHaveAttribute('href','/klubnika-prototypes/variant2/');
   const marks = page.locator('.comparison .wordmark');
   await expect(marks).toHaveCount(2);
   const old = marks.first(), rainbow = marks.last();
@@ -154,4 +157,28 @@ test('the header line fits the logo and every navigation rim moves until paused'
   const stopped=await rims();
   await page.waitForTimeout(150);
   expect(await rims()).toEqual(stopped);
+});
+
+test('the nursery caption describes the custom containers', async ({page}) => {
+  await page.goto('about/');
+  const photo = page.locator('figure:has(img[src*="sort-tray"])');
+  await expect(photo.locator('figcaption')).toHaveText('Процесс выращивания клубники осуществляется в специально разработанных и изготовленных нами контейнерах');
+  await expect(photo.locator('img')).toHaveAttribute('alt','Кусты клубники с ягодами в специальных контейнерах');
+  await expect(photo.locator('figcaption')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(page.viewportSize()!.width);
+});
+
+test('the header keeps 26А and both telephone links use 27Б', async ({page}) => {
+  await page.goto('');
+  await expect(page.locator('.bh-name img')).toHaveAttribute('src', /\/prototypes\/logo2\.svg$/);
+  const links = page.locator('.bh-contacts > div > a[href^="tel:"]').filter({hasText:/375/});
+  await expect(links).toHaveText(['+375 29 180 32 82', '+375 29 640 92 98']);
+  await expect(links.first()).toHaveAttribute('href','tel:+375291803282');
+  await expect(links.last()).toHaveAttribute('href','tel:+375296409298');
+  for (const link of await links.all()) {
+    await expect(link).toHaveCSS('color','rgb(0, 166, 51)');
+    await expect(link).toHaveCSS('-webkit-text-stroke-color','rgb(255, 252, 240)');
+    await expect(link.locator('span')).toHaveCSS('color','rgb(0, 166, 51)');
+  }
+  await expect(page.locator('.bh-contacts .lbl')).toHaveText(['Рита, приём заказов', 'Владимир, консультация']);
 });

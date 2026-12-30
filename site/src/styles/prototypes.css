@@ -60,6 +60,6 @@
 #lettering stop{stop-color:hsl(calc(var(--angle) + var(--spectrum)) 92% 38%)}
 body:not(.motion-paused) #lettering{animation:spectrum 5s linear infinite}
 .phone-sample{margin-block:auto;text-align:center;line-height:1.08;color:var(--navy);font-weight:800;container-type:inline-size}
-.phone-sample strong{display:block;font-size:12cqi;letter-spacing:-.055em;color:var(--phone);white-space:nowrap}
+.phone-sample strong{display:block;font-size:12cqi;letter-spacing:-.055em;color:#db1016;white-space:nowrap}
 .phone-sample p+p{margin-top:14px}
-.phone-sample.green{--phone:#00a633}
+.phone-sample.green strong{color:var(--phone-green)}

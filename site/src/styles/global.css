@@ -20,7 +20,7 @@
   --navy:#163B66;        /* КЛУБНИКА-МИНСК */
   --red:#A23029;         /* цены, кнопки заказа, русские названия, «новинка» */
   --red-d:#AF3029;
-  --phone:#db1016; /* выбранный вариант 6Б */
+  --phone-green:#00a633; /* 27Б */
   --spring-green:#008230;
   --gold:#EED16A;        /* шапки таблиц */
   --category-yellow:#ECCB60;
@@ -65,7 +65,7 @@ button{font:inherit}
 .bh-sub{letter-spacing:-.03em;font-size:5.7cqi;white-space:nowrap;color:var(--blue-d);margin-top:5px}
 .bh-logo{grid-area:bear;justify-self:center;width:clamp(180px,16vw,216px);border:none;background:none;cursor:pointer}
 .bh-contacts{grid-area:contacts;line-height:1.08;font-weight:800;color:var(--navy)}
-.bh-contacts a[href^="tel:"]{font-size:clamp(52px,4.2vw,60px);text-decoration:none;color:var(--phone);paint-order:stroke fill;-webkit-text-stroke:5px var(--yellow);letter-spacing:-.055em}
+.bh-contacts a[href^="tel:"]{font-size:clamp(52px,4.2vw,60px);text-decoration:none;color:var(--phone-green);paint-order:stroke fill;-webkit-text-stroke:5px var(--paper);letter-spacing:-.055em}
 .bh-contacts a span{white-space:nowrap}
 .bh-contacts .lbl{display:block;font-size:clamp(24px,2.15vw,32px);margin:6px 0 18px;text-wrap:balance}
 .bh-contacts .email{font-size:18px}
