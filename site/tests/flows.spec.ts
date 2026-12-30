@@ -107,7 +107,7 @@ test('пустая корзина подсказывает путь в ката�
 });
 
 test('подсказка корзины оставляет доступной нижнюю строку меню', async ({page}) => {
-  await page.setViewportSize({width:760,height:1800});
+  await page.setViewportSize({width:760,height:2400});
   await page.goto('catalog/ultrarannie/');
   await page.locator('tr',{hasText:'Альба'}).getByRole('button',{name:'В корзину'}).click();
   await page.locator('#deliveryPicker [value=pickup]').check();

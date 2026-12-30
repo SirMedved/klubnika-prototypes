@@ -199,6 +199,6 @@ export const FEATURED_SLUGS = [
 // Never mix two cultivars' amounts or assume one price when the group has several.
 export function groupPrice(type: Sort['type']): string {
   const amounts = SORTS.filter(s => s.type === type && isOrderable(s))
-    .map(s => `${fmtPrice(s.priceByn)} бел. руб. / ${s.priceRub} рос. руб.`);
+    .map(s => `${fmtPrice(s.priceByn)} бел. руб.`);
   return [...new Set(amounts)].join(' или ') || 'уточняйте в питомнике';
 }

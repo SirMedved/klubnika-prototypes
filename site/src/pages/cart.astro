@@ -1,5 +1,4 @@
 ---
-import { SORTS, typeLabel } from '../lib/sorts';
 import Layout from '../layouts/Layout.astro';
 import DeliveryOptions from '../components/DeliveryOptions.astro';
 import Icon from '../components/Icon.astro';
@@ -9,7 +8,6 @@ import { CONTACTS, url } from '../lib/site';
 <Layout title="Корзина и оформление заказа" description="Соберите заказ рассады клубники и получите готовый текст заявки для Telegram или Viber." active="cart">
   <nav class="crumbs" aria-label="Хлебные крошки"><a href={url()}>Главная</a> / Корзина</nav>
   <h1 class="ptitle">Корзина</h1>
-  <div class="steps-bar" aria-hidden="true"><span class="on">1. Сорта</span><span data-step2>2. Получение и контакты</span><span data-step3>3. Текст заявки</span></div>
 
   <section data-cart-empty hidden class="panel">
     <p><b>Корзина пока пуста.</b></p>
@@ -18,11 +16,22 @@ import { CONTACTS, url } from '../lib/site';
   </section>
 
   <section data-cart-full hidden>
+    <nav class="steps-bar" aria-label="Шаги заказа">
+      <button type="button" data-target="cartRows">1. Сорта</button>
+      <button type="button" data-target="orderForm">2. Получение</button>
+      <button type="button" data-target="fName">3. Контакты</button>
+      <button type="button" data-target="orderResult" disabled>4. Заявка</button>
+    </nav>
     <template id="quantity"><Quantity /></template>
     <p class="warn" id="priceNotice" role="status" hidden></p>
     <div class="cart-head"><span>Сорт</span><span>Цена</span><span>Количество</span><span>Сумма</span><span></span></div>
-    <div id="cartRows" data-types={JSON.stringify(SORTS.map(s => [s.slug, typeLabel(s)]))}></div>
-    <div class="cart-total"><small id="cartCount"></small><span>Итого: <span id="cartTotal">0,00</span> бел. руб. / <span id="cartRub">0</span> рос. руб.</span></div>
+    <div id="cartRows"></div>
+    <div class="cart-total"><small id="cartCount"></small><span>Итого: <span id="cartTotal">0,00</span> бел. руб.</span></div>
+    <div class="next-step">
+      <p role="status" id="nextHint"></p>
+      <button class="btn btn-green" type="button" id="nextAction"></button>
+      <a href={url('catalog/#content')}>Добавить другой сорт</a>
+    </div>
     <p style="text-align:right"><button type="button" class="btn btn-ghost btn-sm" id="cartClear">Очистить корзину</button></p>
 
     <form id="orderForm" class="panel" style="margin-top:22px" novalidate>
@@ -37,7 +46,7 @@ import { CONTACTS, url } from '../lib/site';
         <p>Укажите имя и телефон. Для Белпочты добавьте индекс, населённый пункт, адрес и ФИО получателя.</p>
         <div class="form-grid">
           <div class="field"><label for="fName">Имя</label><input id="fName" autocomplete="name" placeholder="Как к вам обращаться" required /><div class="err" hidden>Напишите, как к вам обращаться</div></div>
-          <div class="field"><label for="fPhone">Телефон</label><small>Начните с +375 или +7</small><input id="fPhone" type="tel" autocomplete="tel" placeholder="+375 29 123-45-67" required /><div class="err" hidden>Введите номер с кодом +375 или +7, минимум 7 цифр</div></div>
+          <div class="field"><label for="fPhone">Телефон</label><input id="fPhone" aria-describedby="phoneCode" type="tel" autocomplete="tel" placeholder="+375 29 123-45-67" required /><small id="phoneCode">Начните с +375 или +7</small><div class="err" hidden>Введите номер с кодом +375 или +7, минимум 7 цифр</div></div>
           <div class="field" data-for="post" hidden><label for="fIndex">Индекс</label><input id="fIndex" inputmode="numeric" placeholder="220000" /></div>
           <div class="field" data-for="post" hidden><label for="fCity">Город, посёлок</label><input id="fCity" placeholder="Минск" /></div>
           <div class="field" data-for="post" hidden><label for="fAddress">Улица, дом, квартира</label><input id="fAddress" placeholder="ул. Ленина 1, кв. 2" /></div>
@@ -69,8 +78,8 @@ import { CONTACTS, url } from '../lib/site';
   </section>
 </Layout>
 <script>
-  import { availableItems, checkOrder, catalogPrice, priceRub, totalRub, unavailable, showDeficits, getDelivery, rememberDelivery, clear, count, fmt, getCart, onCartChange, setQty, total, type CartItem } from '../scripts/cart';
-  import { isDelivery } from '../lib/delivery';
+  import { availableItems, checkOrder, catalogPrice, unavailable, showDeficits, getDelivery, rememberDelivery, clear, count, fmt, getCart, onCartChange, setQty, total, type CartItem } from '../scripts/cart';
+  import { isDelivery, MIN_VARIETY } from '../lib/delivery';
   import { buildOrder } from '../scripts/order';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T | null;
@@ -87,7 +96,7 @@ import { CONTACTS, url } from '../lib/site';
     $<HTMLTextAreaElement>('orderText')!.value = '';
     $('copyBtn')!.textContent = 'Скопировать заявку на заказ';
     $('copyStatus')!.textContent = '';
-    document.querySelector('[data-step3]')?.classList.remove('on');
+    guide();
   }
 
   function saveChange(success: boolean) {
@@ -95,9 +104,6 @@ import { CONTACTS, url } from '../lib/site';
     restore();
     alert('Не удалось сохранить корзину. Проверьте настройки браузера и свободное место.');
   }
-
-  // Older baskets stored the display label with the item.
-  const types = new Map<string, string>(JSON.parse(document.getElementById('cartRows')!.dataset.types!));
 
   function row(i: CartItem): HTMLElement {
     const el = document.createElement('div');
@@ -111,9 +117,8 @@ import { CONTACTS, url } from '../lib/site';
       <button type="button" class="del" aria-label="Убрать из корзины">×</button>`;
     const a = el.querySelector('a');
     if (a) { a.textContent = i.name; a.href = i.href; }
-    el.querySelector('.tp')!.textContent = types.get(i.slug) ?? '';
     const price = catalogPrice(i.slug);
-    if (price !== undefined) el.querySelector('.pr')!.textContent = `${fmt(price)} бел. руб.\n${priceRub(i.slug)} рос. руб.`;
+    if (price !== undefined) el.querySelector('.pr')!.textContent = `${fmt(price)} бел. руб.`;
     el.querySelector('.qt')!.append($<HTMLTemplateElement>('quantity')!.content.cloneNode(true));
     const input = el.querySelector('input');
     if (input) {
@@ -174,7 +179,7 @@ import { CONTACTS, url } from '../lib/site';
     const offered = availableItems(items).filter(item => Number.isSafeInteger(item.qty) && item.qty > 0);
     items.forEach((item, index) => {
       if (unavailable(item.slug)) return;
-      rows!.children[index]!.querySelector('.sum')!.textContent = offered.includes(item) ? `${fmt(item.qty * item.price)} бел. руб.\n${priceRub(item.slug)*item.qty} рос. руб.` : '';
+      rows!.children[index]!.querySelector('.sum')!.textContent = offered.includes(item) ? `${fmt(item.qty * item.price)} бел. руб.` : '';
     });
     const changes = offered.flatMap(i => i.previousPrice === undefined ? [] :
       [`${i.name}: было ${fmt(i.previousPrice)} руб., теперь ${fmt(i.price)} руб.`]);
@@ -182,7 +187,6 @@ import { CONTACTS, url } from '../lib/site';
     notice.hidden = !changes.length;
     notice.textContent = changes.length ? 'Цены изменились. Мы пересчитали корзину. ' + changes.join(' ') : '';
     const amount = total(offered);
-    $('cartRub')!.textContent = String(totalRub(offered));
     $('cartTotal')!.textContent = fmt(amount);
     $('cartCount')!.textContent = String(count(offered)) + ' шт.';
     const d = delivery();
@@ -216,9 +220,59 @@ import { CONTACTS, url } from '../lib/site';
     updateGuidance(editedItems());
   }));
   $('cartClear')?.addEventListener('click', () => { if (confirm('Убрать все сорта из корзины?')) saveChange(clear()); });
-  document.getElementById('orderForm')?.addEventListener('focusin', () => document.querySelector('[data-step2]')?.classList.add('on'));
 
   const val = (id: string) => ($<HTMLInputElement>(id)?.value ?? '').trim();
+  const addressFields = ['fIndex', 'fCity', 'fAddress', 'fReceiver'];
+  const phoneValid = (phone: string) => /^\+(375|7)[\d ()\-]+$/.test(phone) && phone.replace(/\D/g, '').length >= 7;
+  const steps = document.querySelectorAll<HTMLButtonElement>('.steps-bar button');
+  const next = $<HTMLButtonElement>('nextAction')!;
+  function goTo(target: HTMLElement) {
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'center'});
+  }
+  steps.forEach(step => step.onclick = () => {
+    const target = $(step.dataset.target!)!;
+    goTo(target.querySelector<HTMLElement>('input:enabled,button:enabled') ?? target);
+  });
+
+  function guide() {
+    const items = editedItems();
+    const method = delivery();
+    const { problems } = checkOrder(method, items);
+    const bad = items.findIndex(i => unavailable(i.slug) || !Number.isSafeInteger(i.qty) || i.qty < MIN_VARIETY);
+    const draft = !$('orderResult')!.hidden;
+    const required = ['fName', 'fPhone', ...(method === 'post' ? addressFields : [])];
+    const missing = required.find(id => id === 'fPhone' ? !phoneValid(val(id)) : !val(id));
+    const stage = draft ? 3 : bad >= 0 ? 0 : !method ? 1 : problems.length ? 0 : 2;
+    steps.forEach((step,i) => {
+      step.classList.toggle('on', i === stage);
+      if (i === stage) step.setAttribute('aria-current','step');
+      else step.removeAttribute('aria-current');
+      step.disabled = i === 3 && !draft;
+    });
+    function suggest(text:string, label:string, action:()=>void) {
+      $('nextHint')!.textContent = text;
+      next.textContent = label;
+      next.onclick = action;
+    }
+    if (draft) {
+      const copied = $('copyBtn')!.textContent === 'Скопировано';
+      return suggest(copied ? 'Вставьте заявку в чат с Ритой и отправьте.' : 'Проверьте заявку и скопируйте её для отправки.',
+        copied ? 'Выбрать мессенджер' : 'К заявке', () => goTo(copied ? $('orderResult')!.querySelector('a')! : $('copyBtn')!));
+    }
+    if (stage === 0 && items.length) {
+      const item = items[Math.max(0,bad)]!;
+      const field = rows!.children[Math.max(0,bad)]!;
+      const remove = !!unavailable(item.slug);
+      return suggest(problems[0]!, remove ? 'К удалению сорта' : 'Изменить количество',
+        () => goTo(field.querySelector(remove ? '.del' : 'input')!));
+    }
+    if (!method) return suggest('Как вам удобнее получить рассаду?', 'Выбрать способ получения', () => goTo(methods[0]!));
+    if (missing) return suggest('Заполните поле «' + form.querySelector(`label[for="${missing}"]`)!.textContent + '».',
+      'К данным получателя', () => goTo($(missing)!));
+    suggest('Всё заполнено. Проверьте текст перед отправкой.', 'Подготовить заявку', () => form.requestSubmit());
+  }
+
   $('orderForm')?.addEventListener('submit', (e) => {
     e.preventDefault();
     invalidate();
@@ -234,12 +288,12 @@ import { CONTACTS, url } from '../lib/site';
     const phone = val('fPhone');
     const nameErr = $('fName')?.parentElement?.querySelector<HTMLElement>('.err');
     const phoneErr = $('fPhone')?.parentElement?.querySelector<HTMLElement>('.err');
-    const phoneOk = /^\+(375|7)[\d ()\-]+$/.test(phone) && phone.replace(/\D/g, '').length >= 7;
+    const phoneOk = phoneValid(phone);
     if (nameErr) nameErr.hidden = name.length > 0;
     if (phoneErr) phoneErr.hidden = phoneOk;
     if (!name) { $('fName')?.focus(); return; }
     if (!phoneOk) { $('fPhone')?.focus(); return; }
-    const fields = ['fIndex', 'fCity', 'fAddress', 'fReceiver'];
+    const fields = addressFields;
     const missing = fields.filter(id => !val(id));
     if (d === 'post' && missing.length) {
       const warn = $('postalWarn')!;
@@ -258,7 +312,7 @@ import { CONTACTS, url } from '../lib/site';
     $<HTMLTextAreaElement>('orderText')!.value = order;
     const res = $('orderResult')!;
     res.hidden = false;
-    document.querySelector('[data-step3]')?.classList.add('on');
+    guide();
     res.focus();
     res.scrollIntoView({ block: 'start' });
   });
@@ -270,6 +324,7 @@ import { CONTACTS, url } from '../lib/site';
       await navigator.clipboard.writeText(text);
       if ($<HTMLTextAreaElement>('orderText')!.value !== text) return;
       btn.textContent = 'Скопировано';
+      guide();
       $('copyStatus')!.textContent = 'Заявка ещё не отправлена. Отправьте скопированный текст в Telegram или Viber.';
     }
     catch { $<HTMLTextAreaElement>('orderText')?.select(); btn.textContent = 'Выделено: нажмите «Копировать»'; }

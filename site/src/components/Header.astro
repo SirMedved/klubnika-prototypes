@@ -12,40 +12,26 @@ interface Props { active?: NavId }
 const { active } = Astro.props;
 ---
 <header class="site-header">
-  <!-- мобильная шапка по схеме SK: крупные слова, фото, номера -->
-  <div class="mhead">
-    <a href={url()} style="text-decoration:none;color:inherit">
-      <div class="mh-small">ПИТОМНИК</div>
-      <Brand />
-    </a>
-    <div class="mh-site">klubnika-minsk.by</div>
-    <div class="mh-sub">РАССАДА КЛУБНИКИ</div>
-    <Image class="mh-photo" src={headPhoto} alt="Ягоды клубники на нашей плантации" widths={[320, 640]} sizes="78vw" loading="eager" />
-    <div class="mh-phones">
-      <a href={`tel:${CONTACTS.orders.tel}`}>{CONTACTS.orders.phone}</a><span>{CONTACTS.orders.who}, {CONTACTS.orders.role}</span>
-      <a href={`tel:${CONTACTS.consult.tel}`}>{CONTACTS.consult.phone}</a><span>{CONTACTS.consult.who}, {CONTACTS.consult.role}</span>
-    </div>
-    <Social />
+  <div class="bh-titles">
+    <div>ПИТОМНИК</div>
+    <a class="bh-name" href={url()}><img src={url('prototypes/logo2.svg')} alt="Клубника-Минск" width="508" height="138"/></a>
+    <div class="bh-domain">klubnika-minsk.by</div>
+    <div class="bh-sub">РАССАДА КЛУБНИКИ</div>
   </div>
-
-  <!-- десктопная шапка -->
-  <div class="bighead">
-    <div class="bh-row">
-      <Image class="bh-photo" src={headPhoto} alt="Ягоды клубники на нашей плантации" widths={[360, 720]} sizes="360px" loading="eager" />
-      <div class="bh-titles">
-        <div class="bh-domain">ПИТОМНИК</div>
-        <a class="bh-name" href={url()}><Brand /></a>
-        <div class="bh-domain">klubnika-minsk.by</div>
-        <div class="bh-sub">РАССАДА КЛУБНИКИ В МИНСКЕ</div>
+  <div class="photo-wrap">
+    <Image class="bh-photo" src={headPhoto} alt="Ягоды клубники на нашей плантации" widths={[380, 760]} sizes="(max-width: 600px) 90vw, 360px" loading="eager" />
+    <Brand medalOnly />
+  </div>
+  <Bear />
+  <div class="bh-contacts">
+    {[CONTACTS.orders, CONTACTS.consult].map(contact => (
+      <div>
+        <a href={`tel:${contact.tel}`}>{contact.phone.slice(0,7)} <span>{contact.phone.slice(8)}</span></a>
+        <span class="lbl">{contact.who}, {contact.role}</span>
       </div>
-      <Bear />
-      <div class="bh-contacts">
-        <div><a href={`tel:${CONTACTS.orders.tel}`}>{CONTACTS.orders.phone}</a><span class="lbl">{CONTACTS.orders.who}, {CONTACTS.orders.role}</span></div>
-        <div><a href={`tel:${CONTACTS.consult.tel}`}>{CONTACTS.consult.phone}</a><span class="lbl">{CONTACTS.consult.who}, {CONTACTS.consult.role}</span></div>
-        <div><a href={`mailto:${CONTACTS.email}`} style="font-size:17px">{CONTACTS.email}</a></div>
-        <Social />
-      </div>
-    </div>
+    ))}
+    <a class="email" href={`mailto:${CONTACTS.email}`}>{CONTACTS.email}</a>
+    <Social />
   </div>
 </header>
 

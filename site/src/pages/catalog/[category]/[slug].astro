@@ -92,7 +92,7 @@ const jsonLd = {
       <Description summary={d.summary}>
         <Fragment slot="purchase">
           {showPrice && <div class="buy">
-            <div><span class="price">{fmtPrice(s.priceByn)} бел. руб</span> <span class="rub">/ {s.priceRub} рос. руб за стаканчик</span></div>
+            <div><span class="price">{fmtPrice(s.priceByn)} бел. руб</span> <span class="rub">за стаканчик</span></div>
           </div>}
           {isOrderable(s)
             ? (

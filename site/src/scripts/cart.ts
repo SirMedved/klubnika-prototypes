@@ -27,18 +27,11 @@ function isCartItem(x: unknown): x is CartItem {
     && typeof o.qty === 'number' && Number.isSafeInteger(o.qty) && o.qty > 0;
 }
 
-const prices = new Map<string, [number, number]>(JSON.parse(document.body.dataset.prices!));
+const prices = new Map<string, number>(JSON.parse(document.body.dataset.prices!));
 const statuses = new Map(Object.entries<string>(JSON.parse(document.body.dataset.unavailable!)));
 const canonicalSlug = (slug: string) => slug === FLAIR.alias ? FLAIR.slug : slug;
 
-export const catalogPrice = (slug: string) => prices.get(canonicalSlug(slug))?.[0];
-// Use the same live catalogue for both amounts, including baskets saved before RUB display.
-export function priceRub(slug: string): number {
-  const pair = prices.get(canonicalSlug(slug));
-  if (!pair) throw new Error('Сорт отсутствует в прайсе');
-  return pair[1];
-}
-export const totalRub = (items: readonly CartItem[]) => items.reduce((sum, i) => sum + priceRub(i.slug) * i.qty, 0);
+export const catalogPrice = (slug: string) => prices.get(canonicalSlug(slug));
 
 export function unavailable(slug: string) {
   const id = canonicalSlug(slug);

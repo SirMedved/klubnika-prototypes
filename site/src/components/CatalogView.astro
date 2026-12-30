@@ -45,7 +45,7 @@ const groups = current
               <div class="incart" data-incart-for={s.slug}></div>
             </td>
             <td class="hide-m">{s.term}</td>
-            <td class="pr">{s.status !== 'retired' && <>{fmtPrice(s.priceByn)} бел. руб<br /><span class="note">{s.priceRub} рос. руб</span></>}</td>
+            <td class="pr">{s.status !== 'retired' && <>{fmtPrice(s.priceByn)} бел. руб</>}</td>
             <td class="act"><AddButton sort={s} qtyFrom={"row-"+s.slug} small /></td>
           </tr>
         ); })}

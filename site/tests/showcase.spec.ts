@@ -104,13 +104,13 @@ test('manual nursery gallery, playback and pause', async ({page}) => {
   await expect(current).toContainText('Наша плантация под Минском');
 });
 
-test('legacy cart uses current fruiting labels and excludes newly retired plants', async ({page}) => {
+test('legacy cart omits fruiting labels and excludes newly retired plants', async ({page}) => {
   await page.goto('');
   await page.evaluate(() => localStorage.setItem('km-cart-v2',JSON.stringify(
     ['alba','murano','primi'].map((slug,i) => ({slug,name:slug,qty:2,price:i===1?3:2.5,href:'#',type:i===1?'НСД':'однократного плодоношения (КСД)'}))
   )));
   await page.goto('cart/');
-  await expect(page.locator('#cartRows .tp')).toHaveText(['однократного плодоношения','ремонтантный','Отказались от выращивания']);
+  await expect(page.locator('#cartRows .tp')).toHaveText(['','','Отказались от выращивания']);
   await expect(page.locator('#cartTotal')).toHaveText('11,00');
   await fits(page);
 });
@@ -170,7 +170,7 @@ test('both catalogs identify the active crop on details without duplicate naviga
 test('the category outlines move and the announcement can be read in full on pause', async ({page}) => {
   await page.goto('catalog/');
   const cats = page.locator('.cats .cat');
-  const outlines = () => cats.evaluateAll(nodes => nodes.map(n => getComputedStyle(n,'::before').offsetDistance));
+  const outlines = () => cats.evaluateAll(nodes => nodes.map(n => getComputedStyle(n,'::before').backgroundImage));
   const before = await outlines();
   expect(before).toHaveLength(6);
   await expect.poll(async () => (await outlines()).every((v,i) => v !== before[i])).toBe(true);

@@ -1,0 +1,49 @@
+---
+import { url } from '../lib/site';
+import { VARIETY_RULE, DELIVERY } from '../lib/delivery';
+---
+<details class="tour">
+  <summary>Как заказать клубнику?</summary>
+  <div aria-live="polite">
+    <section>
+      <b>1 из 4. Выберите сорт</b>
+      <p>Откройте <a href={url('catalog/#content')}>каталог клубники</a>. Нажмите на фото или название сорта, чтобы узнать о нём больше.</p>
+    </section>
+    <section hidden>
+      <b>2 из 4. Добавьте кусты</b>
+      <p>{VARIETY_RULE} Нажмите «В корзину». При первом добавлении выберите способ получения и подтвердите выбор.</p>
+    </section>
+    <section hidden>
+      <b>3 из 4. Проверьте количество</b>
+      <p>Минск и самовывоз {DELIVERY.pickup.quantity}. Белпочта принимает {DELIVERY.post.quantity}. В <a href={url('cart/#content')}>корзине</a> видно, сколько ещё нужно добавить.</p>
+    </section>
+    <section hidden>
+      <b>4 из 4. Отправьте заявку</b>
+      <p>Укажите контакты и сформируйте заявку. Проверьте текст, скопируйте его, откройте Telegram или Viber, вставьте в чат с Ритой и отправьте.</p>
+    </section>
+  </div>
+  <div class="actions">
+    <button class="btn btn-ghost" type="button" disabled>Назад</button>
+    <button class="btn btn-green" type="button">Дальше</button>
+  </div>
+</details>
+<style>
+  .tour{padding:10px 16px;background:var(--paper);border-radius:12px;color:var(--navy);margin-bottom:16px}
+  section,.actions{margin-top:12px}
+</style>
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('.tour').forEach(tour => {
+    const cards = tour.querySelectorAll('section');
+    const [back, next] = tour.querySelectorAll('button');
+    let index = 0;
+    function show(i:number) {
+      if (i === cards.length) { tour.open = false; tour.querySelector('summary')!.focus(); i = 0; }
+      index = i;
+      cards.forEach((card, j) => card.hidden = i !== j);
+      back!.disabled = i === 0;
+      next!.textContent = i === cards.length - 1 ? 'Закрыть' : 'Дальше';
+    }
+    back!.onclick = () => show(index - 1);
+    next!.onclick = () => show(index + 1);
+  });
+</script>

@@ -8,7 +8,7 @@ test('all berries follow the crown, fall in sequence, then return for the next s
     for (const a of el.getAnimations({subtree:true})) { a.pause(); a.currentTime = time; }
     return Array.from(el.querySelectorAll('.fall'), fruit => {
       const box = fruit.getBoundingClientRect();
-      return {x:box.x, y:box.y, bottom:box.bottom, onBranch:new DOMMatrix(getComputedStyle(fruit).transform.replace('none','')).isIdentity};
+      return {x:box.x, y:box.y, right:box.right, bottom:box.bottom, onBranch:new DOMMatrix(getComputedStyle(fruit).transform.replace('none','')).isIdentity};
     });
   }, ms);
   const initial = await frame(0);
@@ -16,18 +16,18 @@ test('all berries follow the crown, fall in sequence, then return for the next s
   const moving = await frame(150);
   expect(moving.every((f,i) => f.onBranch && f.x > initial[i].x + 1)).toBe(true);
   expect(await frame(750)).toEqual(initial);
-  const falling = await frame(2000);
+  const falling = await frame(1500);
   expect(falling.every((f,i) => f.y > initial[i].y + 3)).toBe(true);
-  const mid = await frame(2850);
-  for (const side of [mid.filter(f => f.x < 100),mid.filter(f => f.x >= 100)]) {
-    const ys = side.map(f=>f.y).sort((a,b)=>a-b);
-    expect(ys).toHaveLength(5);
-    expect(ys.slice(1).every((v,i)=>v-ys[i]>12)).toBe(true);
+  const landed = await frame(2600);
+  const box = (await logo.locator('.scene').boundingBox())!;
+  for (const [i,f] of landed.entries()) {
+    expect(Math.abs(f.x - initial[i].x)).toBeLessThan(box.width * .04);
+    for (const other of landed.slice(i+1)) {
+      expect(f.right < other.x || other.right < f.x || f.bottom < other.y || other.bottom < f.y).toBe(true);
+    }
+    expect((f.bottom - box.y)/box.height).toBeGreaterThan(.79);
+    expect((f.bottom - box.y)/box.height).toBeLessThan(.99);
   }
-  const landed = await Promise.all(initial.map(async (_, i) => (await frame(3600 + [0,1,0,1,2,3,4,2,3,4][i]*175))[i]));
-  expect(landed.every((f,i) => f.y > falling[i].y)).toBe(true);
-  const height = await page.evaluate(()=>innerHeight);
-  for (const {bottom} of landed) expect(Math.abs(bottom - height)).toBeLessThan(3);
   expect(await frame(5000)).toEqual(initial);
   expect(await frame(5150)).toEqual(moving);
 });
@@ -79,17 +79,18 @@ test('demo starts on reload and ignores OS motion changes and legacy pause', asy
   }
 });
 
-test('after scrolling a visible tree the berries reach the new screen bottom', async ({page}) => {
+test('after scrolling a visible tree the berries stay under the tree', async ({page}) => {
   await page.goto('');
   await page.evaluate(()=>window.scrollTo(0,40));
   await page.waitForFunction(()=>scrollY===40);
   await expect.poll(()=>page.locator('.bh-logo').evaluate(logo=>{
     for(const animation of logo.getAnimations({subtree:true})) {
       animation.pause();
-      animation.currentTime = 3600 + Number(animation.effect!.getTiming().delay);
+      animation.currentTime = 2600 + Number(animation.effect!.getTiming().delay);
     }
     const fruit = [...logo.querySelectorAll('.fall')];
-    return fruit.filter(f=>Math.abs(f.getBoundingClientRect().bottom - innerHeight)<3).length;
+    const scene = logo.querySelector('.scene')!.getBoundingClientRect();
+    return fruit.filter(f=>Math.abs(f.getBoundingClientRect().bottom - scene.y - .88*scene.height)<.11*scene.height).length;
   })).toBe(10);
 });
 

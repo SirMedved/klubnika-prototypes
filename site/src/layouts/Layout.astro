@@ -4,6 +4,7 @@
 import '../styles/global.css';
 import DeliveryOptions from '../components/DeliveryOptions.astro';
 import Roots from '../components/Roots.astro';
+import OrderGuide from '../components/OrderGuide.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CategoryColumn from '../components/CategoryColumn.astro';
@@ -37,7 +38,7 @@ const fullTitle = title.includes('Клубника-Минск') ? title : `${tit
 </head>
 <body
   data-demo={import.meta.env.PUBLIC_SITE_MODE !== 'production' ? 'true' : undefined}
-  data-prices={JSON.stringify(SORTS.filter(s => s.status !== 'retired').map(s => [s.slug, [s.priceByn, s.priceRub]]))}
+  data-prices={JSON.stringify(SORTS.filter(s => s.status !== 'retired').map(s => [s.slug, s.priceByn]))}
   data-unavailable={JSON.stringify(Object.fromEntries(SORTS.filter(s => !isOrderable(s)).map(s => [s.slug, statusLabel(s)])))}>
   {active !== "cart" && <dialog id="deliveryPicker" aria-labelledby="pickerTitle">
     <form method="dialog">
@@ -55,6 +56,7 @@ const fullTitle = title.includes('Клубника-Минск') ? title : `${tit
   <Header active={active} />
   <div class="page" data-browse={active === "catalog" || active === "blueberry" ? "true" : undefined}>
     <main id="content">
+      {(active === 'home' || active === 'catalog' || active === 'cart') && <OrderGuide />}
       <slot />
     </main>
     <CategoryColumn activeCategory={activeCategory} hideHelp={hideHelp} />

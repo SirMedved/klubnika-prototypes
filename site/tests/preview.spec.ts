@@ -122,7 +122,7 @@ test('фокус количества и нажатие плюса сразу п
   await page.keyboard.press('Space');
   await expect(plus).toBeFocused();
   await expect(input).toHaveValue('10');
-  await expect(page.locator('.cart-row .sum')).toHaveText('25,00 бел. руб. 1250 рос. руб.');
+  await expect(page.locator('.cart-row .sum')).toHaveText('25,00 бел. руб.');
   await page.reload();
   await expect(input).toHaveValue('10');
 });

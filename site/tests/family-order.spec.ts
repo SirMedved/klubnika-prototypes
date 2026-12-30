@@ -27,7 +27,7 @@ test('returning customer gets current prices, eligibility, notice and draft even
   await page.locator('#fName').fill('Тест');
   await page.locator('#fPhone').fill('+79991234567');
   await page.locator('#orderForm [type=submit]').click();
-  await expect(page.locator('#orderText')).toHaveValue(/Альба: 30 шт × 2,50 = 75,00 руб.*3750 рос\. руб\.\n\nВсего: 30 шт на 75,00 руб.*3750 рос\. руб/);
+  await expect(page.locator('#orderText')).toHaveValue(/Альба: 30 шт × 2,50 = 75,00 руб.*Беларусь\)\n\nВсего: 30 шт на 75,00 руб.*Беларусь/);
 });
 
 test('picker and cart use current prices for both Flair spellings', async ({page}) => {
@@ -69,7 +69,7 @@ test('retired varieties have labels without prices, offers or purchase and can b
   await expect(page.locator('[data-cart-empty]')).toBeVisible();
 });
 
-test('help fits a phone and decoration stays outside the reading area after resize', async ({page}) => {
+test('help fits a phone and decoration spans both margins and the reading area after resize', async ({page}) => {
   await page.setViewportSize({width:320,height:640});
   await page.goto('catalog/ultrarannie/alba/');
   const help = page.getByRole('button',{name:'Нужна помощь?'});
@@ -96,7 +96,15 @@ test('help fits a phone and decoration stays outside the reading area after resi
       if (!start) return false;
       const visible = (x:number, w:number) => ctx.getImageData(x,0,w,c.height).data.some(Boolean);
       return [visible(0,start), visible(start,end-start), visible(end,c.width-end)];
-    })).toEqual([true,false,true]);
+    })).toEqual([true,true,true]);
+    expect(await field.evaluate((c: HTMLCanvasElement) => {
+      const area = document.querySelector('.page')!.getBoundingClientRect();
+      const scale = c.width / document.documentElement.clientWidth;
+      const x = Math.ceil(area.left * scale);
+      const data = c.getContext('2d')!.getImageData(x,0,c.width - 2*x,c.height).data;
+      for (let i=3;i<data.length;i+=4) if (data[i]>55) return false;
+      return true;
+    })).toBe(true);
     const snapshot = () => field.evaluate((c:HTMLCanvasElement) => c.toDataURL());
     const before = await snapshot();
     await expect.poll(async () => await snapshot() !== before).toBe(true);
@@ -107,8 +115,8 @@ test('help fits a phone and decoration stays outside the reading area after resi
 test('Aprica can be ordered, unknown saved varieties cannot contribute', async ({page}) => {
   await seed(page, [['aprika','Априка',1,2],['unknown','Старый сорт',40,3],['alba','Альба',1,2.5]]);
   await page.goto('cart/');
-  await expect(page.locator('[data-slug=aprika] .tp')).toHaveText('однократного плодоношения');
-  await expect(page.locator('[data-slug=aprika] .pr')).toHaveText('2,50 бел. руб. 125 рос. руб.');
+  await expect(page.locator('[data-slug=aprika] .tp')).toHaveText('');
+  await expect(page.locator('[data-slug=aprika] .pr')).toHaveText('2,50 бел. руб.');
   await expect(page.locator('[data-slug=unknown] .tp')).toHaveText('Нет в каталоге');
   await expect(page.locator('[data-slug=unknown] .pr')).toBeEmpty();
   await expect(page.locator('#cartTotal')).toHaveText('5,00');
@@ -229,7 +237,7 @@ test('picker identifies a short saved line even at the total minimum', async ({p
   await expect(page.getByRole('dialog')).toContainText('«Альба». Добавьте ещё 1 шт.');
 });
 
-test('only +375 and +7 produce a valid draft with current BYN and RUB prices', async ({page}) => {
+test('only +375 and +7 produce a valid draft with current BYN prices', async ({page}) => {
   await seed(page, [['alba','Альба',15,2]]);
   await page.goto('cart/');
   await page.locator('[value=minsk]').check();
@@ -239,8 +247,8 @@ test('only +375 and +7 produce a valid draft with current BYN and RUB prices', a
   for (const number of ['+375 29 123-45-67', '+7 (999) 123-45-67']) {
     await phone.fill(number);
     await submit.click();
-    await expect(draft).toHaveValue(/37,50 руб.*1875 рос\. руб/);
-    await expect(draft).toHaveValue(/125 × 15 = 1875/);
+    await expect(draft).toHaveValue(/37,50 руб.*Беларусь/);
+    await expect(draft).not.toHaveValue(/рос\. руб/);
     expect(await draft.inputValue()).toContain(number);
   }
   for (const number of ['', '+7', '+375', '89111234567','+48 1234567','3+751234567','+7+3751234567']) {
@@ -252,17 +260,17 @@ test('only +375 and +7 produce a valid draft with current BYN and RUB prices', a
   }
 });
 
-test('amounts in both currencies follow edits and removals at the narrowest width', async ({page}) => {
+test('BYN amounts follow edits and removals at the narrowest width', async ({page}) => {
   await page.setViewportSize({width:320,height:820});
   await seed(page,[['alba','Альба',6,2.50],['murano','Мурано',9,3]]);
   await page.goto('cart/');
   await expect(page.locator('#cartTotal')).toHaveText('42,00');
-  await expect(page.locator('#cartRub')).toHaveText('2100');
+  await expect(page.locator('main')).not.toContainText('рос. руб');
   await page.locator('#cart-alba').fill('7');
   await page.locator('#cart-alba').blur();
-  await expect(page.locator('#cartRub')).toHaveText('2225');
+  await expect(page.locator('#cartTotal')).toHaveText('44,50');
   await page.locator('[data-slug=murano] .del').click();
   await expect(page.locator('#cartTotal')).toHaveText('17,50');
-  await expect(page.locator('#cartRub')).toHaveText('875');
+  await expect(page.locator('#cartRub')).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(320);
 });

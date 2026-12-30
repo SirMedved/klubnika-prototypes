@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import OrderGuide from '../components/OrderGuide.astro';
+import { blueberries } from '../lib/blueberries';
 import Brand from '../components/Brand.astro';
 import RootButton from '../components/RootButton.astro';
 import { url } from '../lib/site';
@@ -16,18 +18,39 @@ const variants = [
   ['22Г', 'С ягодой'],
 ];
 ---
-<Layout title="Прототипы" description="Сравните четыре изображения корней рассады в каталоге." active="prototypes">
+<Layout title="Прототипы" description="Посмотрите подсказки для заказа, корни рассады и фотографии голубики." active="prototypes">
   <h1 class="ptitle">Прототипы</h1>
   <div class="examples">
     <details class="changes">
       <summary>Что изменилось на сайте</summary>
       <ul>
-        <li>Монета поворачивается на ребро, медведь трясёт дерево каждые пять секунд. Ягоды долетают до низа экрана.</li>
-        <li>В меню «Клубника» выделена зелёным, «Голубика» синим. По краям боковых кнопок бежит огонёк.</li>
-        <li>Цены на клубнику и суммы в корзине указаны в белорусских и российских рублях. В заявке телефон начинается с +375 или +7.</li>
+        <li>Монета поворачивается на ребро, медведь трясёт дерево каждые пять секунд. Ягоды падают под дерево. Фоновые ягоды падают по всему экрану.</li>
+        <li>В меню «Клубника» выделена зелёным, «Голубика» синим. У боковых кнопок переливается радужная рамка.</li>
+        <li>Цены на клубнику и суммы в корзине указаны в белорусских рублях. В заявке телефон начинается с +375 или +7.</li>
         <li>На главной галерея открывается снимком плантации. Видео с ярмарки осталось.</li>
       </ul>
     </details>
+    <h2 id="guide">23 · Подсказки при заказе</h2>
+    <p>23А · На главной и в каталоге можно открыть инструкцию и пройти четыре шага.</p>
+    <OrderGuide />
+    <div class="sample" id="basket-example">
+      <h3>23Б · Следующий шаг в корзине</h3>
+      <p>Пример с самовывозом. Настоящая корзина не изменится.</p>
+      <p><b>Альба · <span id="example-count">14</span> шт.</b></p>
+      <div class="next-step">
+        <p id="example-hint" role="status"></p>
+        <button type="button" class="btn btn-green" id="example-more">Добавить куст</button>
+      </div>
+    </div>
+    <section class="sample" id="tour-example">
+      <h3>23В · Подсказка у кнопки</h3>
+      <p>Попробуйте путь от главной до корзины. Это учебный пример.</p>
+      <div class="next-step" aria-live="polite">
+        <p id="tour-hint">Откройте каталог клубники.</p>
+        <button type="button" class="btn btn-blue" id="tour-go">Клубника</button>
+      </div>
+      <button type="button" id="tour-reset" class="btn btn-ghost">Начать заново</button>
+    </section>
     <h2>Как показать корни рассады?</h2>
     <p>Назовите код голосом или опишите, что изменить. Нажмите на саженец, чтобы рассмотреть корни крупно.</p>
     <div class="current-root">
@@ -47,7 +70,7 @@ const variants = [
             <Image src={photo.src} alt="" width={100} height={100} loading="lazy"/>
             <strong>{alba.name}</strong>
             <button type="button" class="root-icon" data-enlarge={code} aria-label={'Корни в списке ' + code} aria-haspopup="dialog"><img src={src} alt="" loading="lazy"/></button>
-            <div class="quote">{fmtPrice(alba.priceByn)} бел. руб.<br/>{alba.priceRub} рос. руб.</div>
+            <div class="quote">{fmtPrice(alba.priceByn)} бел. руб.</div>
           </div>
           <div class="pcard">
             <div class="ph"><Image src={photo.src} alt={alba.name} width={280} height={280} loading="lazy"/></div>
@@ -55,17 +78,27 @@ const variants = [
               <div class="sort-heading"><span class="name">{alba.name}</span>
                 <button type="button" class="root-icon" data-enlarge={code} aria-label={'Корни в карточке ' + code} aria-haspopup="dialog"><img src={src} alt="" loading="lazy"/></button>
               </div>
-              <div class="price">{fmtPrice(alba.priceByn)} бел. руб.<small>{alba.priceRub} рос. руб.</small></div>
+              <div class="price">{fmtPrice(alba.priceByn)} бел. руб.</div>
             </div>
           </div>
         </section>;
       })}
     </div>
+    <h2 id="blueberry-photos">24 · Фото голубики</h2>
+    <p>Какие фото заменить? Назовите номера. Нажмите на снимок, чтобы открыть сорт.</p>
+    <div class="blue-samples">
+      {blueberries.map((b,i) => (
+        <a href={b.href + '#content'}>
+          <img src={b.photo} alt={b.name} loading="lazy" />
+          <b>{i+1}. {b.name}</b>
+        </a>
+      ))}
+    </div>
     <h2>Название и золотой знак</h2>
     <div class="brand-example"><Brand /></div>
     <p>1В · Надпись «Минск» заходит на последние буквы «КА».</p>
-    <p>2А · В центре QUALITY, внизу «КАЧЕСТВО». 15Б · Полуоборот через ребро.</p>
-    <img class="medal-detail" src={url('prototypes/medal0.svg')} width="280" height="280" alt="Надписи на монете крупно. Клубника-Минск, QUALITY, КМ, КАЧЕСТВО" />
+    <p>2А · В центре QUALITY. 15Б · Полуоборот через ребро.</p>
+    <img class="medal-detail" src={url('prototypes/medal0.svg')} width="280" height="280" alt="Надписи на монете крупно. Клубника-Минск, QUALITY, КМ" />
   </div>
   <dialog id="sample-view" aria-labelledby="sample-label">
     <form method="dialog"><strong id="sample-label"></strong><button class="btn btn-blue">Закрыть</button></form>
@@ -73,6 +106,38 @@ const variants = [
   </dialog>
 </Layout>
 <script>
+  import { validateOrder } from '../lib/delivery';
+  const example = document.querySelector<HTMLButtonElement>('#example-more')!;
+  const hint = document.getElementById('example-hint')!;
+  const amount = document.getElementById('example-count')!;
+  function sample(qty:number) {
+    const { problems } = validateOrder('pickup', [{name:'Альба', qty}]);
+    amount.textContent = String(qty);
+    hint.textContent = problems[0] ?? 'Теперь укажите имя и телефон.';
+    example.textContent = problems.length ? 'Добавить куст' : 'Начать заново';
+    example.onclick = () => sample(problems.length ? qty + 1 : 14);
+  }
+  sample(14);
+  const tourGo = document.querySelector<HTMLButtonElement>('#tour-go')!;
+  const tourHint = document.getElementById('tour-hint')!;
+  const stops = [
+    ['Откройте каталог клубники.', 'Клубника'],
+    ['Нажмите на название, чтобы посмотреть сорт.', 'Альба'],
+    ['Добавьте пять кустов Альбы.', 'В корзину'],
+    ['Выберите, как получить заказ.', 'Самовывоз'],
+    ['Подтвердите выбор.', 'Подтвердить добавление'],
+    ['Добавлено 5 кустов. Откройте корзину.', 'Перейти в корзину'],
+    [validateOrder('pickup', [{name:'Альба', qty:5}]).hint, 'Добавить ещё 10 кустов'],
+    ['В корзине 15 кустов. Теперь укажите контакты и подготовьте заявку.', 'Завершить пример'],
+  ] as const;
+  function showStop(index:number) {
+    const [hint, caption] = stops[index]!;
+    tourHint.textContent = hint;
+    tourGo.textContent = caption;
+    tourGo.onclick = () => showStop((index + 1) % stops.length);
+  }
+  showStop(0);
+  document.getElementById('tour-reset')!.onclick = () => showStop(0);
   const modal = document.querySelector<HTMLDialogElement>('#sample-view')!;
   document.querySelectorAll<HTMLButtonElement>('[data-enlarge]').forEach(button => {
     button.addEventListener('click', () => {

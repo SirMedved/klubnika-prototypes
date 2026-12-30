@@ -18,7 +18,7 @@ const cover = detailsFor(s).cover;
   <div class="body">
     <div class="sort-heading"><a class="name" href={href}>{s.name}</a><RootButton /></div>
     <div class="meta">{s.term}</div>
-    {s.status !== 'retired' && <div class="price">{fmtPrice(s.priceByn)} бел. руб.<small>{s.priceRub} рос. руб.</small></div>}
+    {s.status !== 'retired' && <div class="price">{fmtPrice(s.priceByn)} бел. руб.</div>}
     <div class="incart" data-incart-for={s.slug}></div>
     <div class="btns">
       <AddButton sort={s} small />

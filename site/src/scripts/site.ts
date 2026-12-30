@@ -1,6 +1,6 @@
 // Общее поведение всех страниц: меню, бейдж корзины, кнопки «В корзину», матрица ягод.
 import { MIN_VARIETY, isDelivery, type Delivery } from '../lib/delivery';
-import { availableItems, checkOrder, getCart, showDeficits, getDelivery, rememberDelivery, totalRub, total, fmt, add, count, onCartChange, qtyOf } from './cart';
+import { availableItems, checkOrder, getCart, showDeficits, getDelivery, rememberDelivery, total, fmt, add, count, onCartChange, qtyOf } from './cart';
 
 // Pages is a demo even when Astro is built with production optimizations.
 const system = matchMedia('(prefers-reduced-motion: reduce)');
@@ -85,6 +85,8 @@ function toast(text: string, added = false): void {
 }
 
 // ---------- кнопки «В корзину» ----------
+let lastAdded: { slug: string; qty: number; time: number } | undefined;
+let choosing = false;
 const picker = document.querySelector<HTMLDialogElement>('#deliveryPicker')!;
 document.addEventListener('click', (e) => {
   if (!(e.target instanceof Element)) return;
@@ -98,16 +100,19 @@ document.addEventListener('click', (e) => {
     return;
   }
   const btn = e.target.closest<HTMLElement>('[data-add]');
-  if (!btn || picker.open) return;
+  if (!btn || choosing || picker.open) return;
   const { slug, name, type, price, href, qtyFrom } = btn.dataset;
   if (!slug || !name || !type || !price || !href || !qtyFrom) return;
   const input = document.getElementById(qtyFrom);
   if (!(input instanceof HTMLInputElement) || !input.reportValidity()) return;
   const qty = input.valueAsNumber;
+  // Only debounce duplicate purchases. Quantity controls always count every press.
+  if (lastAdded?.slug === slug && lastAdded.qty === qty && performance.now() - lastAdded.time < 400) return;
   const commit = (method?: Delivery) => {
     const result = add({ slug, name, type, href, price: Number(price) }, qty);
     if (result === 'invalid') return toast('Проверьте количество и наличие сорта.');
     if (result === 'storage') return toast('Не удалось сохранить корзину. Проверьте настройки браузера и свободное место.');
+    lastAdded = { slug, qty, time: performance.now() };
     const warning = method && !rememberDelivery(method) ? ' Выберите способ получения в корзине.' : '';
     toast(`Добавлено: ${name}, ${qty} шт.${warning}`, true);
   };
@@ -121,20 +126,22 @@ document.addEventListener('click', (e) => {
   const form = picker.querySelector('form')!;
   form.reset();
   picker.returnValue = '';
-  picker.querySelector('#pendingItem')!.textContent = `${name}, ${qty} шт. В корзине будет ${count(available)} шт. на ${fmt(total(available))} руб. (Беларусь) / ${totalRub(available)} рос. руб.`;
+  picker.querySelector('#pendingItem')!.textContent = `${name}, ${qty} шт. В корзине будет ${count(available)} шт. на ${fmt(total(available))} руб. (Беларусь)`;
   const warning = picker.querySelector<HTMLElement>('#pendingWarning')!;
   warning.textContent = checkOrder(null, items).lineWarning;
   warning.hidden = !warning.textContent;
   showDeficits(picker, items);
   picker.addEventListener('close', () => {
+    choosing = false;
     const method = new FormData(form).get('delivery');
     if (picker.returnValue !== 'add' || !isDelivery(method)) return;
     commit(method);
   }, { once: true });
   picker.showModal();
+  choosing = true;
 });
 
-// Layout reserves gutters on both sides, even on a phone. Keep rotation inside them.
+// Keep a few bright berries at the edges and a softer layer behind the text.
 function berryField(): void {
   const c = document.querySelector<HTMLCanvasElement>('#berryField');
   const page = document.querySelector<HTMLElement>('.page');
@@ -142,11 +149,14 @@ function berryField(): void {
   if (!c || !page || !ctx) return;
   const img = new Image();
   img.src = c.dataset.sprite ?? '';
-  const berries = Array.from({length: 14}, (_, i) => ({
-    right: i % 2, x: Math.random(), y: (i + Math.random()) / 14 * innerHeight,
-    size: 16 + Math.random() * 18, speed: 12 + Math.random() * 22, angle: Math.random() * 6,
+  const density = Math.max(32, Math.min(60, Math.round(innerWidth / 24)));
+  const berries = Array.from({length: density}, (_, i) => ({
+    edge: i < 6, right: i % 2, x: (i - 6 + Math.random()) / (density - 6),
+    y: (i * .618034 + Math.random() / density) % 1 * innerHeight,
+    size: 24 + Math.random() * 27, speed: 12 + Math.random() * 22, angle: Math.random() * 6,
   }));
   let raf = 0, last = 0, margin = 0, width = 0;
+  let shade: CanvasGradient;
   const loop = (t: number) => {
     const dt = last ? Math.min((t - last) / 1000, 0.05) : 0;
     last = t;
@@ -155,17 +165,23 @@ function berryField(): void {
       b.y += b.speed * dt;
       if (b.y > innerHeight + 30) b.y = -30;
       b.angle += dt * 0.3;
-      const size = Math.min(b.size, margin / Math.SQRT2);
-      const radius = size / Math.SQRT2;
-      const x = radius + b.x * (margin - 2 * radius);
+      const size = b.size;
+      const inset = size / 2;
+      const x = b.edge ? (b.right ? width - inset : inset) : inset + b.x * (width - size);
       if (img.complete && img.naturalWidth) {
         ctx.save();
-        ctx.translate(b.right ? width - x : x, b.y);
+        ctx.translate(x, b.y);
         ctx.rotate(b.angle);
         ctx.drawImage(img, -size / 2, -size / 2, size, size);
         ctx.restore();
       }
     }
+    // Fade even the parts of edge berries that cross the reading area.
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, 0, width, innerHeight);
+    ctx.restore();
     raf = requestAnimationFrame(loop);
   };
   const resize = () => {
@@ -173,7 +189,7 @@ function berryField(): void {
     width = document.documentElement.clientWidth;
     const rect = page.getBoundingClientRect();
     margin = Math.min(rect.left, width - rect.right);
-    c.hidden = margin <= 0 || document.body.classList.contains('motion-paused');
+    c.hidden = document.body.classList.contains('motion-paused');
     if (c.hidden || document.hidden) return;
     const dpr = Math.min(devicePixelRatio, 2);
     c.width = width * dpr;
@@ -181,6 +197,14 @@ function berryField(): void {
     c.style.width = `${width}px`;
     c.style.height = `${innerHeight}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    shade = ctx.createLinearGradient(0, 0, width, 0);
+    const edge = Math.max(0, Math.min(.5, margin / width));
+    const bright = margin >= 60 ? '#000e' : '#0006';
+    const fade = Math.max(0, edge - 45 / width);
+    shade.addColorStop(fade, bright);
+    shade.addColorStop(edge, '#0003');
+    shade.addColorStop(1 - edge, '#0003');
+    shade.addColorStop(1 - fade, bright);
     last = 0;
     raf = requestAnimationFrame(loop);
   };

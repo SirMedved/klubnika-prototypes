@@ -82,7 +82,7 @@ test.describe('собранный сайт', () => {
 test('both strawberry price groups are shown in the catalogue and FAQ', () => {
   for (const file of ['catalog/index.html','faq/index.html']) {
     const html = fs.readFileSync(path.join(DIST, file), 'utf8');
-    for (const text of ['2,50 бел. руб. / 125 рос. руб.', '3,00 бел. руб. / 150 рос. руб.']) {
+    for (const text of ['2,50 бел. руб.', '3,00 бел. руб.']) {
       expect(html.replace(/<script[^>]*>.*?<\/script>/gs,'')).toContain(text);
     }
   }
