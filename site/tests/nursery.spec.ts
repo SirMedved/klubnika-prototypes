@@ -1,0 +1,129 @@
+import sharp from 'sharp';
+import { test, expect } from '@playwright/test';
+
+test('a whole berry crosses the top of the catalogue caption', async ({page}) => {
+  await page.clock.install();
+  await page.goto('catalog/');
+  await page.evaluate(() => document.fonts.ready);
+  await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now()) + 500));
+  const top = await page.locator('.cats .cap').evaluate(async caption => {
+    caption.scrollIntoView({block:'center'});
+    const {x,y,width} = caption.getBoundingClientRect();
+    const canvas = document.querySelector<HTMLCanvasElement>('#berryField')!;
+    const berry = new Image();
+    berry.src = canvas.dataset.sprite!;
+    await berry.decode();
+    const ctx = canvas.getContext('2d')!;
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    const left = Math.round(x + width/2);
+    ctx.drawImage(berry,left-25,Math.round(y)-25,50,50);
+    return {left:left-10,top:Math.round(y)-9};
+  });
+  const image = await page.screenshot({scale:'css'});
+  const pixels = await sharp(image).extract({...top,width:20,height:12}).removeAlpha().raw().toBuffer();
+  for (let row=0; row<12; row++) {
+    const stripe = pixels.subarray(row*60,(row+1)*60);
+    expect(stripe.some((r,i) => i%3===0 && r>190 && stripe[i+1]!<90 && stripe[i+2]!<90), 'row '+row).toBe(true);
+  }
+});
+
+test('pickup, planting season and manual sending instructions agree', async ({page}) => {
+  const pickup = 'Минск, возле магазина «Материк» (со стороны «Садового мира»)';
+  await page.goto('order/');
+  await expect(page.locator('.cards3 b').first()).toHaveText(pickup);
+  await expect(page.locator('.cards3 dd').first()).toHaveText('четверг, 18:00-19:00');
+  await expect(page.locator('meta[name=description]')).toHaveAttribute('content', /Материк.*Садового мира/);
+  await expect(page.locator('.steps')).toContainText('Telegram, Viber или WhatsApp');
+  await expect(page.locator('footer')).toContainText('Цены указаны для справки. Наличие и итоговую стоимость подтвердим по телефону или в переписке.');
+  await expect(page.locator('.foot-bottom')).toContainText('Согласуем заказ по телефону или в переписке.');
+  await page.goto('faq/');
+  const faq = page.locator('.faq');
+  await faq.getByText('Где забрать заказ в Минске?').click();
+  await expect(faq.getByText(pickup+', четверг, 18:00-19:00.')).toBeVisible();
+  await faq.getByText(/Когда лучше сажать/).click();
+  await expect(faq.getByText(/до поздней осени.*погода.*до ноября/)).toBeVisible();
+  await faq.getByText('Как оплатить заказ?').click();
+  await expect(faq.getByText(/Скопируйте заявку.*Telegram, Viber или WhatsApp.*Отправить/)).toBeVisible();
+});
+
+test('both tree examples follow the demo and stop on request', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('prototypes/');
+  await page.locator('#show-trees').click();
+  const trees = page.locator('#tree-view');
+  const bears = trees.locator('.bh-logo');
+  await expect(trees).toBeVisible();
+  await expect(trees.locator('.fall')).toHaveCount(20);
+  for (const reducedMotion of ['reduce','no-preference','reduce'] as const) {
+    await page.emulateMedia({reducedMotion});
+    const positions = () => trees.locator('.fall').evaluateAll(fruit=>fruit.map(f=>f.getBoundingClientRect().top));
+    const before = await positions();
+    await expect.poll(async () => {
+      const now = await positions();
+      return [0,10].map(i=>Math.abs(now[i]! - before[i]!) > 1);
+    }).toEqual([true,true]);
+  }
+  await bears.last().click();
+  await expect(bears.last().locator('.tree')).toHaveCSS('animation-name','none');
+  await expect(bears.first().locator('.tree')).toHaveCSS('animation-name','shake');
+  await bears.last().click();
+  await trees.getByText('Пауза').click();
+  for (const bear of await bears.all()) await expect(bear).toBeDisabled();
+  await expect(page.locator('#berryField')).toBeHidden();
+  const paused = await page.locator('.bh-logo .fall').evaluateAll(fruit=>fruit.map(f=>getComputedStyle(f).animationName));
+  expect(paused).toEqual(Array(30).fill('none'));
+  await trees.getByText('Продолжить').click();
+
+  const seek = (ms:number) => trees.evaluate(async (el,time) => {
+    const animations = el.getAnimations({subtree:true});
+    for (const a of animations) a.pause();
+    await Promise.all(animations.map(a=>a.ready));
+    for (const a of animations) a.currentTime = time + Number(a.effect!.getTiming().delay);
+  },ms);
+  await seek(2500);
+  const scene = (await bears.last().locator('.scene').boundingBox())!;
+  const top = Math.ceil(scene.y + scene.height) + 10;
+  const pixels = await sharp(await page.screenshot({scale:'css'})).extract({
+    left: Math.floor(scene.x), top, width: Math.floor(scene.width), height:page.viewportSize()!.height-top
+  }).removeAlpha().raw().toBuffer();
+  expect(pixels.some((red,i)=> i%3===0 && red>190 && pixels[i+1]!<90 && pixels[i+2]!<90)).toBe(true);
+  await seek(3020);
+  const bottoms = await trees.evaluate(el => {
+    return [...el.querySelectorAll('.bh-logo')].map(logo=>{
+      const ground = logo.getBoundingClientRect().bottom;
+      return [...logo.querySelectorAll('.fall')].map(f => {
+        const {top,bottom} = f.getBoundingClientRect();
+        return [bottom<=ground, top<innerHeight && bottom>=innerHeight-20 && getComputedStyle(f).opacity==='1'];
+      });
+    });
+  });
+  expect(bottoms[0]).toEqual(Array(10).fill([true,false]));
+  expect(bottoms[1]).toEqual(Array(10).fill([false,true]));
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#show-trees')).toBeFocused();
+});
+
+test('the original wordmark stays still while the new lettering cycles and pauses', async ({page}) => {
+  await page.goto('prototypes/');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const marks = page.locator('.comparison .wordmark');
+  await expect(marks).toHaveCount(2);
+  const old = marks.first(), rainbow = marks.last();
+  const original = await old.screenshot();
+  const before = await rainbow.screenshot();
+  expect(before.equals(original)).toBe(false);
+  await expect.poll(async ()=>before.equals(await rainbow.screenshot())).toBe(false);
+  expect(original.equals(await old.screenshot())).toBe(true);
+  await page.locator('#pause-motion').click();
+  const paused = await rainbow.screenshot();
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  expect(paused.equals(await rainbow.screenshot())).toBe(true);
+  await page.locator('#pause-motion').click();
+  await expect.poll(async ()=>paused.equals(await rainbow.screenshot())).toBe(false);
+  const phones = page.locator('.phone-sample');
+  for (const sample of await phones.all()) {
+    await expect(sample.locator('strong')).toHaveText(['+375 29 180 32 82','+375 29 640 92 98']);
+  }
+  await expect(phones.first().locator('strong').first()).toHaveCSS('color','rgb(219, 16, 22)');
+  await expect(phones.last().locator('strong').first()).toHaveCSS('color','rgb(0, 166, 51)');
+});

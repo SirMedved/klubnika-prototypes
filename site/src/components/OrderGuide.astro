@@ -1,5 +1,5 @@
 ---
-import { url } from '../lib/site';
+import { SEND_REQUEST, url } from '../lib/site';
 import { VARIETY_RULE, DELIVERY } from '../lib/delivery';
 ---
 <details class="tour">
@@ -19,7 +19,7 @@ import { VARIETY_RULE, DELIVERY } from '../lib/delivery';
     </section>
     <section hidden>
       <b>4 из 4. Отправьте заявку</b>
-      <p>Укажите контакты и сформируйте заявку. Проверьте текст, скопируйте его, откройте Telegram или Viber, вставьте в чат с Ритой и отправьте.</p>
+      <p>Укажите контакты и сформируйте заявку. Проверьте текст. {SEND_REQUEST}</p>
     </section>
   </div>
   <div class="actions">

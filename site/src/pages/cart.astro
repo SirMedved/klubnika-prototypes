@@ -3,9 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import DeliveryOptions from '../components/DeliveryOptions.astro';
 import Icon from '../components/Icon.astro';
 import Quantity from '../components/Quantity.astro';
-import { CONTACTS, url } from '../lib/site';
+import { CONTACTS, SEND_REQUEST, url } from '../lib/site';
 ---
-<Layout title="Корзина и оформление заказа" description="Соберите заказ рассады клубники и получите готовый текст заявки для Telegram или Viber." active="cart">
+<Layout title="Корзина и оформление заказа" description="Соберите заказ рассады клубники и получите готовый текст заявки для Telegram, Viber или WhatsApp." active="cart">
   <nav class="crumbs" aria-label="Хлебные крошки"><a href={url()}>Главная</a> / Корзина</nav>
   <h1 class="ptitle">Корзина</h1>
 
@@ -57,21 +57,23 @@ import { CONTACTS, url } from '../lib/site';
       </fieldset>
       <p class="warn" id="postalWarn" role="alert" hidden></p>
 
-      <p>Сайт подготовит черновик. Проверьте его и отправьте нам в Telegram или Viber.</p>
+      <p>Сайт подготовит черновик. Проверьте его и отправьте нам в Telegram, Viber или WhatsApp.</p>
       <p>Можно заказать по телефону. <strong><a href={`tel:${CONTACTS.orders.tel}`}>{CONTACTS.orders.who}, {CONTACTS.orders.phone}</a></strong></p>
       <div style="margin-top:18px"><button class="btn btn-red btn-lg" type="submit">Сформировать текст заявки</button></div>
     </form>
 
     <section id="orderResult" class="result" hidden style="margin-top:22px" tabindex="-1">
       <h2 class="order-num" id="orderNum">Черновик заявки. Заявка не отправлена</h2>
-      <p>Проверьте сорта и количество. Скопируйте заявку и откройте чат с Ритой в Telegram или Viber. Нажмите и удерживайте поле сообщения, выберите «Вставить» и отправьте заявку.</p>
+      <p>Проверьте сорта и количество. {SEND_REQUEST}</p>
       <textarea class="order-text" id="orderText" readonly aria-label="Текст заявки"></textarea>
+      <button type="button" class="btn btn-red btn-lg" id="copyBtn">Скопировать заявку на заказ</button>
+      <p id="copyStatus" role="status"></p>
       <div class="actions">
-        <button type="button" class="btn btn-red btn-lg" id="copyBtn">Скопировать заявку на заказ</button>
         <a class="btn msg tg" href={CONTACTS.telegram} target="_blank" rel="noopener"><Icon name="telegram" /> Открыть Telegram</a>
         <a class="btn msg vb" href={CONTACTS.viber}><Icon name="viber" /> Открыть Viber</a>
+        <a class="btn msg wa" href={CONTACTS.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" /> Открыть WhatsApp</a>
       </div>
-      <p id="copyStatus" role="status"></p>
+      <p>Чтобы вставить текст на телефоне, нажмите и удерживайте поле сообщения, затем выберите «Вставить».</p>
       <p>Можно оформить заказ по телефону</p>
       <a class="btn btn-blue btn-lg" href={`tel:${CONTACTS.orders.tel}`}>{CONTACTS.orders.phone} · {CONTACTS.orders.who}</a>
     </section>
@@ -325,7 +327,7 @@ import { CONTACTS, url } from '../lib/site';
       if ($<HTMLTextAreaElement>('orderText')!.value !== text) return;
       btn.textContent = 'Скопировано';
       guide();
-      $('copyStatus')!.textContent = 'Заявка ещё не отправлена. Отправьте скопированный текст в Telegram или Viber.';
+      $('copyStatus')!.textContent = 'Заявка ещё не отправлена. Отправьте скопированный текст в Telegram, Viber или WhatsApp.';
     }
     catch { $<HTMLTextAreaElement>('orderText')?.select(); btn.textContent = 'Выделено: нажмите «Копировать»'; }
 

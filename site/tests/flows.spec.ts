@@ -119,7 +119,7 @@ test('подсказка корзины оставляет доступной н
 test('new prototypes compare four plants in the list and the tile, highlighting the chosen seedling', async ({page}) => {
   await page.goto('');
   await page.locator('nav.main').getByText('ПРОТОТИПЫ').click();
-  await expect(page.locator('.examples')).not.toContainText(/WhatsApp|Вальтер|стендом|четыре цифры/i);
+  await expect(page.locator('.examples')).not.toContainText(/Вальтер|стендом|четыре цифры/i);
   await expect(page.locator('main input')).toHaveCount(0);
   await page.locator('.current-root button').click();
   await expect(page.locator('#root-detail')).toBeVisible();

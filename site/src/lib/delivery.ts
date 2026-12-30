@@ -3,7 +3,7 @@ const MIN_COLLECTION = 15;
 const BOX_SIZE = 30;
 const collection = `от ${MIN_COLLECTION} кустов`;
 export const DELIVERY = {
-  minsk: { title: 'Минск, метро Каменная Горка', when: 'четверг, 18:00-19:00', quantity: collection },
+  minsk: { title: 'Минск, возле магазина «Материк» (со стороны «Садового мира»)', when: 'четверг, 18:00-19:00', quantity: collection },
   pickup: { title: 'Самовывоз в Дзержинске', when: 'Место и время согласуем при заказе', quantity: collection },
   post: { title: 'Белпочта', when: 'По всей Беларуси', quantity: `полные коробки по ${BOX_SIZE} кустов` },
 } as const;

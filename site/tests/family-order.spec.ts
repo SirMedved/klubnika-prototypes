@@ -153,7 +153,8 @@ test('one basket switches from collection to full postal boxes, with payment and
     await expect(warning).toBeHidden();
     await submit.click();
     await expect(draft).toHaveValue(/Всего: 15 шт на 37,50 руб/);
-    await expect(draft).toHaveValue(method === 'minsk' ? /Каменная Горка, четверг/ : /Самовывоз в Дзержинске/);
+    await expect(draft).toHaveValue(method === 'minsk' ? /Минск, возле магазина «Материк» \(со стороны «Садового мира»\), четверг, 18:00-19:00/ : /Самовывоз в Дзержинске/);
+    if (method === 'pickup') await expect(draft).not.toHaveValue(/Материк|Садового/);
   }
   await page.locator('[value=post]').check();
   await expect(draft).toBeHidden();
@@ -174,6 +175,7 @@ test('one basket switches from collection to full postal boxes, with payment and
       await expect(page.locator('#orderForm [data-payment]')).toHaveText(payment);
       await submit.click();
       await expect(draft).toHaveValue(payment);
+      await expect(draft).not.toHaveValue(/Материк|Садового/);
       await expect(draft).toHaveValue(new RegExp('Всего: ' + qty + ' шт'));
     }
   }
@@ -186,6 +188,22 @@ test('one basket switches from collection to full postal boxes, with payment and
   await expect(page.locator('#copyBtn')).toContainText('Скопировано');
   expect(await page.evaluate(() => sessionStorage.getItem('test-copy'))).toBe(expected);
   await expect(page.locator('#copyStatus')).toContainText('Отправьте');
+  await expect(page.locator('#copyStatus')).toContainText('WhatsApp');
+  await expect(page.locator('#orderResult')).toContainText('Вставьте текст и нажмите «Отправить»');
+  const links = page.locator('#orderResult .msg');
+  await expect(links).toHaveText(['Открыть Telegram','Открыть Viber','Открыть WhatsApp']);
+  expect(await links.evaluateAll(nodes => nodes.map(n=>n.getAttribute('href')))).toEqual([
+    'https://t.me/klubnika_minsk','viber://chat?number=%2B375291803282','https://wa.me/375291803282'
+  ]);
+  // Intercept the external navigation before it can leave the browser.
+  await page.context().setOffline(true);
+  await page.context().route(url => url.protocol === 'https:', route=>route.fulfill({body:'',contentType:'text/html'}));
+  const popup = page.waitForEvent('popup');
+  await page.getByRole('link',{name:'Открыть WhatsApp'}).click();
+  const chat = await popup;
+  await expect(chat).toHaveURL('https://wa.me/375291803282');
+  await chat.close();
+  await expect(draft).toHaveValue(expected);
   await page.locator('[value=pickup]').check();
   await expect(draft).toHaveValue('');
   await expect(page.locator('#copyStatus')).toBeEmpty();

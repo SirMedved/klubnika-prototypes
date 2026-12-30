@@ -1,5 +1,8 @@
 ---
 import { url } from '../lib/site';
+interface Props { sample?: '25А' | '25Б' }
+const { sample } = Astro.props;
+const label = 'Остановить анимацию медведя' + (sample ? ' ' + sample : '');
 // Colour, branch position, size, landing position below the same branch.
 const fruit = [
   ['blue',169,50,16,169,134], ['red',198,23,21,195,134],
@@ -9,9 +12,10 @@ const fruit = [
   ['red',252,66,21,259,161], ['blue',273,54,15,275,134],
 ] as const;
 ---
-<button type="button" class="bh-logo" aria-label="Остановить анимацию медведя" title="Остановить анимацию медведя">
+<button type="button" class="bh-logo" data-sample={sample} aria-label={label} title={label}>
 <svg class="scene" viewBox="58 0 254 166" aria-hidden="true">
-  <defs>
+  {/* The header owns the shared sprigs and blueberry symbols. */}
+  {!sample && <defs>
     <g id="sprig" stroke="#255640" stroke-width="1.3">
       <path d="M0 0Q-10-10 0-19Q10-10 0 0" fill="#70a75d"/>
       <path d="M0 0Q-14 3-16-10Q-4-12 0 0" fill="#387249"/>
@@ -38,7 +42,7 @@ const fruit = [
       <path d="M-15 -9 A17 17 0 0 1 -5 -16" stroke="#b8c7ee" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round" fill="none"/>
     </g>
 
-    <symbol id="blueberry" viewBox="-20 -20 40 40"><use href="#bb"/></symbol></defs>
+    <symbol id="blueberry" viewBox="-20 -20 40 40"><use href="#bb"/></symbol></defs>}
   <path d="M65 143 Q106 135 147 142 T274 141 L299 146 Q277 155 104 154 Q78 151 65 143" fill="#d5d98a"/>
   <path d="M191 145h71m-148 6h28" stroke="#a0ae63" stroke-width="2" stroke-linecap="round"/>
   <g class="tree">
@@ -60,7 +64,7 @@ const fruit = [
       <use href="#sprig" transform={`translate(${x} ${y}) rotate(${angle})`}/>
     )}
     {fruit.map(([kind,x,y,size,left,bottom],i) => (
-      <g class="fall" style={`--dx:${left - x}px;--dy:${bottom - y - size * 1.15}px;animation-delay:${i*45}ms`}>
+      <g class="fall" style={`--dx:${left - x}px;--dy:${bottom - y - size * 1.15}px;--start:${y}px;animation-delay:${i*45}ms`}>
         {kind === 'red'
           ? <image href={url('berry.svg')} x={x} y={y} width={size * 1.15} height={size * 1.15}/>
           : <use href="#blueberry" x={x} y={y} width={size * 1.15} height={size * 1.15}/>}
@@ -92,6 +96,14 @@ const fruit = [
   .tree,.paw,.fall {animation:shake 5s ease-in-out infinite;transform-origin:221px 133px}
   .paw {animation-name:pull;transform-origin:122px 110px}
   .fall {animation-name:fall;transform-origin:0 0}
+  [data-sample="25Б"] .fall {animation-name:to-screen-edge}
+  @keyframes to-screen-edge {
+    0%,15% {transform:none;opacity:1;animation-timing-function:ease-in}
+    61% {transform:translate(var(--dx),calc(var(--edge) - var(--start)));opacity:1}
+    62% {transform:translate(var(--dx),calc(var(--edge) - var(--start)));opacity:0}
+    63% {transform:none;opacity:0}
+    84%,100% {transform:none;opacity:1}
+  }
   .paused :is(.tree,.paw,.fall) {animation:none}
   @keyframes shake {
     0%,15%,100% {transform:rotate(0)}
@@ -113,16 +125,32 @@ const fruit = [
   }
 </style>
 <script>
-  const logo = document.querySelector<HTMLButtonElement>('.bh-logo')!;
-  let stopped = false;
-  function syncBear() {
-    logo.disabled = document.body.classList.contains('motion-paused');
-    const paused = stopped || logo.disabled;
-    logo.classList.toggle('paused', paused);
-    logo.title = paused ? 'Включить анимацию медведя' : 'Остановить анимацию медведя';
-    logo.setAttribute('aria-label', logo.title);
+  document.querySelectorAll<HTMLButtonElement>('.bh-logo').forEach(logo => {
+    let stopped = false;
+    function syncBear() {
+      logo.disabled = document.body.classList.contains('motion-paused');
+      const paused = stopped || logo.disabled;
+      logo.classList.toggle('paused', paused);
+      logo.title = (paused ? 'Включить' : 'Остановить') + ' анимацию медведя'
+        + (logo.dataset.sample ? ' ' + logo.dataset.sample : '');
+      logo.setAttribute('aria-label', logo.title);
+    }
+    logo.onclick = () => { stopped = !stopped; syncBear(); };
+    document.addEventListener('motionchange', syncBear);
+    syncBear();
+  });
+
+  const scene = document.querySelector<SVGSVGElement>('[data-sample="25Б"] .scene');
+  if (scene) {
+    // Convert the visible screen edge to SVG coordinates, when the dialog opens or resizes.
+    const updateEdge = () => {
+      const {top, height} = scene.getBoundingClientRect();
+      if (height) {
+        const edge = (innerHeight - top) * scene.viewBox.baseVal.height / height;
+        scene.style.setProperty('--edge', edge + 'px');
+      }
+    };
+    new ResizeObserver(updateEdge).observe(scene);
+    window.addEventListener('resize', updateEdge);
   }
-  logo.onclick = () => { stopped = !stopped; syncBear(); };
-  document.addEventListener('motionchange', syncBear);
-  syncBear();
 </script>

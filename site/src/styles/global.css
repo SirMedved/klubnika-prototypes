@@ -65,7 +65,7 @@ button{font:inherit}
 .bh-sub{letter-spacing:-.03em;font-size:.74em;color:var(--red);margin-top:5px}
 .bh-logo{grid-area:bear;justify-self:center;width:clamp(180px,16vw,216px);border:none;background:none;cursor:pointer}
 .bh-contacts{grid-area:contacts;line-height:1.08;font-weight:800;color:var(--navy)}
-.bh-contacts a[href^="tel:"]{font-size:clamp(52px,4.2vw,60px);text-decoration:none;color:var(--phone);letter-spacing:-.055em}
+.bh-contacts a[href^="tel:"]{font-size:clamp(52px,4.2vw,60px);text-decoration:none;color:var(--phone);paint-order:stroke fill;-webkit-text-stroke:5px var(--yellow);letter-spacing:-.055em}
 .bh-contacts a span{white-space:nowrap}
 .bh-contacts .lbl{display:block;font-size:clamp(24px,2.15vw,32px);margin:6px 0 18px;text-wrap:balance}
 .bh-contacts .email{font-size:18px}
@@ -80,10 +80,11 @@ button{font:inherit}
   .bh-titles{width:min(100%,440px);margin:auto;font-size:clamp(30px,8.5vw,40px)}
   .bh-contacts .lbl{font-size:clamp(24px,6.8vw,30px)}
 }
-.social{display:flex;gap:8px;margin-top:6px}
+.social{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .so{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff !important;text-decoration:none;flex:0 0 auto}
 .so svg{width:21px;height:21px}
 .so.ig{background:#C13584}.so.em{background:#100F0F}.so.tg{background:#26A5E4}.so.vb{background:#7360F2}.so.ph{background:#25A244}
+.so.wa,.msg.wa{background:var(--spring-green);color:#fff}
 .so:hover{filter:brightness(.9)}
 
 
@@ -120,13 +121,13 @@ nav.main .cart-point::after{content:"☝️ Сюда";position:absolute;top:calc
 .cats .help b{display:block;font-size:16px;margin-bottom:4px}
 .cats .help a{display:block;font-weight:700;color:var(--red);text-decoration:none;font-size:18px}
 main{min-width:0}
-/* Keep moving berries visible between blocks, clear of the text itself. */
+/* Follow the letters so the berry behind a caption stays whole. */
 .bh-titles,.bh-contacts a:not(.so),.bh-contacts .lbl,.cats .cap,
 main>:is(.crumbs,.ptitle,.lead,.sec),.recommendations h2.sec,
-.cart-head,.cart-total,.examples>:is(h2,p){
-  background-color:var(--yellow);
-  box-shadow:0 0 0 3px var(--yellow);
+.cart-head,.cart-total,.sortcard :is(h1,.orig,.desc,.credit,.buy .price,.buy .rub,.incart),.examples>:is(h2,p){
+  text-shadow:1px 0 var(--yellow),-1px 0 var(--yellow),0 1px var(--yellow),0 -1px var(--yellow),0 0 3px var(--yellow);
 }
+.bh-name img{filter:drop-shadow(0 0 1px var(--yellow)) drop-shadow(0 0 1px var(--yellow))}
 .bh-contacts .lbl,.cats .cap,main>:is(.crumbs,.ptitle,.sec){width:fit-content}
 .bh-contacts .lbl{margin-inline:auto}
 
@@ -236,7 +237,7 @@ figure figcaption{font-size:16px;color:var(--tx2);margin-top:6px}
 .empty{padding:24px;text-align:center;color:var(--tx2)}
 
 /* ---------- карточка сорта ---------- */
-.sortcard{background:var(--yellow);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
+.sortcard{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
 .gallery .main-ph{aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(135deg,var(--gold),var(--blue) 170%);position:relative}
 .gallery .main-ph img{width:100%;height:100%;object-fit:cover}
 .thumbs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
@@ -305,6 +306,8 @@ legend{font-size:19px;font-weight:700;margin-bottom:10px}
 .field .err{color:var(--red);font-size:14px;margin-top:4px}
 .warn{background:var(--trial-bg);border-radius:9px;padding:10px 14px;font-weight:500;color:var(--trial-tx)}
 .result{background:var(--paper);border:2px solid #1C6C66;border-radius:var(--radius);padding:18px}
+.result .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,216px),1fr));margin-block:12px}
+.result p+p{margin-top:12px}
 .order-num{font-size:24px;font-weight:700;color:var(--ok-tx)}
 .order-text{width:100%;min-height:220px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;margin:10px 0;resize:vertical}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
@@ -360,6 +363,7 @@ legend{font-size:19px;font-weight:700;margin-bottom:10px}
 .foot a{color:#fff;text-decoration:none}
 .foot a:hover{text-decoration:underline}
 .foot ul{list-style:none;display:grid;gap:6px;font-size:16px}
+.foot .social{max-width:280px;justify-content:space-between;gap:2px}
 .foot .brand{font-size:24px;font-weight:700}
 .foot .brand-sub{font-size:15px;opacity:.85;margin:4px 0 10px}
 .foot .ph{font-weight:700;font-size:19px}

@@ -1,14 +1,18 @@
 ---
+import { readFileSync } from 'node:fs';
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import OrderGuide from '../components/OrderGuide.astro';
 import { blueberries } from '../lib/blueberries';
 import Brand from '../components/Brand.astro';
+import Bear from '../components/Bear.astro';
 import RootButton from '../components/RootButton.astro';
-import { url } from '../lib/site';
+import { CONTACTS, url } from '../lib/site';
 import { detailsFor, fmtPrice, sortBySlug } from '../lib/sorts';
 import '../styles/prototypes.css';
 
+// Inline the same SVG in both examples so only the lettering changes.
+const wordmark = readFileSync('public/prototypes/logo2.svg', 'utf8');
 const alba = sortBySlug('alba');
 const photo = detailsFor(alba).cover;
 const variants = [
@@ -18,7 +22,7 @@ const variants = [
   ['22Г', 'С ягодой'],
 ];
 ---
-<Layout title="Прототипы" description="Посмотрите подсказки для заказа, корни рассады и фотографии голубики." active="prototypes">
+<Layout title="Прототипы" description="Сравните движение ягод, цвета названия и телефонов. Посмотрите подсказки для заказа, корни рассады и фотографии голубики." active="prototypes">
   <h1 class="ptitle">Прототипы</h1>
   <div class="examples">
     <details class="changes">
@@ -32,6 +36,58 @@ const variants = [
         <li>На главной галерея открывается снимком плантации. Видео с ярмарки осталось.</li>
       </ul>
     </details>
+    <p>Сравните варианты. Назовите код понравившегося примера или опишите, что хотите изменить.</p>
+    <h2 id="fall">25 · Куда падают ягоды</h2>
+    <div class="sample">
+      <p>В примере 25А ягоды остаются на поляне. В примере 25Б они падают до нижнего края экрана.</p>
+      <button class="btn btn-blue" id="show-trees" type="button" aria-haspopup="dialog">Сравнить на весь экран</button>
+    </div>
+    <dialog id="tree-view" aria-labelledby="fall">
+      <form method="dialog">
+        <button class="btn btn-ghost" type="button" id="tree-pause">Пауза</button>
+        <button class="btn btn-blue">Закрыть</button>
+      </form>
+      <p>Нажмите на медведя, чтобы остановить или снова запустить его анимацию.</p>
+      <div class="comparison">
+        <section class="sample">
+          <h3><span>25А</span> На поляну</h3>
+          <Bear sample="25А" />
+        </section>
+        <section class="sample">
+          <h3><span>25Б</span> До низа экрана</h3>
+          <Bear sample="25Б" />
+        </section>
+      </div>
+    </dialog>
+    <svg class="vh" aria-hidden="true">
+      <defs>
+        <linearGradient id="lettering" gradientUnits="userSpaceOnUse" x1="0" x2="450">
+          {Array.from({length:7}, (_,i) => <stop offset={i / 6} style={`--angle:${60*i}deg`} />)}
+        </linearGradient>
+      </defs>
+    </svg>
+    <h2 id="wordmark">26 · Цвет названия</h2>
+    <div class="comparison">
+      {[false,true].map(rainbow => (
+        <section class="sample">
+          <h3><span>{rainbow ? '26Б' : '26А'}</span> {rainbow ? 'Радуга' : 'Как сейчас'}</h3>
+          <div class:list={['wordmark', {'rainbow-mark':rainbow}]} set:html={wordmark} />
+        </section>
+      ))}
+    </div>
+    <h2 id="phones">27 · Цвет телефонов</h2>
+    <div class="comparison">
+      {[false,true].map(green => (
+        <section class="sample">
+          <h3><span>{green ? '27Б' : '27А'}</span> {green ? 'Ярко-зелёный' : 'Красный'}</h3>
+          <div class:list={['phone-sample',{green}]}>
+            {[CONTACTS.orders,CONTACTS.consult].map(contact => (
+              <p><strong>{contact.phone}</strong>{contact.who}, {contact.role}</p>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
     <h2 id="guide">23 · Подсказки при заказе</h2>
     <p>23А · На главной и в каталоге можно открыть инструкцию и пройти четыре шага.</p>
     <OrderGuide />
@@ -116,6 +172,9 @@ const variants = [
 </Layout>
 <script>
   import { validateOrder } from '../lib/delivery';
+  const trees = document.querySelector<HTMLDialogElement>('#tree-view')!;
+  document.getElementById('show-trees')!.onclick = () => trees.showModal();
+
   const example = document.querySelector<HTMLButtonElement>('#example-more')!;
   const hint = document.getElementById('example-hint')!;
   const amount = document.getElementById('example-count')!;

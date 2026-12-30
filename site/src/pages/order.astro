@@ -1,11 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import { CONTACTS, DELIVERY, POST_PAYMENT, VARIETY_RULE, url } from '../lib/site';
+import { CONTACTS, SEND_REQUEST, DELIVERY, POST_PAYMENT, VARIETY_RULE, url } from '../lib/site';
 import pickup from '../assets/photos/pickup.jpg';
 import boxes from '../assets/photos/boxes.jpg';
 ---
-<Layout title="Доставка и как заказать" description="Как заказать рассаду клубники: корзина на сайте, текст заявки в Telegram или Viber. Выдача в Минске у метро Каменная Горка, самовывоз в Дзержинске, почта по Беларуси." active="order">
+<Layout title="Доставка и как заказать" description={`Заявки на рассаду принимаем в Telegram, Viber или WhatsApp. ${DELIVERY.minsk.title}, ${DELIVERY.minsk.when}. Есть самовывоз в Дзержинске и доставка почтой по Беларуси.`} active="order">
   <nav class="crumbs" aria-label="Хлебные крошки"><a href={url()}>Главная</a> / Доставка</nav>
   <h1 class="ptitle">Как заказать и получить</h1>
   <p class="lead">{VARIETY_RULE}</p>
@@ -13,15 +13,15 @@ import boxes from '../assets/photos/boxes.jpg';
   <div class="steps">
     <div class="s"><span class="num">1</span><div><b>Соберите заказ в корзине</b><p>Откройте <a href={url('catalog/')}>каталог</a> и добавьте нужные сорта. Цена и наличие видны сразу.</p></div></div>
     <div class="s"><span class="num">2</span><div><b>Подготовьте черновик</b><p>Укажите способ получения и контакты. Сайт подготовит сообщение. Чтобы мы получили заявку, отправьте её сами.</p></div></div>
-    <div class="s"><span class="num">3</span><div><b>Отправьте нам в Telegram или Viber</b><p>Скопируйте текст и отправьте одним сообщением. Мы ответим и согласуем время.</p></div></div>
+    <div class="s"><span class="num">3</span><div><b>Отправьте заявку</b><p>{SEND_REQUEST} Мы ответим и согласуем время.</p></div></div>
     <div class="s"><span class="num">4</span><div><b>Заберите или получите почтой</b><p>В Минске и Дзержинске принимаем заказы {DELIVERY.pickup.quantity}. Белпочтой отправляем только <strong>{DELIVERY.post.quantity}</strong>.</p></div></div>
-    <div class="s"><span class="num">5</span><div><b>Нет Telegram или Viber?</b><p><strong>Приём заказов</strong><br /><a href={`tel:${CONTACTS.orders.tel}`}>{CONTACTS.orders.who}, {CONTACTS.orders.phone}</a></p></div></div>
+    <div class="s"><span class="num">5</span><div><b>Удобнее позвонить?</b><p><strong>Приём заказов</strong><br /><a href={`tel:${CONTACTS.orders.tel}`}>{CONTACTS.orders.who}, {CONTACTS.orders.phone}</a></p></div></div>
   </div>
 
   <h2 class="sec">Способы получения</h2>
   <div class="cards3">
     <div class="c">
-      <div class="in"><b>{DELIVERY.minsk.title}</b><p>Выдача у метро. Подходит для Минска и окрестностей.</p>
+      <div class="in"><b>{DELIVERY.minsk.title}</b>
         <dl><dt>Когда</dt><dd>{DELIVERY.minsk.when}</dd><dt>Заказ</dt><dd>{DELIVERY.minsk.quantity}</dd></dl></div>
     </div>
     <div class="c">

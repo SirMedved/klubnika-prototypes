@@ -32,6 +32,8 @@ test.describe('собранный сайт', () => {
       for (const marker of ['<header class="site-header"', 'class="navribbon"', '<aside class="cats"', '<main', '<footer class="site-footer"']) {
         expect(html.split(marker).length - 1, `${f}: ${marker}`).toBe(1);
       }
+      expect(html, f).not.toMatch(/метро|Каменная Горка/i);
+      expect(shell(html).match(/href="https:\/\/wa\.me\/375291803282"/g), f).toHaveLength(2);
       expect(shell(html), `${f}: шапка/футер отличаются`).toBe(first);
     }
   });

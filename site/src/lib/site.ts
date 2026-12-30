@@ -13,8 +13,11 @@ export const CONTACTS = {
   email: 'klubnika.minsk.v@gmail.com',
   instagram: 'https://www.instagram.com/klubnika_minsk/',
   telegram: 'https://t.me/klubnika_minsk',
+  whatsapp: 'https://wa.me/375291803282',
   viber: 'viber://chat?number=%2B375291803282',
 } as const;
+
+export const SEND_REQUEST = 'Скопируйте заявку. Откройте чат с Ритой в Telegram, Viber или WhatsApp. Вставьте текст и нажмите «Отправить».';
 
 export { DELIVERY, VARIETY_RULE, POST_PAYMENT } from './delivery';
 

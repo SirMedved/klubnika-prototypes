@@ -31,10 +31,18 @@ test('one rapid purchase, independent quantity steps and guided checkout', async
   await expect(page.locator('#orderResult')).toBeHidden();
 });
 
-for (const width of [320,390,768,1024,1440]) test('header, fruit and fields at '+width, async ({page})=>{
+for (const width of [320,390,768,1024,1280,1440]) test('header, fruit and fields at '+width, async ({page})=>{
   await page.setViewportSize({width,height:844});
   await page.goto('cart/');
   await page.evaluate(()=>document.fonts.ready);
+  for (const area of ['header','footer']) {
+    const social = page.locator(area+' .social');
+    const link = social.getByRole('link',{name:'WhatsApp'});
+    await expect(link).toHaveAttribute('href','https://wa.me/375291803282');
+    await expect(link.locator('svg')).toBeVisible();
+    expect(await social.evaluate(el=>el.scrollWidth <= el.clientWidth)).toBe(true);
+    expect(await social.locator('a').evaluateAll(nodes=>new Set(nodes.map(n=>n.getBoundingClientRect().top)).size)).toBe(1);
+  }
   const photo = (await page.locator('.bh-photo').boundingBox())!;
   const medal = (await page.locator('.photo-wrap .brand').boundingBox())!;
   expect(medal.x).toBeLessThan(photo.x+photo.width);

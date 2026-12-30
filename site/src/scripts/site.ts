@@ -4,19 +4,22 @@ import { availableItems, checkOrder, getCart, showDeficits, getDelivery, remembe
 
 // Pages is a demo even when Astro is built with production optimizations.
 const system = matchMedia('(prefers-reduced-motion: reduce)');
-const pause = document.querySelector<HTMLButtonElement>('#pause-motion');
+const pauseButtons = document.querySelectorAll<HTMLButtonElement>('#pause-motion, #tree-pause');
 let userPaused = false;
 function syncMotion() {
   const restricted = !document.body.dataset.demo && system.matches;
   const paused = userPaused || restricted;
   document.body.classList.toggle('motion-paused', paused);
   document.dispatchEvent(new Event('motionchange'));
-  if (!pause) return;
-  pause.hidden = restricted;
-  pause.setAttribute('aria-pressed', String(paused));
-  pause.textContent = paused ? 'Продолжить' : 'Пауза';
+  for (const pause of pauseButtons) {
+    pause.hidden = restricted;
+    pause.setAttribute('aria-pressed', String(paused));
+    pause.textContent = paused ? 'Продолжить' : 'Пауза';
+  }
 }
-pause?.addEventListener('click', () => { userPaused = !userPaused; syncMotion(); });
+for (const pause of pauseButtons) {
+  pause.addEventListener('click', () => { userPaused = !userPaused; syncMotion(); });
+}
 system.addEventListener('change', syncMotion);
 syncMotion();
 
